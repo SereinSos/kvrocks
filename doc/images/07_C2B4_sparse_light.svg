@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="864" viewBox="0 0 1400 864" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
   <rect x="0" y="0" width="1400" height="864" fill="#f8fafc" rx="12" />
   <rect x="0.5" y="0.5" width="1399" height="863" fill="none" stroke="#e2e8f0" rx="12" />
-  <text x="20" y="42" fill="#0f172a" font-size="18" font-weight="700">Figure 7 | Track B4 (C2B4) Sparse Cold-Key Writes & 512 / 1024 / 2048 B Page Sizes</text>
+  <text x="20" y="42" fill="#0f172a" font-size="18" font-weight="700">Figure 7 | Track B4 (C2B4) Sparse Cold-Key Writes &amp; 512 / 1024 / 2048 B Page Sizes</text>
   <text x="20" y="62" fill="#475569" font-size="12.5">Left: 2,000-instance sparse RocksDB (WAL MiB + page util); Right: single-key sparse gradient; 512 B page wins</text>
   <rect x="20" y="75" width="11" height="11" rx="2.5" fill="#0284c7" />
   <text x="36" y="84" fill="#334155" font-size="12" font-weight="500">M1</text>

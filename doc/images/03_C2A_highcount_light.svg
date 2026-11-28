@@ -3,7 +3,7 @@
   <rect x="0" y="0" width="1300" height="794" fill="#f8fafc" rx="12" />
   <rect x="0.5" y="0.5" width="1299" height="793" fill="none" stroke="#e2e8f0" rx="12" />
   <text x="20" y="42" fill="#0f172a" font-size="18" font-weight="700">Figure 3 | Track A (E1-C / C2A_highcount) 5M High-Count Stress Comparison</text>
-  <text x="20" y="62" fill="#475569" font-size="12.5">commands = 5,000,000, universe = 100,000, ml = 0; 16b4 & 16b4-24 pass all 4 points with identical values</text>
+  <text x="20" y="62" fill="#475569" font-size="12.5">commands = 5,000,000, universe = 100,000, ml = 0; 16b4 &amp; 16b4-24 pass all 4 points with identical values</text>
   <rect x="20" y="75" width="11" height="11" rx="2.5" fill="#0284c7" />
   <text x="36" y="84" fill="#334155" font-size="12" font-weight="500">CC 12b4 (baseline)</text>
   <rect x="154.4" y="75" width="11" height="11" rx="2.5" fill="#16a34a" />
@@ -13,7 +13,7 @@
   <g transform="translate(20, 110)">
     <rect x="0" y="0" width="622" height="324" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
     <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">1. Accuracy: Recall (red line = 0.98)</text>
-    <text x="16" y="45" fill="#64748b" font-size="11">16b4 & 16b4-24 both 1.0000 across all points</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">16b4 &amp; 16b4-24 both 1.0000 across all points</text>
     <g transform="translate(16, 52)"><line x1="56" y1="218" x2="574" y2="218" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="222" fill="#475569" font-size="11" text-anchor="end">0.94</text><line x1="56" y1="156.46153846153837" x2="574" y2="156.46153846153837" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="160.46153846153837" fill="#475569" font-size="11" text-anchor="end">0.96</text><line x1="56" y1="94.92307692307672" x2="574" y2="94.92307692307672" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="98.92307692307672" fill="#475569" font-size="11" text-anchor="end">0.98</text><line x1="56" y1="33.38461538461506" x2="574" y2="33.38461538461506" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="37.38461538461506" fill="#475569" font-size="11" text-anchor="end">1.00</text><line x1="56" y1="94.92307692307672" x2="574" y2="94.92307692307672" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" /><rect x="65.75" y="94.92307692307672" width="34" height="123.07692307692328" rx="3" fill="#0284c7" opacity="0.9">
         <title>16 KiB / a=1.0 | CC 12b4 (baseline): 0.98</title>
       </rect><text x="82.75" y="90.92307692307672" fill="#334155" font-size="9.5" text-anchor="middle">0.98</text><rect x="103.75" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#16a34a" opacity="0.9">
