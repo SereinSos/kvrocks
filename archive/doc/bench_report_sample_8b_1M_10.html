@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TopK 模拟器实测样张（8Byte CC vs HK，64 KiByte，1M，k=10）</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cc: #38bdf8;
+    --cc-soft: rgba(56, 189, 248, 0.25);
+    --hk: #fb923c;
+    --hk-soft: rgba(251, 146, 60, 0.25);
+    --ok: #4ade80;
+    --warn: #facc15;
+    --bad: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 1440px; margin: 0 auto; }
+  header { margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  h1 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 16px; }
+  .legend { display: flex; gap: 18px; align-items: center; margin-top: 10px; font-size: 13px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 20px; }
+  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; position: relative;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+  .card .sub { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  svg { width: 100%; height: auto; display: block; }
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 999;
+    background: #020617; color: #f8fafc; border: 1px solid #475569;
+    border-radius: 6px; padding: 8px 10px; font-size: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45); display: none; white-space: pre;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; background: #172033; }
+  th:nth-child(1), th:nth-child(2), th:nth-child(3),
+  td:nth-child(1), td:nth-child(2), td:nth-child(3) { text-align: left; }
+  tr:hover td { background: rgba(148, 163, 184, 0.08); }
+  .badge {
+    display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  }
+  .badge-cc { background: var(--cc-soft); color: var(--cc); }
+  .badge-hk { background: var(--hk-soft); color: var(--hk); }
+  .num-good { color: var(--ok); }
+  .num-warn { color: var(--warn); }
+  .num-bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>TopK 模拟器实测样张（8Byte CC vs HK，64 KiByte，1M，k=10）</h1>
+    <div class="meta" id="meta-bar"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--cc)"></i>CC (Cuckoo Counter)</span>
+      <span><i class="dot" style="background:var(--hk)"></i>HK (HeavyKeeper)</span>
+      <span style="color:var(--muted)">悬停柱状图或散点查看明细；点击表格列头可排序</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. 逻辑写入字节（WriteBytes, GiByte）</h2>
+      <div class="sub">按 key + value + 77 Byte 累计；越低代表逻辑写放大越轻</div>
+      <div id="chart-write"></div>
+    </div>
+    <div class="card">
+      <h2>2. 命令延迟 P50 / P99（us）</h2>
+      <div class="sub">深色柱为 P50 中位数延迟，半透明高柱为 P99 尾延迟；越低越好</div>
+      <div id="chart-latency"></div>
+    </div>
+    <div class="card">
+      <h2>3. 逻辑读次数：单键 Gets vs MultiGet Keys（百万次）</h2>
+      <div class="sub">暴露 Heap-Slot 线性扫描读放大与 HK 7 行批量读开销</div>
+      <div id="chart-reads"></div>
+    </div>
+    <div class="card">
+      <h2>4. 成本 × 延迟 Pareto 视图（WriteBytes vs P50，气泡标注 Recall）</h2>
+      <div class="sub">越靠近左下角综合性能越优；绿色描边表示 Recall >= 0.95，红色表示未过线</div>
+      <div id="chart-pareto"></div>
+    </div>
+    <div class="card">
+      <h2>5. 后台 Compaction 写入字节（KiByte）</h2>
+      <div class="sub">来自 RocksDB COMPACT_WRITE_BYTES 增量；验证后台写放大趋势</div>
+      <div id="chart-compact"></div>
+    </div>
+    <div class="card">
+      <h2>6. 算法精度：Recall 与 ARE</h2>
+      <div class="sub">柱高为 Recall（满分 1.0），柱顶文字标注 ARE（越接近 0 越准）</div>
+      <div id="chart-acc"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>完整数据明细表（点击列头排序）</h2>
+    <div class="sub">来源：topk-simulator/mvp/archive/results_staged-20261123-3-8b-1M-10/results_1M_10.csv</div>
+    <div class="table-wrap">
+      <table id="data-table">
+        <thead>
+          <tr>
+            <th data-k="case_id">Case</th>
+            <th data-k="algo">Algo</th>
+            <th data-k="layout">存储布局</th>
+            <th data-k="gets">Gets</th>
+            <th data-k="mget_keys">MGetKeys</th>
+            <th data-k="puts">Puts</th>
+            <th data-k="deletes">Deletes</th>
+            <th data-k="write_bytes">WriteBytes (GiB)</th>
+            <th data-k="p50_us">P50 (us)</th>
+            <th data-k="p99_us">P99 (us)</th>
+            <th data-k="compaction_write_bytes">Compact (KiB)</th>
+            <th data-k="recall">Recall</th>
+            <th data-k="are">ARE</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const ROWS = [{"source": "results_1M_10.csv", "case_id": "M1", "algo": "CC", "layout": "Bucket-Page{512} + Heap-Blob", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 991945, "mget_calls": 846099, "mget_keys": 1692198, "puts": 1083949, "deletes": 0, "write_bytes": 649848629, "p50_us": 8.982, "p99_us": 37.499, "block_cache_hit_ratio": 0.058252, "compaction_write_bytes": 140602, "recall": 0.7, "precision": 0.7, "are": 4940.112306}, {"source": "results_1M_10.csv", "case_id": "M2", "algo": "CC", "layout": "Bucket-Page{512} + Heap-Slot + Scan", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 9186049, "mget_calls": 846099, "mget_keys": 1692198, "puts": 1083949, "deletes": 0, "write_bytes": 594829539, "p50_us": 17.974, "p99_us": 68.138, "block_cache_hit_ratio": 0.999915, "compaction_write_bytes": 140944, "recall": 0.7, "precision": 0.7, "are": 4940.112306}, {"source": "results_1M_10.csv", "case_id": "M3", "algo": "CC", "layout": "Bucket-Page{512} + Heap-Slot + Index", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 8010352, "mget_calls": 846099, "mget_keys": 1692198, "puts": 1083969, "deletes": 20, "write_bytes": 594834699, "p50_us": 21.14, "p99_us": 72.589, "block_cache_hit_ratio": 0.999947, "compaction_write_bytes": 141610, "recall": 0.7, "precision": 0.7, "are": 4940.112306}, {"source": "results_1M_10.csv", "case_id": "M4", "algo": "CC", "layout": "Bucket-Page{2048} + Heap-Blob", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 987249, "mget_calls": 846099, "mget_keys": 1692198, "puts": 1083941, "deletes": 0, "write_bytes": 2023365477, "p50_us": 11.186, "p99_us": 36.819, "block_cache_hit_ratio": 0.068783, "compaction_write_bytes": 548680, "recall": 0.7, "precision": 0.7, "are": 4940.112306}, {"source": "results_1M_10.csv", "case_id": "M5", "algo": "CC", "layout": "Bucket-Page{2048} + Heap-Slot + Scan", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 9181353, "mget_calls": 846099, "mget_keys": 1692198, "puts": 1083941, "deletes": 0, "write_bytes": 1968346387, "p50_us": 18.745, "p99_us": 60.193, "block_cache_hit_ratio": 0.999728, "compaction_write_bytes": 480977, "recall": 0.7, "precision": 0.7, "are": 4940.112306}, {"source": "results_1M_10.csv", "case_id": "M6", "algo": "CC", "layout": "Bucket-Page{2048} + Heap-Slot + Index", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 8005656, "mget_calls": 846099, "mget_keys": 1692198, "puts": 1083961, "deletes": 20, "write_bytes": 1968351547, "p50_us": 21.27, "p99_us": 74.373, "block_cache_hit_ratio": 0.999852, "compaction_write_bytes": 484043, "recall": 0.7, "precision": 0.7, "are": 4940.112306}, {"source": "results_1M_10.csv", "case_id": "H1", "algo": "HK", "layout": "Bucket-Page{512} + Heap-Blob", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 900001, "mget_calls": 837434, "mget_keys": 5859747, "puts": 4782830, "deletes": 0, "write_bytes": 2979607732, "p50_us": 22.189, "p99_us": 63.692, "block_cache_hit_ratio": 0.076459, "compaction_write_bytes": 702160, "recall": 1.0, "precision": 1.0, "are": 0.0}, {"source": "results_1M_10.csv", "case_id": "H2", "algo": "HK", "layout": "Bucket-Page{512} + Heap-Slot + Scan", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 8512779, "mget_calls": 837434, "mget_keys": 5859747, "puts": 4782830, "deletes": 0, "write_bytes": 2935472632, "p50_us": 28.665, "p99_us": 89.087, "block_cache_hit_ratio": 0.076459, "compaction_write_bytes": 703770, "recall": 1.0, "precision": 1.0, "are": 0.0}, {"source": "results_1M_10.csv", "case_id": "H3", "algo": "HK", "layout": "Bucket-Page{512} + Heap-Slot + Index", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 2498200, "mget_calls": 837434, "mget_keys": 5859747, "puts": 4782830, "deletes": 0, "write_bytes": 2935472632, "p50_us": 25.789, "p99_us": 84.356, "block_cache_hit_ratio": 0.999659, "compaction_write_bytes": 706820, "recall": 1.0, "precision": 1.0, "are": 0.0}, {"source": "results_1M_10.csv", "case_id": "H4", "algo": "HK", "layout": "Bucket-Page{2048} + Heap-Blob", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 900001, "mget_calls": 837434, "mget_keys": 5814992, "puts": 4751711, "deletes": 0, "write_bytes": 9955650910, "p50_us": 26.037, "p99_us": 80.931, "block_cache_hit_ratio": 0.081448, "compaction_write_bytes": 2466028, "recall": 1.0, "precision": 1.0, "are": 0.0}, {"source": "results_1M_10.csv", "case_id": "H5", "algo": "HK", "layout": "Bucket-Page{2048} + Heap-Slot + Scan", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 8512779, "mget_calls": 837434, "mget_keys": 5814992, "puts": 4751711, "deletes": 0, "write_bytes": 9911515810, "p50_us": 33.127, "p99_us": 102.55, "block_cache_hit_ratio": 0.081633, "compaction_write_bytes": 2470204, "recall": 1.0, "precision": 1.0, "are": 0.0}, {"source": "results_1M_10.csv", "case_id": "H6", "algo": "HK", "layout": "Bucket-Page{2048} + Heap-Slot + Index", "budget_bytes": 65536, "k": 10, "commands": 1000002, "measured": 900001, "gets": 2498200, "mget_calls": 837434, "mget_keys": 5814992, "puts": 4751711, "deletes": 0, "write_bytes": 9911515810, "p50_us": 32.87, "p99_us": 129.387, "block_cache_hit_ratio": 0.998777, "compaction_write_bytes": 2485036, "recall": 1.0, "precision": 1.0, "are": 0.0}];
+const tooltip = document.getElementById("tooltip");
+
+function showTip(evt, text) {
+  tooltip.textContent = text;
+  tooltip.style.display = "block";
+  const x = Math.min(evt.clientX + 14, window.innerWidth - 320);
+  const y = Math.min(evt.clientY + 14, window.innerHeight - 160);
+  tooltip.style.left = x + "px";
+  tooltip.style.top = y + "px";
+}
+function hideTip() { tooltip.style.display = "none"; }
+
+function fmtNum(n) { return Number(n).toLocaleString("en-US"); }
+function colorOf(algo) { return algo === "CC" ? "#38bdf8" : "#fb923c"; }
+
+// 元信息条
+if (ROWS.length > 0) {
+  const r0 = ROWS[0];
+  document.getElementById("meta-bar").innerHTML = [
+    `方案数: <b>${ROWS.length}</b>`,
+    `内存预算: <b>${(r0.budget_bytes / 1024).toFixed(0)} KiByte</b>`,
+    `Top-K: <b>k = ${r0.k}</b>`,
+    `总命令数: <b>${fmtNum(r0.commands)}</b> (统计 <b>${fmtNum(r0.measured)}</b>)`
+  ].map(s => `<span>${s}</span>`).join("");
+}
+
+function makeBarChart(containerId, items, opts) {
+  const W = 640, H = 260;
+  const pad = { l: 58, r: 18, t: 24, b: 36 };
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const maxVal = Math.max(opts.minMax || 0.001, ...items.map(d => Math.max(d.v1, d.v2 || 0))) * 1.15;
+  const step = plotW / Math.max(1, items.length);
+  const barW = Math.min(34, step * 0.62);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + plotH - (plotH * i / 4);
+    const val = (maxVal * i / 4);
+    svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#334155" stroke-dasharray="3,3" />`;
+    svg += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${opts.yFmt(val)}</text>`;
+  }
+
+  items.forEach((d, idx) => {
+    const cx = pad.l + step * idx + step / 2;
+    const x = cx - barW / 2;
+    const c = colorOf(d.algo);
+
+    if (d.v2 !== undefined) {
+      const h2 = Math.max(1, (d.v2 / maxVal) * plotH);
+      const y2 = pad.t + plotH - h2;
+      svg += `<rect x="${x}" y="${y2}" width="${barW}" height="${h2}" rx="3" fill="${c}" fill-opacity="0.32" data-tip="${d.tip}" class="hoverable" />`;
+    }
+    const h1 = Math.max(1, (d.v1 / maxVal) * plotH);
+    const y1 = pad.t + plotH - h1;
+    const topY = d.v2 !== undefined ? Math.min(y1, pad.t + plotH - (d.v2 / maxVal) * plotH) : y1;
+    svg += `<rect x="${x}" y="${y1}" width="${barW}" height="${h1}" rx="3" fill="${c}" data-tip="${d.tip}" class="hoverable" />`;
+    svg += `<text x="${cx}" y="${Math.max(12, topY - 5)}" text-anchor="middle" fill="#cbd5e1" font-size="10">${d.label}</text>`;
+    svg += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">${d.case_id}</text>`;
+  });
+  svg += `</svg>`;
+  const el = document.getElementById(containerId);
+  el.innerHTML = svg;
+  bindTips(el);
+}
+
+function makeGroupedReadChart(containerId) {
+  const W = 640, H = 260;
+  const pad = { l: 58, r: 18, t: 24, b: 36 };
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const maxVal = Math.max(1, ...ROWS.map(r => Math.max(r.gets, r.mget_keys) / 1e6)) * 1.15;
+  const step = plotW / Math.max(1, ROWS.length);
+  const bw = Math.min(16, step * 0.34);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + plotH - (plotH * i / 4);
+    const val = (maxVal * i / 4);
+    svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#334155" stroke-dasharray="3,3" />`;
+    svg += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${val.toFixed(1)}M</text>`;
+  }
+  ROWS.forEach((r, idx) => {
+    const cx = pad.l + step * idx + step / 2;
+    const gM = r.gets / 1e6;
+    const mM = r.mget_keys / 1e6;
+    const hG = Math.max(1, (gM / maxVal) * plotH);
+    const hM = Math.max(1, (mM / maxVal) * plotH);
+    const tip = `${r.case_id} (${r.layout})\nGets: ${fmtNum(r.gets)}\nMGetKeys: ${fmtNum(r.mget_keys)}\nMGetCalls: ${fmtNum(r.mget_calls)}`;
+    svg += `<rect x="${cx - bw - 1}" y="${pad.t + plotH - hG}" width="${bw}" height="${hG}" rx="2" fill="#38bdf8" data-tip="${tip}" class="hoverable" />`;
+    svg += `<rect x="${cx + 1}" y="${pad.t + plotH - hM}" width="${bw}" height="${hM}" rx="2" fill="#a78bfa" data-tip="${tip}" class="hoverable" />`;
+    svg += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">${r.case_id}</text>`;
+  });
+  svg += `<rect x="${W - 190}" y="4" width="10" height="10" fill="#38bdf8"/><text x="${W - 175}" y="13" fill="#cbd5e1" font-size="11">Gets</text>`;
+  svg += `<rect x="${W - 125}" y="4" width="10" height="10" fill="#a78bfa"/><text x="${W - 110}" y="13" fill="#cbd5e1" font-size="11">MGetKeys</text>`;
+  svg += `</svg>`;
+  const el = document.getElementById(containerId);
+  el.innerHTML = svg;
+  bindTips(el);
+}
+
+function makeParetoChart(containerId) {
+  const W = 640, H = 260;
+  const pad = { l: 58, r: 28, t: 24, b: 38 };
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  const maxX = Math.max(0.5, ...ROWS.map(r => r.write_bytes / (1024 ** 3))) * 1.15;
+  const maxY = Math.max(5, ...ROWS.map(r => r.p50_us)) * 1.18;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + plotH - (plotH * i / 4);
+    svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#334155" stroke-dasharray="3,3" />`;
+    svg += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${(maxY * i / 4).toFixed(0)}us</text>`;
+    const x = pad.l + (plotW * i / 4);
+    svg += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${pad.t + plotH}" stroke="#334155" stroke-dasharray="3,3" />`;
+    svg += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#94a3b8" font-size="11">${(maxX * i / 4).toFixed(1)} GiB</text>`;
+  }
+  ROWS.forEach(r => {
+    const gb = r.write_bytes / (1024 ** 3);
+    const cx = pad.l + (gb / maxX) * plotW;
+    const cy = pad.t + plotH - (r.p50_us / maxY) * plotH;
+    const stroke = r.recall >= 0.95 ? "#4ade80" : "#f87171";
+    const tip = `${r.case_id} (${r.layout})\nWriteBytes: ${gb.toFixed(2)} GiB\nP50 / P99: ${r.p50_us.toFixed(2)} / ${r.p99_us.toFixed(2)} us\nRecall: ${r.recall.toFixed(4)}  ARE: ${r.are.toFixed(4)}`;
+    svg += `<circle cx="${cx}" cy="${cy}" r="8" fill="${colorOf(r.algo)}" fill-opacity="0.85" stroke="${stroke}" stroke-width="2.2" data-tip="${tip}" class="hoverable" />`;
+    svg += `<text x="${cx + 11}" y="${cy + 4}" fill="#e2e8f0" font-size="11" font-weight="600">${r.case_id}</text>`;
+  });
+  svg += `</svg>`;
+  const el = document.getElementById(containerId);
+  el.innerHTML = svg;
+  bindTips(el);
+}
+
+function bindTips(root) {
+  root.querySelectorAll(".hoverable").forEach(node => {
+    node.addEventListener("mousemove", e => showTip(e, node.getAttribute("data-tip")));
+    node.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// 1. WriteBytes
+makeBarChart("chart-write", ROWS.map(r => {
+  const gib = r.write_bytes / (1024 ** 3);
+  return {
+    case_id: r.case_id, algo: r.algo, v1: gib, label: gib.toFixed(2),
+    tip: `${r.case_id} (${r.layout})\nWriteBytes: ${fmtNum(r.write_bytes)} Byte (${gib.toFixed(2)} GiB)\nPuts: ${fmtNum(r.puts)}`
+  };
+}), { yFmt: v => v.toFixed(1) + "G" });
+
+// 2. P50 / P99
+makeBarChart("chart-latency", ROWS.map(r => ({
+  case_id: r.case_id, algo: r.algo, v1: r.p50_us, v2: r.p99_us, label: r.p50_us.toFixed(1),
+  tip: `${r.case_id} (${r.layout})\nP50: ${r.p50_us.toFixed(3)} us\nP99: ${r.p99_us.toFixed(3)} us`
+})), { yFmt: v => v.toFixed(0) + "us" });
+
+// 3. Reads
+makeGroupedReadChart("chart-reads");
+
+// 4. Pareto
+makeParetoChart("chart-pareto");
+
+// 5. Compaction
+makeBarChart("chart-compact", ROWS.map(r => {
+  const kib = r.compaction_write_bytes / 1024;
+  return {
+    case_id: r.case_id, algo: r.algo, v1: kib, label: kib >= 1024 ? (kib/1024).toFixed(1)+"M" : kib.toFixed(0)+"K",
+    tip: `${r.case_id} (${r.layout})\nCompactionWriteBytes: ${fmtNum(r.compaction_write_bytes)} Byte (${kib.toFixed(1)} KiB)`
+  };
+}), { yFmt: v => v >= 1024 ? (v/1024).toFixed(1)+"M" : v.toFixed(0)+"K" });
+
+// 6. Recall + ARE
+makeBarChart("chart-acc", ROWS.map(r => ({
+  case_id: r.case_id, algo: r.algo, v1: r.recall,
+  label: r.are < 0.01 ? r.are.toFixed(4) : (r.are > 100 ? r.are.toFixed(0) : r.are.toFixed(2)),
+  tip: `${r.case_id} (${r.layout})\nRecall: ${r.recall.toFixed(6)}\nPrecision: ${r.precision.toFixed(6)}\nARE: ${r.are.toFixed(6)}`
+})), { minMax: 1.0, yFmt: v => Math.min(1, v).toFixed(2) });
+
+// 表格渲染与排序
+let sortKey = null, sortAsc = true;
+function renderTable(data) {
+  const tbody = document.querySelector("#data-table tbody");
+  tbody.innerHTML = data.map(r => {
+    const gib = (r.write_bytes / (1024 ** 3)).toFixed(2);
+    const ckib = (r.compaction_write_bytes / 1024).toFixed(1);
+    const recCls = r.recall >= 0.95 ? "num-good" : (r.recall >= 0.8 ? "num-warn" : "num-bad");
+    const areCls = r.are <= 0.05 ? "num-good" : (r.are <= 1 ? "num-warn" : "num-bad");
+    const badge = r.algo === "CC" ? `<span class="badge badge-cc">CC</span>` : `<span class="badge badge-hk">HK</span>`;
+    return `<tr>
+      <td><b>${r.case_id}</b></td>
+      <td>${badge}</td>
+      <td>${r.layout}</td>
+      <td>${fmtNum(r.gets)}</td>
+      <td>${fmtNum(r.mget_keys)}</td>
+      <td>${fmtNum(r.puts)}</td>
+      <td>${fmtNum(r.deletes)}</td>
+      <td>${gib}</td>
+      <td>${r.p50_us.toFixed(3)}</td>
+      <td>${r.p99_us.toFixed(3)}</td>
+      <td>${ckib}</td>
+      <td class="${recCls}">${r.recall.toFixed(4)}</td>
+      <td class="${areCls}">${r.are.toFixed(4)}</td>
+    </tr>`;
+  }).join("");
+}
+renderTable(ROWS);
+
+document.querySelectorAll("#data-table th").forEach(th => {
+  th.addEventListener("click", () => {
+    const k = th.getAttribute("data-k");
+    if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = true; }
+    const sorted = [...ROWS].sort((a, b) => {
+      const va = a[k], vb = b[k];
+      if (typeof va === "number") return sortAsc ? va - vb : vb - va;
+      return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+    });
+    renderTable(sorted);
+  });
+});
+</script>
+</body>
+</html>

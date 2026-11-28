@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="794" viewBox="0 0 1300 794" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <rect x="0" y="0" width="1300" height="794" fill="#f8fafc" rx="12" />
+  <rect x="0.5" y="0.5" width="1299" height="793" fill="none" stroke="#e2e8f0" rx="12" />
+  <text x="20" y="42" fill="#0f172a" font-size="18" font-weight="700">图 3｜轨道 A（E1-C / C2A_highcount）500 万高计数双热碰撞压力对照</text>
+  <text x="20" y="62" fill="#475569" font-size="12.5">commands = 5,000,000, universe = 100,000, ml = 0；16b4 与 16b4-24 全部 4 点达标且数值完全一致</text>
+  <rect x="20" y="75" width="11" height="11" rx="2.5" fill="#0284c7" />
+  <text x="36" y="84" fill="#334155" font-size="12" font-weight="500">CC 12b4（基线）</text>
+  <rect x="154.4" y="75" width="11" height="11" rx="2.5" fill="#16a34a" />
+  <text x="170.4" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b4（8/8/16/32）</text>
+  <rect x="328.6" y="75" width="11" height="11" rx="2.5" fill="#0d9488" />
+  <text x="344.6" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b4-24（8/8/24/24）</text>
+  <g transform="translate(20, 110)">
+    <rect x="0" y="0" width="622" height="324" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">1. 精度对照：Recall（红线 0.98）</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">16b4 与 16b4-24 全为 1.0000</text>
+    <g transform="translate(16, 52)"><line x1="56" y1="218" x2="574" y2="218" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="222" fill="#475569" font-size="11" text-anchor="end">0.94</text><line x1="56" y1="156.46153846153837" x2="574" y2="156.46153846153837" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="160.46153846153837" fill="#475569" font-size="11" text-anchor="end">0.96</text><line x1="56" y1="94.92307692307672" x2="574" y2="94.92307692307672" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="98.92307692307672" fill="#475569" font-size="11" text-anchor="end">0.98</text><line x1="56" y1="33.38461538461506" x2="574" y2="33.38461538461506" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="37.38461538461506" fill="#475569" font-size="11" text-anchor="end">1.00</text><line x1="56" y1="94.92307692307672" x2="574" y2="94.92307692307672" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" /><rect x="65.75" y="94.92307692307672" width="34" height="123.07692307692328" rx="3" fill="#0284c7" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 12b4（基线）: 0.98</title>
+      </rect><text x="82.75" y="90.92307692307672" fill="#334155" font-size="9.5" text-anchor="middle">0.98</text><rect x="103.75" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#16a34a" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 16b4（8/8/16/32）: 1.00</title>
+      </rect><text x="120.75" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><rect x="141.75" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#0d9488" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 16b4-24（8/8/24/24）: 1.00</title>
+      </rect><text x="158.75" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><text x="120.75" y="246" fill="#334155" font-size="11" text-anchor="middle">16 KiB / a=1.0</text><rect x="195.25" y="125.69230769230754" width="34" height="92.30769230769246" rx="3" fill="#0284c7" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 12b4（基线）: 0.97</title>
+      </rect><text x="212.25" y="121.69230769230754" fill="#334155" font-size="9.5" text-anchor="middle">0.97</text><rect x="233.25" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#16a34a" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 16b4（8/8/16/32）: 1.00</title>
+      </rect><text x="250.25" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><rect x="271.25" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#0d9488" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 16b4-24（8/8/24/24）: 1.00</title>
+      </rect><text x="288.25" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><text x="250.25" y="246" fill="#334155" font-size="11" text-anchor="middle">16 KiB / a=1.2</text><rect x="324.75" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#0284c7" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 12b4（基线）: 1.00</title>
+      </rect><text x="341.75" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><rect x="362.75" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#16a34a" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 16b4（8/8/16/32）: 1.00</title>
+      </rect><text x="379.75" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><rect x="400.75" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#0d9488" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 16b4-24（8/8/24/24）: 1.00</title>
+      </rect><text x="417.75" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><text x="379.75" y="246" fill="#334155" font-size="11" text-anchor="middle">64 KiB / a=1.0</text><rect x="454.25" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#0284c7" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 12b4（基线）: 1.00</title>
+      </rect><text x="471.25" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><rect x="492.25" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#16a34a" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 16b4（8/8/16/32）: 1.00</title>
+      </rect><text x="509.25" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><rect x="530.25" y="33.38461538461506" width="34" height="184.61538461538493" rx="3" fill="#0d9488" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 16b4-24（8/8/24/24）: 1.00</title>
+      </rect><text x="547.25" y="29.38461538461506" fill="#334155" font-size="9.5" text-anchor="middle">1.00</text><text x="509.25" y="246" fill="#334155" font-size="11" text-anchor="middle">64 KiB / a=1.2</text></g>
+  </g>
+  <g transform="translate(658, 110)">
+    <rect x="0" y="0" width="622" height="324" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">2. 误差对照：ARE（log10，红线 0.05）</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">16 KiB 下消除 12b4 的百至千级 ARE 爆炸</text>
+    <g transform="translate(16, 52)"><line x1="56" y1="206.23529411764704" x2="574" y2="206.23529411764704" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="210.23529411764704" fill="#475569" font-size="11" text-anchor="end">1e-4</text><line x1="56" y1="159.17647058823528" x2="574" y2="159.17647058823528" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="163.17647058823528" fill="#475569" font-size="11" text-anchor="end">1e-2</text><line x1="56" y1="112.11764705882352" x2="574" y2="112.11764705882352" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="116.11764705882352" fill="#475569" font-size="11" text-anchor="end">1e0</text><line x1="56" y1="65.05882352941177" x2="574" y2="65.05882352941177" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="69.05882352941177" fill="#475569" font-size="11" text-anchor="end">1e2</text><line x1="56" y1="18" x2="574" y2="18" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="22" fill="#475569" font-size="11" text-anchor="end">1e4</text><line x1="56" y1="142.7301175450349" x2="574" y2="142.7301175450349" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" /><rect x="65.75" y="66.05232339881671" width="34" height="151.94767660118328" rx="3" fill="#0284c7" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 12b4（基线）: 90.7</title>
+      </rect><text x="82.75" y="62.05232339881671" fill="#334155" font-size="9.5" text-anchor="middle">90.7</text><rect x="103.75" y="206.13361473452605" width="34" height="11.866385265473951" rx="3" fill="#16a34a" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 16b4（8/8/16/32）: 0.0001</title>
+      </rect><text x="120.75" y="202.13361473452605" fill="#334155" font-size="9.5" text-anchor="middle">0.0001</text><rect x="141.75" y="206.13361473452605" width="34" height="11.866385265473951" rx="3" fill="#0d9488" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 16b4-24（8/8/24/24）: 0.0001</title>
+      </rect><text x="158.75" y="202.13361473452605" fill="#334155" font-size="9.5" text-anchor="middle">0.0001</text><text x="120.75" y="246" fill="#334155" font-size="11" text-anchor="middle">16 KiB / a=1.0</text><rect x="195.25" y="28.675530033228895" width="34" height="189.32446996677112" rx="3" fill="#0284c7" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 12b4（基线）: 3518.0</title>
+      </rect><text x="212.25" y="24.675530033228895" fill="#334155" font-size="9.5" text-anchor="middle">3518.0</text><rect x="233.25" y="196.99536580565493" width="34" height="21.004634194345073" rx="3" fill="#16a34a" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 16b4（8/8/16/32）: 0.0002</title>
+      </rect><text x="250.25" y="192.99536580565493" fill="#334155" font-size="9.5" text-anchor="middle">0.0002</text><rect x="271.25" y="196.99536580565493" width="34" height="21.004634194345073" rx="3" fill="#0d9488" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 16b4-24（8/8/24/24）: 0.0002</title>
+      </rect><text x="288.25" y="192.99536580565493" fill="#334155" font-size="9.5" text-anchor="middle">0.0002</text><text x="250.25" y="246" fill="#334155" font-size="11" text-anchor="middle">16 KiB / a=1.2</text><rect x="324.75" y="196.55012456557105" width="34" height="21.449875434428947" rx="3" fill="#0284c7" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 12b4（基线）: 0.0003</title>
+      </rect><text x="341.75" y="192.55012456557105" fill="#334155" font-size="9.5" text-anchor="middle">0.0003</text><rect x="362.75" y="201.82304186267146" width="34" height="16.17695813732854" rx="3" fill="#16a34a" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 16b4（8/8/16/32）: 0.0002</title>
+      </rect><text x="379.75" y="197.82304186267146" fill="#334155" font-size="9.5" text-anchor="middle">0.0002</text><rect x="400.75" y="201.82304186267146" width="34" height="16.17695813732854" rx="3" fill="#0d9488" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 16b4-24（8/8/24/24）: 0.0002</title>
+      </rect><text x="417.75" y="197.82304186267146" fill="#334155" font-size="9.5" text-anchor="middle">0.0002</text><text x="379.75" y="246" fill="#334155" font-size="11" text-anchor="middle">64 KiB / a=1.0</text><rect x="454.25" y="192.81075435572006" width="34" height="25.189245644279936" rx="3" fill="#0284c7" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 12b4（基线）: 0.0004</title>
+      </rect><text x="471.25" y="188.81075435572006" fill="#334155" font-size="9.5" text-anchor="middle">0.0004</text><rect x="492.25" y="192.81075435572006" width="34" height="25.189245644279936" rx="3" fill="#16a34a" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 16b4（8/8/16/32）: 0.0004</title>
+      </rect><text x="509.25" y="188.81075435572006" fill="#334155" font-size="9.5" text-anchor="middle">0.0004</text><rect x="530.25" y="192.81075435572006" width="34" height="25.189245644279936" rx="3" fill="#0d9488" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 16b4-24（8/8/24/24）: 0.0004</title>
+      </rect><text x="547.25" y="188.81075435572006" fill="#334155" font-size="9.5" text-anchor="middle">0.0004</text><text x="509.25" y="246" fill="#334155" font-size="11" text-anchor="middle">64 KiB / a=1.2</text></g>
+  </g>
+  <g transform="translate(20, 450)">
+    <rect x="0" y="0" width="622" height="324" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">3. puts 相对 12b4 增幅（%）</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">最高仅 +0.137%（远低于 +5% 上限）</text>
+    <g transform="translate(16, 52)"><line x1="56" y1="218" x2="574" y2="218" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="222" fill="#475569" font-size="11" text-anchor="end">+0.0%</text><line x1="56" y1="178" x2="574" y2="178" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="182" fill="#475569" font-size="11" text-anchor="end">+0.1%</text><line x1="56" y1="138" x2="574" y2="138" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="142" fill="#475569" font-size="11" text-anchor="end">+0.2%</text><line x1="56" y1="98" x2="574" y2="98" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="102" fill="#475569" font-size="11" text-anchor="end">+0.3%</text><line x1="56" y1="57.99999999999999" x2="574" y2="57.99999999999999" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="61.99999999999999" fill="#475569" font-size="11" text-anchor="end">+0.4%</text><line x1="56" y1="18" x2="574" y2="18" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="22" fill="#475569" font-size="11" text-anchor="end">+0.5%</text><rect x="84.75" y="163.07673448155677" width="34" height="54.92326551844323" rx="3" fill="#16a34a" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 16b4（8/8/16/32）: +0.137%</title>
+      </rect><text x="101.75" y="159.07673448155677" fill="#334155" font-size="9.5" text-anchor="middle">+0.137%</text><rect x="122.75" y="163.07673448155677" width="34" height="54.92326551844323" rx="3" fill="#0d9488" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 16b4-24（8/8/24/24）: +0.137%</title>
+      </rect><text x="139.75" y="159.07673448155677" fill="#334155" font-size="9.5" text-anchor="middle">+0.137%</text><text x="120.75" y="246" fill="#334155" font-size="11" text-anchor="middle">16 KiB / a=1.0</text><rect x="214.25" y="181.7071036089367" width="34" height="36.292896391063294" rx="3" fill="#16a34a" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 16b4（8/8/16/32）: +0.091%</title>
+      </rect><text x="231.25" y="177.7071036089367" fill="#334155" font-size="9.5" text-anchor="middle">+0.091%</text><rect x="252.25" y="181.7071036089367" width="34" height="36.292896391063294" rx="3" fill="#0d9488" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 16b4-24（8/8/24/24）: +0.091%</title>
+      </rect><text x="269.25" y="177.7071036089367" fill="#334155" font-size="9.5" text-anchor="middle">+0.091%</text><text x="250.25" y="246" fill="#334155" font-size="11" text-anchor="middle">16 KiB / a=1.2</text><rect x="343.75" y="214.40575225598343" width="34" height="3.5942477440165703" rx="3" fill="#16a34a" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 16b4（8/8/16/32）: +0.009%</title>
+      </rect><text x="360.75" y="210.40575225598343" fill="#334155" font-size="9.5" text-anchor="middle">+0.009%</text><rect x="381.75" y="214.40575225598343" width="34" height="3.5942477440165703" rx="3" fill="#0d9488" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 16b4-24（8/8/24/24）: +0.009%</title>
+      </rect><text x="398.75" y="210.40575225598343" fill="#334155" font-size="9.5" text-anchor="middle">+0.009%</text><text x="379.75" y="246" fill="#334155" font-size="11" text-anchor="middle">64 KiB / a=1.0</text><rect x="473.25" y="216.60783765038778" width="34" height="2" rx="3" fill="#16a34a" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 16b4（8/8/16/32）: +0.003%</title>
+      </rect><text x="490.25" y="212.60783765038778" fill="#334155" font-size="9.5" text-anchor="middle">+0.003%</text><rect x="511.25" y="216.60783765038778" width="34" height="2" rx="3" fill="#0d9488" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 16b4-24（8/8/24/24）: +0.003%</title>
+      </rect><text x="528.25" y="212.60783765038778" fill="#334155" font-size="9.5" text-anchor="middle">+0.003%</text><text x="509.25" y="246" fill="#334155" font-size="11" text-anchor="middle">64 KiB / a=1.2</text></g>
+  </g>
+  <g transform="translate(658, 450)">
+    <rect x="0" y="0" width="622" height="324" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">4. write_bytes 相对 12b4 增幅（%）</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">最高仅 +0.324%（远低于 +5% 上限）</text>
+    <g transform="translate(16, 52)"><line x1="56" y1="218" x2="574" y2="218" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="222" fill="#475569" font-size="11" text-anchor="end">+0.0%</text><line x1="56" y1="178" x2="574" y2="178" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="182" fill="#475569" font-size="11" text-anchor="end">+0.1%</text><line x1="56" y1="138" x2="574" y2="138" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="142" fill="#475569" font-size="11" text-anchor="end">+0.2%</text><line x1="56" y1="98" x2="574" y2="98" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="102" fill="#475569" font-size="11" text-anchor="end">+0.3%</text><line x1="56" y1="57.99999999999999" x2="574" y2="57.99999999999999" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="61.99999999999999" fill="#475569" font-size="11" text-anchor="end">+0.4%</text><line x1="56" y1="18" x2="574" y2="18" stroke="#cbd5e1" stroke-dasharray="3 3" /><text x="48" y="22" fill="#475569" font-size="11" text-anchor="end">+0.5%</text><rect x="84.75" y="88.3891325257349" width="34" height="129.6108674742651" rx="3" fill="#16a34a" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 16b4（8/8/16/32）: +0.324%</title>
+      </rect><text x="101.75" y="84.3891325257349" fill="#334155" font-size="9.5" text-anchor="middle">+0.324%</text><rect x="122.75" y="88.3891325257349" width="34" height="129.6108674742651" rx="3" fill="#0d9488" opacity="0.9">
+        <title>16 KiB / a=1.0 | CC 16b4-24（8/8/24/24）: +0.324%</title>
+      </rect><text x="139.75" y="84.3891325257349" fill="#334155" font-size="9.5" text-anchor="middle">+0.324%</text><text x="120.75" y="246" fill="#334155" font-size="11" text-anchor="middle">16 KiB / a=1.0</text><rect x="214.25" y="128.92188235624945" width="34" height="89.07811764375055" rx="3" fill="#16a34a" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 16b4（8/8/16/32）: +0.223%</title>
+      </rect><text x="231.25" y="124.92188235624945" fill="#334155" font-size="9.5" text-anchor="middle">+0.223%</text><rect x="252.25" y="128.92188235624945" width="34" height="89.07811764375055" rx="3" fill="#0d9488" opacity="0.9">
+        <title>16 KiB / a=1.2 | CC 16b4-24（8/8/24/24）: +0.223%</title>
+      </rect><text x="269.25" y="124.92188235624945" fill="#334155" font-size="9.5" text-anchor="middle">+0.223%</text><text x="250.25" y="246" fill="#334155" font-size="11" text-anchor="middle">16 KiB / a=1.2</text><rect x="343.75" y="216.12863866613134" width="34" height="2" rx="3" fill="#16a34a" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 16b4（8/8/16/32）: +0.005%</title>
+      </rect><text x="360.75" y="212.12863866613134" fill="#334155" font-size="9.5" text-anchor="middle">+0.005%</text><rect x="381.75" y="216.12863866613134" width="34" height="2" rx="3" fill="#0d9488" opacity="0.9">
+        <title>64 KiB / a=1.0 | CC 16b4-24（8/8/24/24）: +0.005%</title>
+      </rect><text x="398.75" y="212.12863866613134" fill="#334155" font-size="9.5" text-anchor="middle">+0.005%</text><text x="379.75" y="246" fill="#334155" font-size="11" text-anchor="middle">64 KiB / a=1.0</text><rect x="473.25" y="217.49129519580248" width="34" height="2" rx="3" fill="#16a34a" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 16b4（8/8/16/32）: +0.001%</title>
+      </rect><text x="490.25" y="213.49129519580248" fill="#334155" font-size="9.5" text-anchor="middle">+0.001%</text><rect x="511.25" y="217.49129519580248" width="34" height="2" rx="3" fill="#0d9488" opacity="0.9">
+        <title>64 KiB / a=1.2 | CC 16b4-24（8/8/24/24）: +0.001%</title>
+      </rect><text x="528.25" y="213.49129519580248" fill="#334155" font-size="9.5" text-anchor="middle">+0.001%</text><text x="509.25" y="246" fill="#334155" font-size="11" text-anchor="middle">64 KiB / a=1.2</text></g>
+  </g>
+</svg>

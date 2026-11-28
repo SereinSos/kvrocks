@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="864" viewBox="0 0 1400 864" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <rect x="0" y="0" width="1400" height="864" fill="#f8fafc" rx="12" />
+  <rect x="0.5" y="0.5" width="1399" height="863" fill="none" stroke="#e2e8f0" rx="12" />
+  <text x="20" y="42" fill="#0f172a" font-size="18" font-weight="700">图 7｜轨道 B4（C2B4）冷数据稀疏写入与 512 / 1024 / 2048 B 页规格对照</text>
+  <text x="20" y="62" fill="#475569" font-size="12.5">左：2,000 实例稀疏落盘（WAL MiB + 页利用率）；右：单 Key 稀疏梯度（WriteBytes + 页利用率）；512 B 页全面胜出</text>
+  <rect x="20" y="75" width="11" height="11" rx="2.5" fill="#0284c7" />
+  <text x="36" y="84" fill="#334155" font-size="12" font-weight="500">M1</text>
+  <rect x="68.4" y="75" width="11" height="11" rx="2.5" fill="#d97706" />
+  <text x="84.4" y="84" fill="#334155" font-size="12" font-weight="500">M10</text>
+  <rect x="124" y="75" width="11" height="11" rx="2.5" fill="#ea580c" />
+  <text x="140" y="84" fill="#334155" font-size="12" font-weight="500">H1</text>
+  <rect x="172.4" y="75" width="11" height="11" rx="2.5" fill="#0d9488" />
+  <text x="188.4" y="84" fill="#334155" font-size="12" font-weight="500">H10</text>
+  <g transform="translate(20, 110)">
+    <rect x="0" y="0" width="672" height="359" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">RocksDB 稀疏多 Key · CC（M1 蓝 / M10 黄）</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">X 轴为页规格 512 / 1024 / 2048 B；柱状为物理写入或 SST，折线为页利用率。</text>
+    <g transform="translate(16, 52)"><line x1="56" y1="255" x2="584" y2="255" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="259" text-anchor="end" fill="#475569" font-size="10.5">0.0</text><text x="592" y="259" text-anchor="start" fill="#475569" font-size="10.5">0.0%</text><line x1="56" y1="196.25" x2="584" y2="196.25" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="200.25" text-anchor="end" fill="#475569" font-size="10.5">94.6</text><text x="592" y="200.25" text-anchor="start" fill="#475569" font-size="10.5">2.9%</text><line x1="56" y1="137.5" x2="584" y2="137.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="141.5" text-anchor="end" fill="#475569" font-size="10.5">189.1</text><text x="592" y="141.5" text-anchor="start" fill="#475569" font-size="10.5">5.8%</text><line x1="56" y1="78.75" x2="584" y2="78.75" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="82.75" text-anchor="end" fill="#475569" font-size="10.5">283.7</text><text x="592" y="82.75" text-anchor="start" fill="#475569" font-size="10.5">8.6%</text><line x1="56" y1="20" x2="584" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="24" text-anchor="end" fill="#475569" font-size="10.5">378.2</text><text x="592" y="24" text-anchor="start" fill="#475569" font-size="10.5">11.5%</text><text x="14" y="137.5" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 137.5)">wal_mib（柱状）</text><text x="630" y="137.5" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 137.5)">util_pct（折线）</text><text x="144" y="281" text-anchor="middle" fill="#334155" font-size="11.5">512 B</text><rect x="113" y="132.46378781051303" width="28" height="122.53621218948697" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="M1 · 512 B (RocksDB 稀疏)
+WAL: 197.2 MiB | SST_compact: 35.9 MiB
+page_util: 4.1% | payload_ratio: 3.8%
+已分配页数: 58,682 | SA_compact: 0.96" class="hover-target" /><rect x="147" y="193.3693702344567" width="28" height="61.63062976554329" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="M10 · 512 B (RocksDB 稀疏)
+WAL: 99.2 MiB | SST_compact: 37.6 MiB
+page_util: 4.1% | payload_ratio: 3.8%
+已分配页数: 58,682 | SA_compact: 0.91" class="hover-target" /><text x="320" y="281" text-anchor="middle" fill="#334155" font-size="11.5">1024 B</text><rect x="289" y="105.19192970981894" width="28" height="149.80807029018106" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="M1 · 1024 B (RocksDB 稀疏)
+WAL: 241.1 MiB | SST_compact: 51.5 MiB
+page_util: 2.7% | payload_ratio: 2.5%
+已分配页数: 45,476 | SA_compact: 0.98" class="hover-target" /><rect x="323" y="166.10389713078638" width="28" height="88.89610286921362" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="M10 · 1024 B (RocksDB 稀疏)
+WAL: 143.1 MiB | SST_compact: 53.2 MiB
+page_util: 2.7% | payload_ratio: 2.5%
+已分配页数: 45,476 | SA_compact: 0.95" class="hover-target" /><text x="496" y="281" text-anchor="middle" fill="#334155" font-size="11.5">2048 B</text><rect x="465" y="50.652173913043484" width="28" height="204.3478260869565" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="M1 · 2048 B (RocksDB 稀疏)
+WAL: 328.9 MiB | SST_compact: 64.2 MiB
+page_util: 2.1% | payload_ratio: 2.0%
+已分配页数: 29,314 | SA_compact: 0.99" class="hover-target" /><rect x="499" y="111.56335920742673" width="28" height="143.43664079257326" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="M10 · 2048 B (RocksDB 稀疏)
+WAL: 230.9 MiB | SST_compact: 65.9 MiB
+page_util: 2.1% | payload_ratio: 2.0%
+已分配页数: 29,314 | SA_compact: 0.96" class="hover-target" /><path d="M127.0,171.0 L303.0,200.8 L479.0,212.9" fill="none" stroke="#0284c7" stroke-width="2" stroke-linejoin="round" /><circle cx="127.0" cy="171.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="M1 · 512 B
+util_pct: 4.1% | wal_mib: 197.2 MiB" class="hover-target" /><circle cx="303.0" cy="200.8" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="M1 · 1024 B
+util_pct: 2.7% | wal_mib: 241.1 MiB" class="hover-target" /><circle cx="479.0" cy="212.9" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="M1 · 2048 B
+util_pct: 2.1% | wal_mib: 328.9 MiB" class="hover-target" /><path d="M161.0,171.0 L337.0,200.8 L513.0,212.9" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round" /><circle cx="161.0" cy="171.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="M10 · 512 B
+util_pct: 4.1% | wal_mib: 99.2 MiB" class="hover-target" /><circle cx="337.0" cy="200.8" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="M10 · 1024 B
+util_pct: 2.7% | wal_mib: 143.1 MiB" class="hover-target" /><circle cx="513.0" cy="212.9" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="M10 · 2048 B
+util_pct: 2.1% | wal_mib: 230.9 MiB" class="hover-target" /><line x1="56" y1="255" x2="584" y2="255" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+  <g transform="translate(708, 110)">
+    <rect x="0" y="0" width="672" height="359" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">RocksDB 稀疏多 Key · HK（H1 橙 / H10 青）</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">X 轴为页规格 512 / 1024 / 2048 B；柱状为物理写入或 SST，折线为页利用率。</text>
+    <g transform="translate(16, 52)"><line x1="56" y1="255" x2="584" y2="255" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="259" text-anchor="end" fill="#475569" font-size="10.5">0.0</text><text x="592" y="259" text-anchor="start" fill="#475569" font-size="10.5">0.0%</text><line x1="56" y1="196.25" x2="584" y2="196.25" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="200.25" text-anchor="end" fill="#475569" font-size="10.5">400.2</text><text x="592" y="200.25" text-anchor="start" fill="#475569" font-size="10.5">2.9%</text><line x1="56" y1="137.5" x2="584" y2="137.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="141.5" text-anchor="end" fill="#475569" font-size="10.5">800.4</text><text x="592" y="141.5" text-anchor="start" fill="#475569" font-size="10.5">5.8%</text><line x1="56" y1="78.75" x2="584" y2="78.75" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="82.75" text-anchor="end" fill="#475569" font-size="10.5">1200.5</text><text x="592" y="82.75" text-anchor="start" fill="#475569" font-size="10.5">8.6%</text><line x1="56" y1="20" x2="584" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="24" text-anchor="end" fill="#475569" font-size="10.5">1600.7</text><text x="592" y="24" text-anchor="start" fill="#475569" font-size="10.5">11.5%</text><text x="14" y="137.5" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 137.5)">wal_mib（柱状）</text><text x="630" y="137.5" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 137.5)">util_pct（折线）</text><text x="144" y="281" text-anchor="middle" fill="#334155" font-size="11.5">512 B</text><rect x="113" y="184.5767882841121" width="28" height="70.4232117158879" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1.2" data-tip="H1 · 512 B (RocksDB 稀疏)
+WAL: 479.7 MiB | SST_compact: 120.7 MiB
+page_util: 3.7% | payload_ratio: 3.4%
+已分配页数: 225,848 | SA_compact: 0.95" class="hover-target" /><rect x="147" y="198.97276882950268" width="28" height="56.027231170497316" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1.2" data-tip="H10 · 512 B (RocksDB 稀疏)
+WAL: 381.6 MiB | SST_compact: 122.4 MiB
+page_util: 3.7% | payload_ratio: 3.4%
+已分配页数: 225,848 | SA_compact: 0.94" class="hover-target" /><text x="320" y="281" text-anchor="middle" fill="#334155" font-size="11.5">1024 B</text><rect x="289" y="139.7039524342944" width="28" height="115.2960475657056" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1.2" data-tip="H1 · 1024 B (RocksDB 稀疏)
+WAL: 785.4 MiB | SST_compact: 132.0 MiB
+page_util: 3.3% | payload_ratio: 3.2%
+已分配页数: 126,321 | SA_compact: 0.98" class="hover-target" /><rect x="323" y="154.0965879310648" width="28" height="100.90341206893521" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1.2" data-tip="H10 · 1024 B (RocksDB 稀疏)
+WAL: 687.3 MiB | SST_compact: 133.7 MiB
+page_util: 3.3% | payload_ratio: 3.2%
+已分配页数: 126,321 | SA_compact: 0.96" class="hover-target" /><text x="496" y="281" text-anchor="middle" fill="#334155" font-size="11.5">2048 B</text><rect x="465" y="50.652173913043455" width="28" height="204.34782608695656" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1.2" data-tip="H1 · 2048 B (RocksDB 稀疏)
+WAL: 1391.9 MiB | SST_compact: 132.6 MiB
+page_util: 3.3% | payload_ratio: 3.2%
+已分配页数: 63,976 | SA_compact: 0.99" class="hover-target" /><rect x="499" y="65.04540583987922" width="28" height="189.9545941601208" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1.2" data-tip="H10 · 2048 B (RocksDB 稀疏)
+WAL: 1293.9 MiB | SST_compact: 134.3 MiB
+page_util: 3.3% | payload_ratio: 3.2%
+已分配页数: 63,976 | SA_compact: 0.98" class="hover-target" /><path d="M127.0,179.0 L303.0,187.1 L479.0,188.0" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" /><circle cx="127.0" cy="179.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2" data-tip="H1 · 512 B
+util_pct: 3.7% | wal_mib: 479.7 MiB" class="hover-target" /><circle cx="303.0" cy="187.1" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2" data-tip="H1 · 1024 B
+util_pct: 3.3% | wal_mib: 785.4 MiB" class="hover-target" /><circle cx="479.0" cy="188.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2" data-tip="H1 · 2048 B
+util_pct: 3.3% | wal_mib: 1391.9 MiB" class="hover-target" /><path d="M161.0,179.0 L337.0,187.1 L513.0,188.0" fill="none" stroke="#0d9488" stroke-width="2" stroke-linejoin="round" /><circle cx="161.0" cy="179.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2" data-tip="H10 · 512 B
+util_pct: 3.7% | wal_mib: 381.6 MiB" class="hover-target" /><circle cx="337.0" cy="187.1" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2" data-tip="H10 · 1024 B
+util_pct: 3.3% | wal_mib: 687.3 MiB" class="hover-target" /><circle cx="513.0" cy="188.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2" data-tip="H10 · 2048 B
+util_pct: 3.3% | wal_mib: 1293.9 MiB" class="hover-target" /><line x1="56" y1="255" x2="584" y2="255" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+  <g transform="translate(20, 485)">
+    <rect x="0" y="0" width="672" height="359" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">内存桩单 Key 稀疏梯度 · M10（512 蓝 / 1024 黄 / 2048 紫）</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">X 轴为命令数 n = 10 → 1000；柱状为逻辑 WriteBytes (KiB)，折线为页利用率。</text>
+    <g transform="translate(16, 52)"><line x1="56" y1="255" x2="584" y2="255" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="259" text-anchor="end" fill="#475569" font-size="10.5">0</text><text x="592" y="259" text-anchor="start" fill="#475569" font-size="10.5">0.0%</text><line x1="56" y1="196.25" x2="584" y2="196.25" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="200.25" text-anchor="end" fill="#475569" font-size="10.5">904</text><text x="592" y="200.25" text-anchor="start" fill="#475569" font-size="10.5">3.9%</text><line x1="56" y1="137.5" x2="584" y2="137.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="141.5" text-anchor="end" fill="#475569" font-size="10.5">1808</text><text x="592" y="141.5" text-anchor="start" fill="#475569" font-size="10.5">7.8%</text><line x1="56" y1="78.75" x2="584" y2="78.75" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="82.75" text-anchor="end" fill="#475569" font-size="10.5">2713</text><text x="592" y="82.75" text-anchor="start" fill="#475569" font-size="10.5">11.6%</text><line x1="56" y1="20" x2="584" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="24" text-anchor="end" fill="#475569" font-size="10.5">3617</text><text x="592" y="24" text-anchor="start" fill="#475569" font-size="10.5">15.5%</text><text x="14" y="137.5" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 137.5)">WriteBytes KiB（柱状）</text><text x="630" y="137.5" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 137.5)">util_pct（折线）</text><text x="122" y="281" text-anchor="middle" fill="#334155" font-size="11.5">n = 10</text><rect x="88" y="254.58256246085338" width="20" height="1" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="M10 · n=10 · 512 B
+WriteBytes: 6.4 KiB
+page_util: 3.1% | payload_ratio: 2.9%
+已分配页数: 5 | 非空桶数: 5" class="hover-target" /><rect x="112" y="254.29018486845519" width="20" height="1" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="M10 · n=10 · 1024 B
+WriteBytes: 10.9 KiB
+page_util: 1.6% | payload_ratio: 1.5%
+已分配页数: 5 | 非空桶数: 5" class="hover-target" /><rect x="136" y="253.70542968365882" width="20" height="1.2945703163411793" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1.2" data-tip="M10 · n=10 · 2048 B
+WriteBytes: 19.9 KiB
+page_util: 0.8% | payload_ratio: 0.8%
+已分配页数: 5 | 非空桶数: 5" class="hover-target" /><text x="254" y="281" text-anchor="middle" fill="#334155" font-size="11.5">n = 50</text><rect x="220" y="252.50178321495363" width="20" height="2.498216785046367" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="M10 · n=50 · 512 B
+WriteBytes: 38.5 KiB
+page_util: 3.3% | payload_ratio: 3.1%
+已分配页数: 16 | 非空桶数: 17" class="hover-target" /><rect x="244" y="251.00740885380736" width="20" height="3.9925911461926376" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="M10 · n=50 · 1024 B
+WriteBytes: 61.5 KiB
+page_util: 1.9% | payload_ratio: 1.8%
+已分配页数: 14 | 非空桶数: 17" class="hover-target" /><rect x="268" y="248.01866013151485" width="20" height="6.981339868485151" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1.2" data-tip="M10 · n=50 · 2048 B
+WriteBytes: 107.5 KiB
+page_util: 1.3% | payload_ratio: 1.3%
+已分配页数: 10 | 非空桶数: 17" class="hover-target" /><text x="386" y="281" text-anchor="middle" fill="#334155" font-size="11.5">n = 200</text><rect x="352" y="238.2508501354779" width="20" height="16.74914986452211" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="M10 · n=200 · 512 B
+WriteBytes: 257.8 KiB
+page_util: 5.3% | payload_ratio: 4.9%
+已分配页数: 40 | 非空桶数: 68" class="hover-target" /><rect x="376" y="232.3708118883589" width="20" height="22.6291881116411" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="M10 · n=200 · 1024 B
+WriteBytes: 348.3 KiB
+page_util: 3.8% | payload_ratio: 3.6%
+已分配页数: 28 | 非空桶数: 68" class="hover-target" /><rect x="400" y="220.6107353941209" width="20" height="34.389264605879106" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1.2" data-tip="M10 · n=200 · 2048 B
+WriteBytes: 529.3 KiB
+page_util: 3.5% | payload_ratio: 3.5%
+已分配页数: 15 | 非空桶数: 68" class="hover-target" /><text x="518" y="281" text-anchor="middle" fill="#334155" font-size="11.5">n = 1000</text><rect x="484" y="138.7552884223625" width="20" height="116.2447115776375" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="M10 · n=1000 · 512 B
+WriteBytes: 1789.1 KiB
+page_util: 13.5% | payload_ratio: 12.4%
+已分配页数: 63 | 非空桶数: 272" class="hover-target" /><rect x="508" y="109.38758358592283" width="20" height="145.6124164140772" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="M10 · n=1000 · 1024 B
+WriteBytes: 2241.1 KiB
+page_util: 13.3% | payload_ratio: 12.7%
+已分配页数: 32 | 非空桶数: 272" class="hover-target" /><rect x="532" y="50.652173913043455" width="20" height="204.34782608695656" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1.2" data-tip="M10 · n=1000 · 2048 B
+WriteBytes: 3145.1 KiB
+page_util: 13.3% | payload_ratio: 13.0%
+已分配页数: 16 | 非空桶数: 272" class="hover-target" /><path d="M98.0,207.7 L230.0,204.7 L362.0,174.5 L494.0,50.7" fill="none" stroke="#0284c7" stroke-width="2" stroke-linejoin="round" /><circle cx="98.0" cy="207.7" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="M10 · n=10 · 512 B
+util_pct: 3.1% | WriteBytes: 6.4 KiB" class="hover-target" /><circle cx="230.0" cy="204.7" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="M10 · n=50 · 512 B
+util_pct: 3.3% | WriteBytes: 38.5 KiB" class="hover-target" /><circle cx="362.0" cy="174.5" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="M10 · n=200 · 512 B
+util_pct: 5.3% | WriteBytes: 257.8 KiB" class="hover-target" /><circle cx="494.0" cy="50.7" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="M10 · n=1000 · 512 B
+util_pct: 13.5% | WriteBytes: 1789.1 KiB" class="hover-target" /><path d="M122.0,231.3 L254.0,226.3 L386.0,197.5 L518.0,53.8" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round" /><circle cx="122.0" cy="231.3" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="M10 · n=10 · 1024 B
+util_pct: 1.6% | WriteBytes: 10.9 KiB" class="hover-target" /><circle cx="254.0" cy="226.3" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="M10 · n=50 · 1024 B
+util_pct: 1.9% | WriteBytes: 61.5 KiB" class="hover-target" /><circle cx="386.0" cy="197.5" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="M10 · n=200 · 1024 B
+util_pct: 3.8% | WriteBytes: 348.3 KiB" class="hover-target" /><circle cx="518.0" cy="53.8" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="M10 · n=1000 · 1024 B
+util_pct: 13.3% | WriteBytes: 2241.1 KiB" class="hover-target" /><path d="M146.0,243.2 L278.0,234.9 L410.0,201.4 L542.0,53.8" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" /><circle cx="146.0" cy="243.2" r="4" fill="#ffffff" stroke="#7c3aed" stroke-width="2" data-tip="M10 · n=10 · 2048 B
+util_pct: 0.8% | WriteBytes: 19.9 KiB" class="hover-target" /><circle cx="278.0" cy="234.9" r="4" fill="#ffffff" stroke="#7c3aed" stroke-width="2" data-tip="M10 · n=50 · 2048 B
+util_pct: 1.3% | WriteBytes: 107.5 KiB" class="hover-target" /><circle cx="410.0" cy="201.4" r="4" fill="#ffffff" stroke="#7c3aed" stroke-width="2" data-tip="M10 · n=200 · 2048 B
+util_pct: 3.5% | WriteBytes: 529.3 KiB" class="hover-target" /><circle cx="542.0" cy="53.8" r="4" fill="#ffffff" stroke="#7c3aed" stroke-width="2" data-tip="M10 · n=1000 · 2048 B
+util_pct: 13.3% | WriteBytes: 3145.1 KiB" class="hover-target" /><line x1="56" y1="255" x2="584" y2="255" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+  <g transform="translate(708, 485)">
+    <rect x="0" y="0" width="672" height="359" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">内存桩单 Key 稀疏梯度 · H10（512 蓝 / 1024 黄 / 2048 紫）</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">X 轴为命令数 n = 10 → 1000；柱状为逻辑 WriteBytes (KiB)，折线为页利用率。</text>
+    <g transform="translate(16, 52)"><line x1="56" y1="255" x2="584" y2="255" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="259" text-anchor="end" fill="#475569" font-size="10.5">0</text><text x="592" y="259" text-anchor="start" fill="#475569" font-size="10.5">0.0%</text><line x1="56" y1="196.25" x2="584" y2="196.25" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="200.25" text-anchor="end" fill="#475569" font-size="10.5">3957</text><text x="592" y="200.25" text-anchor="start" fill="#475569" font-size="10.5">6.4%</text><line x1="56" y1="137.5" x2="584" y2="137.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="141.5" text-anchor="end" fill="#475569" font-size="10.5">7915</text><text x="592" y="141.5" text-anchor="start" fill="#475569" font-size="10.5">12.9%</text><line x1="56" y1="78.75" x2="584" y2="78.75" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="82.75" text-anchor="end" fill="#475569" font-size="10.5">11872</text><text x="592" y="82.75" text-anchor="start" fill="#475569" font-size="10.5">19.3%</text><line x1="56" y1="20" x2="584" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="48" y="24" text-anchor="end" fill="#475569" font-size="10.5">15829</text><text x="592" y="24" text-anchor="start" fill="#475569" font-size="10.5">25.8%</text><text x="14" y="137.5" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 137.5)">WriteBytes KiB（柱状）</text><text x="630" y="137.5" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 137.5)">util_pct（折线）</text><text x="122" y="281" text-anchor="middle" fill="#334155" font-size="11.5">n = 10</text><rect x="88" y="254.4703954321629" width="20" height="1" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="H10 · n=10 · 512 B
+WriteBytes: 35.7 KiB
+page_util: 1.8% | payload_ratio: 1.7%
+已分配页数: 30 | 非空桶数: 35" class="hover-target" /><rect x="112" y="254.00274165187452" width="20" height="1" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="H10 · n=10 · 1024 B
+WriteBytes: 67.2 KiB
+page_util: 1.0% | payload_ratio: 0.9%
+已分配页数: 28 | 非空桶数: 35" class="hover-target" /><rect x="136" y="253.0676660624189" width="20" height="1.9323339375810917" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1.2" data-tip="H10 · n=10 · 2048 B
+WriteBytes: 130.2 KiB
+page_util: 0.7% | payload_ratio: 0.7%
+已分配页数: 19 | 非空桶数: 35" class="hover-target" /><text x="254" y="281" text-anchor="middle" fill="#334155" font-size="11.5">n = 50</text><rect x="220" y="252.2286265171297" width="20" height="2.7713734828703025" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="H10 · n=50 · 512 B
+WriteBytes: 186.7 KiB
+page_util: 2.3% | payload_ratio: 2.1%
+已分配页数: 81 | 非空桶数: 119" class="hover-target" /><rect x="244" y="249.83909199790816" width="20" height="5.160908002091844" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="H10 · n=50 · 1024 B
+WriteBytes: 347.6 KiB
+page_util: 1.6% | payload_ratio: 1.5%
+已分配页数: 59 | 非空桶数: 119" class="hover-target" /><rect x="268" y="245.05955901722274" width="20" height="9.940440982777261" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1.2" data-tip="H10 · n=50 · 2048 B
+WriteBytes: 669.6 KiB
+page_util: 1.5% | payload_ratio: 1.4%
+已分配页数: 32 | 非空桶数: 119" class="hover-target" /><text x="386" y="281" text-anchor="middle" fill="#334155" font-size="11.5">n = 200</text><rect x="352" y="242.88752642049272" width="20" height="12.11247357950728" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="H10 · n=200 · 512 B
+WriteBytes: 815.9 KiB
+page_util: 5.8% | payload_ratio: 5.3%
+已分配页数: 122 | 非空桶数: 453" class="hover-target" /><rect x="376" y="233.55115273544973" width="20" height="21.448847264550267" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="H10 · n=200 · 1024 B
+WriteBytes: 1444.7 KiB
+page_util: 5.5% | payload_ratio: 5.3%
+已分配页数: 64 | 非空桶数: 453" class="hover-target" /><rect x="400" y="214.93770298321402" width="20" height="40.062297016785976" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1.2" data-tip="H10 · n=200 · 2048 B
+WriteBytes: 2698.5 KiB
+page_util: 5.5% | payload_ratio: 5.4%
+已分配页数: 32 | 非空桶数: 453" class="hover-target" /><text x="518" y="281" text-anchor="middle" fill="#334155" font-size="11.5">n = 1000</text><rect x="484" y="188.98519439383546" width="20" height="66.01480560616454" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1.2" data-tip="H10 · n=1000 · 512 B
+WriteBytes: 4446.6 KiB
+page_util: 22.4% | payload_ratio: 20.6%
+已分配页数: 128 | 非空桶数: 1,836" class="hover-target" /><rect x="508" y="142.71635054987212" width="20" height="112.28364945012788" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1.2" data-tip="H10 · n=1000 · 1024 B
+WriteBytes: 7563.1 KiB
+page_util: 22.4% | payload_ratio: 21.5%
+已分配页数: 64 | 非空桶数: 1,836" class="hover-target" /><rect x="532" y="50.652173913043455" width="20" height="204.34782608695656" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1.2" data-tip="H10 · n=1000 · 2048 B
+WriteBytes: 13764.4 KiB
+page_util: 22.4% | payload_ratio: 21.9%
+已分配页数: 32 | 非空桶数: 1,836" class="hover-target" /><path d="M98.0,238.4 L230.0,234.1 L362.0,202.1 L494.0,50.7" fill="none" stroke="#0284c7" stroke-width="2" stroke-linejoin="round" /><circle cx="98.0" cy="238.4" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="H10 · n=10 · 512 B
+util_pct: 1.8% | WriteBytes: 35.7 KiB" class="hover-target" /><circle cx="230.0" cy="234.1" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="H10 · n=50 · 512 B
+util_pct: 2.3% | WriteBytes: 186.7 KiB" class="hover-target" /><circle cx="362.0" cy="202.1" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="H10 · n=200 · 512 B
+util_pct: 5.8% | WriteBytes: 815.9 KiB" class="hover-target" /><circle cx="494.0" cy="50.7" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2" data-tip="H10 · n=1000 · 512 B
+util_pct: 22.4% | WriteBytes: 4446.6 KiB" class="hover-target" /><path d="M122.0,246.1 L254.0,240.6 L386.0,204.6 L518.0,50.7" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round" /><circle cx="122.0" cy="246.1" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="H10 · n=10 · 1024 B
+util_pct: 1.0% | WriteBytes: 67.2 KiB" class="hover-target" /><circle cx="254.0" cy="240.6" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="H10 · n=50 · 1024 B
+util_pct: 1.6% | WriteBytes: 347.6 KiB" class="hover-target" /><circle cx="386.0" cy="204.6" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="H10 · n=200 · 1024 B
+util_pct: 5.5% | WriteBytes: 1444.7 KiB" class="hover-target" /><circle cx="518.0" cy="50.7" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2" data-tip="H10 · n=1000 · 1024 B
+util_pct: 22.4% | WriteBytes: 7563.1 KiB" class="hover-target" /><path d="M146.0,248.4 L278.0,241.8 L410.0,204.6 L542.0,50.7" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" /><circle cx="146.0" cy="248.4" r="4" fill="#ffffff" stroke="#7c3aed" stroke-width="2" data-tip="H10 · n=10 · 2048 B
+util_pct: 0.7% | WriteBytes: 130.2 KiB" class="hover-target" /><circle cx="278.0" cy="241.8" r="4" fill="#ffffff" stroke="#7c3aed" stroke-width="2" data-tip="H10 · n=50 · 2048 B
+util_pct: 1.5% | WriteBytes: 669.6 KiB" class="hover-target" /><circle cx="410.0" cy="204.6" r="4" fill="#ffffff" stroke="#7c3aed" stroke-width="2" data-tip="H10 · n=200 · 2048 B
+util_pct: 5.5% | WriteBytes: 2698.5 KiB" class="hover-target" /><circle cx="542.0" cy="50.7" r="4" fill="#ffffff" stroke="#7c3aed" stroke-width="2" data-tip="H10 · n=1000 · 2048 B
+util_pct: 22.4% | WriteBytes: 13764.4 KiB" class="hover-target" /><line x1="56" y1="255" x2="584" y2="255" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+</svg>
