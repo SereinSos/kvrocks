@@ -48,8 +48,12 @@ Full benchmark results and design selection are documented in [doc/topk-explorat
 │   ├── topk_bench_en.sh       # Core staged benchmark runner, archiver, and plotter
 │   ├── plot_bench_csv_en.py   # Generic offline HTML/SVG report generator (stdlib only)
 │   ├── parse_rocksdb_log_en.py# RocksDB LOG statistics parser
-│   ├── run_c2b3_penetration.sh# Track B3: 2,000-instance cache-penetration runner
-│   ├── run_c2b4_sparse.sh     # Track B4: sparse cold-key & page-size runner
+│   ├── run_s1_screening.sh    # Step 1: invariance checks & extreme-corner pruning
+│   ├── run_c2a_accuracy.sh    # Step 2 Track A: accuracy grid, alpha/maxloop, 5M stress
+│   ├── run_c2b1_qheap.sh      # Step 2 Track B1: Q_heap P1-P6 logical cost & 1 MiB guard
+│   ├── run_c2b2_rocksdb.sh    # Step 2 Track B2: single-instance RocksDB & E2-B 5M stress
+│   ├── run_c2b3_penetration.sh# Step 2 Track B3: 2,000-instance cache-penetration runner
+│   ├── run_c2b4_sparse.sh     # Step 2 Track B4: sparse cold-key & page-size runner
 │   ├── run_c4_confirm.sh      # Step 4: multi-seed & 10M confirmation runner
 │   ├── plot_c2a_*_html.py     # Track A accuracy/alpha/high-count/3D plotters
 │   ├── plot_c2b*_html.py      # Track B1/B2/B3/B4 storage-cost plotters
