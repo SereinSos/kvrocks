@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="874" viewBox="0 0 1400 874" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <rect x="0" y="0" width="1400" height="874" fill="#f8fafc" rx="12" />
+  <rect x="0.5" y="0.5" width="1399" height="873" fill="none" stroke="#e2e8f0" rx="12" />
+  <text x="20" y="42" fill="#0f172a" font-size="18" font-weight="700">Figure 2 | Track A (C2A_alpha) Skewness & Max Kickout Loop Comparison (budget = 64 KiB, ml = 0 / 1)</text>
+  <text x="20" y="62" fill="#475569" font-size="12.5">At ml = 0, only 16b4 & 16b4-24 pass 6/6; at u = 1M, alpha = 0.6, ARE drops 998x vs 12b4</text>
+  <rect x="20" y="75" width="11" height="11" rx="2.5" fill="#ea580c" />
+  <text x="36" y="84" fill="#334155" font-size="12" font-weight="500">HK (H1)</text>
+  <rect x="104.4" y="75" width="11" height="11" rx="2.5" fill="#0284c7" />
+  <text x="120.4" y="84" fill="#334155" font-size="12" font-weight="500">CC 12b4</text>
+  <rect x="188.8" y="75" width="11" height="11" rx="2.5" fill="#7c3aed" />
+  <text x="204.8" y="84" fill="#334155" font-size="12" font-weight="500">CC 8b</text>
+  <rect x="258.8" y="75" width="11" height="11" rx="2.5" fill="#d97706" />
+  <text x="274.8" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b-narrow</text>
+  <rect x="386.40000000000003" y="75" width="11" height="11" rx="2.5" fill="#db2777" />
+  <text x="402.40000000000003" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b</text>
+  <rect x="463.6" y="75" width="11" height="11" rx="2.5" fill="#16a34a" />
+  <text x="479.6" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b4</text>
+  <rect x="548" y="75" width="11" height="11" rx="2.5" fill="#0d9488" />
+  <text x="564" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b4-24</text>
+  <g transform="translate(20, 110)">
+    <rect x="0" y="0" width="672" height="364" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">Universe = 100,000 (100K) · cc-maxloop = 0</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">X-axis: Zipf skewness alpha (0.6 heavy-tail -> 1.4 skewed); HK (H1) plotted as maxloop-free baseline.</text>
+    <g transform="translate(16, 52)"><line x1="48" y1="260" x2="582" y2="260" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="264" text-anchor="end" fill="#475569" font-size="11">0.00</text><line x1="48" y1="200" x2="582" y2="200" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="204" text-anchor="end" fill="#475569" font-size="11">0.25</text><line x1="48" y1="140" x2="582" y2="140" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="144" text-anchor="end" fill="#475569" font-size="11">0.50</text><line x1="48" y1="80" x2="582" y2="80" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="84" text-anchor="end" fill="#475569" font-size="11">0.75</text><line x1="48" y1="20" x2="582" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="24" text-anchor="end" fill="#475569" font-size="11">1.00</text><line x1="582" y1="260" x2="587" y2="260" stroke="#64748b" stroke-width="1" /><text x="590" y="264" text-anchor="start" fill="#475569" font-size="10.5">≤1e-4</text><line x1="582" y1="202.16867469879517" x2="587" y2="202.16867469879517" stroke="#64748b" stroke-width="1" /><text x="590" y="206.16867469879517" text-anchor="start" fill="#475569" font-size="10.5">0.01</text><line x1="582" y1="144.33734939759034" x2="587" y2="144.33734939759034" stroke="#64748b" stroke-width="1" /><text x="590" y="148.33734939759034" text-anchor="start" fill="#475569" font-size="10.5">1</text><line x1="582" y1="86.50602409638557" x2="587" y2="86.50602409638557" stroke="#64748b" stroke-width="1" /><text x="590" y="90.50602409638557" text-anchor="start" fill="#475569" font-size="10.5">100</text><line x1="582" y1="28.674698795180753" x2="587" y2="28.674698795180753" stroke="#64748b" stroke-width="1" /><text x="590" y="32.67469879518075" text-anchor="start" fill="#475569" font-size="10.5">10k</text><text x="14" y="140" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 140)">Recall (bar)</text><text x="630" y="140" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 140)">log10 ARE (line)</text><line x1="48" y1="24.800000000000004" x2="582" y2="24.800000000000004" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.85" /><text x="52" y="20.800000000000004" fill="#16a34a" font-size="10">Recall=0.98</text><line x1="48" y1="181.95749385052477" x2="582" y2="181.95749385052477" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" /><text x="578" y="177.95749385052477" text-anchor="end" fill="#dc2626" font-size="10">ARE=0.05</text><text x="137" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 0.6</text><rect x="73.5" y="41.599999999999994" width="15.571428571428573" height="218.4" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=0.6
+Recall: 0.9100 (threshold ≥ 0.98)
+ARE: 0.184 (threshold ≤ 0.05)
+status: FAIL
+Gets: 900,001 | Puts: 4,935,875 | WriteBytes: 2,830,553,943" class="hover-target" /><rect x="92.07142857142857" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=0) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0002 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,401,211 | Puts: 1,364,416 | WriteBytes: 869,423,740" class="hover-target" /><rect x="110.64285714285714" y="43.99999999999999" width="15.571428571428573" height="216" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=0) | u=100,000 | alpha=0.6
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 14.2 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,250,281 | Puts: 1,208,952 | WriteBytes: 778,728,192" class="hover-target" /><rect x="129.21428571428572" y="70.39999999999999" width="15.571428571428573" height="189.60000000000002" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=0) | u=100,000 | alpha=0.6
+Recall: 0.7900 (threshold ≥ 0.98)
+ARE: 0.039 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,463,428 | Puts: 1,423,200 | WriteBytes: 891,520,272" class="hover-target" /><rect x="147.78571428571428" y="70.39999999999999" width="15.571428571428573" height="189.60000000000002" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=0) | u=100,000 | alpha=0.6
+Recall: 0.7900 (threshold ≥ 0.98)
+ARE: 0.039 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,463,428 | Puts: 1,423,200 | WriteBytes: 891,520,272" class="hover-target" /><rect x="166.35714285714286" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=0) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,402,213 | Puts: 1,365,696 | WriteBytes: 870,139,113" class="hover-target" /><rect x="184.92857142857144" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=0) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,402,213 | Puts: 1,365,696 | WriteBytes: 870,139,113" class="hover-target" /><text x="315" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 1</text><rect x="251.5" y="20" width="15.571428571428573" height="240" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 4,933,995 | WriteBytes: 3,436,791,087" class="hover-target" /><rect x="270.07142857142856" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=0) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0013 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,059,376 | Puts: 1,319,738 | WriteBytes: 1,574,485,072" class="hover-target" /><rect x="288.64285714285717" y="32.000000000000014" width="15.571428571428573" height="228" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=0) | u=100,000 | alpha=1
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 291.7 (threshold ≤ 0.05)
+status: FAIL
+Gets: 991,945 | Puts: 1,230,009 | WriteBytes: 1,495,354,566" class="hover-target" /><rect x="307.2142857142857" y="58.400000000000006" width="15.571428571428573" height="201.6" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=0) | u=100,000 | alpha=1
+Recall: 0.8400 (threshold ≥ 0.98)
+ARE: 0.083 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,093,319 | Puts: 1,335,242 | WriteBytes: 1,536,943,219" class="hover-target" /><rect x="325.7857142857143" y="53.6" width="15.571428571428573" height="206.4" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=0) | u=100,000 | alpha=1
+Recall: 0.8600 (threshold ≥ 0.98)
+ARE: 0.117 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,093,732 | Puts: 1,300,354 | WriteBytes: 1,432,408,919" class="hover-target" /><rect x="344.3571428571429" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=0) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,059,998 | Puts: 1,320,504 | WriteBytes: 1,575,027,558" class="hover-target" /><rect x="362.92857142857144" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=0) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,059,998 | Puts: 1,320,504 | WriteBytes: 1,575,027,558" class="hover-target" /><text x="493" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 1.4</text><rect x="429.5" y="20" width="15.571428571428573" height="240" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 6,151,553 | WriteBytes: 4,838,734,941" class="hover-target" /><rect x="448.07142857142856" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=0) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 903,072 | Puts: 1,525,639 | WriteBytes: 2,569,019,293" class="hover-target" /><rect x="466.64285714285717" y="20" width="15.571428571428573" height="240" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=0) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.012 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,013 | Puts: 979,309 | WriteBytes: 1,608,992,798" class="hover-target" /><rect x="485.2142857142857" y="32.000000000000014" width="15.571428571428573" height="228" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=0) | u=100,000 | alpha=1.4
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: FAIL
+Gets: 907,632 | Puts: 1,529,911 | WriteBytes: 2,570,501,161" class="hover-target" /><rect x="503.7857142857143" y="41.599999999999994" width="15.571428571428573" height="218.4" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=0) | u=100,000 | alpha=1.4
+Recall: 0.9100 (threshold ≥ 0.98)
+ARE: 0.139 (threshold ≤ 0.05)
+status: FAIL
+Gets: 907,664 | Puts: 1,464,186 | WriteBytes: 2,375,239,999" class="hover-target" /><rect x="522.3571428571429" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=0) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 903,054 | Puts: 1,525,620 | WriteBytes: 2,569,008,710" class="hover-target" /><rect x="540.9285714285714" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=0) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 903,054 | Puts: 1,525,620 | WriteBytes: 2,569,008,710" class="hover-target" /><path d="M137.0,165.6 L315.0,233.4 L493.0,260.0" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="165.6" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=0.6
+Recall: 0.9100 (threshold ≥ 0.98)
+ARE: 0.184 (threshold ≤ 0.05)
+status: FAIL
+Gets: 900,001 | Puts: 4,935,875 | WriteBytes: 2,830,553,943" class="hover-target" /><circle cx="315.0" cy="233.4" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 4,933,995 | WriteBytes: 3,436,791,087" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 6,151,553 | WriteBytes: 4,838,734,941" class="hover-target" /><path d="M137.0,249.1 L315.0,227.9 L493.0,260.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="249.1" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=0) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0002 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,401,211 | Puts: 1,364,416 | WriteBytes: 869,423,740" class="hover-target" /><circle cx="315.0" cy="227.9" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=0) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0013 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,059,376 | Puts: 1,319,738 | WriteBytes: 1,574,485,072" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=0) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 903,072 | Puts: 1,525,639 | WriteBytes: 2,569,019,293" class="hover-target" /><path d="M137.0,111.0 L315.0,73.1 L493.0,200.1" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="111.0" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=0) | u=100,000 | alpha=0.6
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 14.2 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,250,281 | Puts: 1,208,952 | WriteBytes: 778,728,192" class="hover-target" /><circle cx="315.0" cy="73.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=0) | u=100,000 | alpha=1
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 291.7 (threshold ≤ 0.05)
+status: FAIL
+Gets: 991,945 | Puts: 1,230,009 | WriteBytes: 1,495,354,566" class="hover-target" /><circle cx="493.0" cy="200.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=0) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.012 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,013 | Puts: 979,309 | WriteBytes: 1,608,992,798" class="hover-target" /><path d="M137.0,185.0 L315.0,175.6 L493.0,260.0" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="185.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=0) | u=100,000 | alpha=0.6
+Recall: 0.7900 (threshold ≥ 0.98)
+ARE: 0.039 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,463,428 | Puts: 1,423,200 | WriteBytes: 891,520,272" class="hover-target" /><circle cx="315.0" cy="175.6" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=0) | u=100,000 | alpha=1
+Recall: 0.8400 (threshold ≥ 0.98)
+ARE: 0.083 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,093,319 | Puts: 1,335,242 | WriteBytes: 1,536,943,219" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=0) | u=100,000 | alpha=1.4
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: FAIL
+Gets: 907,632 | Puts: 1,529,911 | WriteBytes: 2,570,501,161" class="hover-target" /><path d="M137.0,185.0 L315.0,171.3 L493.0,169.1" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="185.0" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=0) | u=100,000 | alpha=0.6
+Recall: 0.7900 (threshold ≥ 0.98)
+ARE: 0.039 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,463,428 | Puts: 1,423,200 | WriteBytes: 891,520,272" class="hover-target" /><circle cx="315.0" cy="171.3" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=0) | u=100,000 | alpha=1
+Recall: 0.8600 (threshold ≥ 0.98)
+ARE: 0.117 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,093,732 | Puts: 1,300,354 | WriteBytes: 1,432,408,919" class="hover-target" /><circle cx="493.0" cy="169.1" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=0) | u=100,000 | alpha=1.4
+Recall: 0.9100 (threshold ≥ 0.98)
+ARE: 0.139 (threshold ≤ 0.05)
+status: FAIL
+Gets: 907,664 | Puts: 1,464,186 | WriteBytes: 2,375,239,999" class="hover-target" /><path d="M137.0,260.0 L315.0,234.4 L493.0,260.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=0) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,402,213 | Puts: 1,365,696 | WriteBytes: 870,139,113" class="hover-target" /><circle cx="315.0" cy="234.4" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=0) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,059,998 | Puts: 1,320,504 | WriteBytes: 1,575,027,558" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=0) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 903,054 | Puts: 1,525,620 | WriteBytes: 2,569,008,710" class="hover-target" /><path d="M137.0,260.0 L315.0,234.4 L493.0,260.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=0) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,402,213 | Puts: 1,365,696 | WriteBytes: 870,139,113" class="hover-target" /><circle cx="315.0" cy="234.4" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=0) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,059,998 | Puts: 1,320,504 | WriteBytes: 1,575,027,558" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=0) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 903,054 | Puts: 1,525,620 | WriteBytes: 2,569,008,710" class="hover-target" /><line x1="48" y1="260" x2="582" y2="260" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+  <g transform="translate(708, 110)">
+    <rect x="0" y="0" width="672" height="364" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">Universe = 1,000,000 (1M) · cc-maxloop = 0</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">X-axis: Zipf skewness alpha (0.6 heavy-tail -> 1.4 skewed); HK (H1) plotted as maxloop-free baseline.</text>
+    <g transform="translate(16, 52)"><line x1="48" y1="260" x2="582" y2="260" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="264" text-anchor="end" fill="#475569" font-size="11">0.00</text><line x1="48" y1="200" x2="582" y2="200" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="204" text-anchor="end" fill="#475569" font-size="11">0.25</text><line x1="48" y1="140" x2="582" y2="140" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="144" text-anchor="end" fill="#475569" font-size="11">0.50</text><line x1="48" y1="80" x2="582" y2="80" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="84" text-anchor="end" fill="#475569" font-size="11">0.75</text><line x1="48" y1="20" x2="582" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="24" text-anchor="end" fill="#475569" font-size="11">1.00</text><line x1="582" y1="260" x2="587" y2="260" stroke="#64748b" stroke-width="1" /><text x="590" y="264" text-anchor="start" fill="#475569" font-size="10.5">≤1e-4</text><line x1="582" y1="202.16867469879517" x2="587" y2="202.16867469879517" stroke="#64748b" stroke-width="1" /><text x="590" y="206.16867469879517" text-anchor="start" fill="#475569" font-size="10.5">0.01</text><line x1="582" y1="144.33734939759034" x2="587" y2="144.33734939759034" stroke="#64748b" stroke-width="1" /><text x="590" y="148.33734939759034" text-anchor="start" fill="#475569" font-size="10.5">1</text><line x1="582" y1="86.50602409638557" x2="587" y2="86.50602409638557" stroke="#64748b" stroke-width="1" /><text x="590" y="90.50602409638557" text-anchor="start" fill="#475569" font-size="10.5">100</text><line x1="582" y1="28.674698795180753" x2="587" y2="28.674698795180753" stroke="#64748b" stroke-width="1" /><text x="590" y="32.67469879518075" text-anchor="start" fill="#475569" font-size="10.5">10k</text><text x="14" y="140" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 140)">Recall (bar)</text><text x="630" y="140" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 140)">log10 ARE (line)</text><line x1="48" y1="24.800000000000004" x2="582" y2="24.800000000000004" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.85" /><text x="52" y="20.800000000000004" fill="#16a34a" font-size="10">Recall=0.98</text><line x1="48" y1="181.95749385052477" x2="582" y2="181.95749385052477" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" /><text x="578" y="177.95749385052477" text-anchor="end" fill="#dc2626" font-size="10">ARE=0.05</text><text x="137" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 0.6</text><rect x="73.5" y="82.4" width="15.571428571428573" height="177.6" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=0.6
+Recall: 0.7400 (threshold ≥ 0.98)
+ARE: 0.825 (threshold ≤ 0.05)
+status: FAIL
+Gets: 900,001 | Puts: 5,066,014 | WriteBytes: 2,835,164,934" class="hover-target" /><rect x="92.07142857142857" y="22.400000000000002" width="15.571428571428573" height="237.6" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 2.865 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,615,410 | Puts: 1,554,361 | WriteBytes: 909,015,211" class="hover-target" /><rect x="110.64285714285714" y="75.19999999999999" width="15.571428571428573" height="184.8" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 30.6 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,558,840 | Puts: 1,494,495 | WriteBytes: 872,742,880" class="hover-target" /><rect x="129.21428571428572" y="104" width="15.571428571428573" height="156" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 0.023 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,642,346 | Puts: 1,579,522 | WriteBytes: 916,838,130" class="hover-target" /><rect x="147.78571428571428" y="104" width="15.571428571428573" height="156" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 0.023 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,642,346 | Puts: 1,579,522 | WriteBytes: 916,838,130" class="hover-target" /><rect x="166.35714285714286" y="22.400000000000002" width="15.571428571428573" height="237.6" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,616,066 | Puts: 1,555,676 | WriteBytes: 910,034,813" class="hover-target" /><rect x="184.92857142857144" y="22.400000000000002" width="15.571428571428573" height="237.6" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,616,066 | Puts: 1,555,676 | WriteBytes: 910,034,813" class="hover-target" /><text x="315" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 1</text><rect x="251.5" y="20" width="15.571428571428573" height="240" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0017 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 4,910,703 | WriteBytes: 3,313,625,987" class="hover-target" /><rect x="270.07142857142856" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=0) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0004 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,182,470 | Puts: 1,388,689 | WriteBytes: 1,477,617,999" class="hover-target" /><rect x="288.64285714285717" y="46.4" width="15.571428571428573" height="213.6" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=0) | u=1,000,000 | alpha=1
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 156.0 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,133,913 | Puts: 1,335,192 | WriteBytes: 1,438,489,099" class="hover-target" /><rect x="307.2142857142857" y="63.20000000000001" width="15.571428571428573" height="196.79999999999998" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=0) | u=1,000,000 | alpha=1
+Recall: 0.8200 (threshold ≥ 0.98)
+ARE: 0.076 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,215,149 | Puts: 1,399,090 | WriteBytes: 1,428,156,069" class="hover-target" /><rect x="325.7857142857143" y="72.8" width="15.571428571428573" height="187.2" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=0) | u=1,000,000 | alpha=1
+Recall: 0.7800 (threshold ≥ 0.98)
+ARE: 0.105 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,214,979 | Puts: 1,308,311 | WriteBytes: 1,158,911,628" class="hover-target" /><rect x="344.3571428571429" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=0) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,183,868 | Puts: 1,390,893 | WriteBytes: 1,480,129,343" class="hover-target" /><rect x="362.92857142857144" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=0) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,183,868 | Puts: 1,390,893 | WriteBytes: 1,480,129,343" class="hover-target" /><text x="493" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 1.4</text><rect x="429.5" y="20" width="15.571428571428573" height="240" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 6,140,382 | WriteBytes: 4,825,664,390" class="hover-target" /><rect x="448.07142857142856" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 906,924 | Puts: 1,526,133 | WriteBytes: 2,560,998,557" class="hover-target" /><rect x="466.64285714285717" y="20" width="15.571428571428573" height="240" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.012 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,156 | Puts: 979,748 | WriteBytes: 1,605,246,219" class="hover-target" /><rect x="485.2142857142857" y="32.000000000000014" width="15.571428571428573" height="228" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: FAIL
+Gets: 912,558 | Puts: 1,531,410 | WriteBytes: 2,562,907,495" class="hover-target" /><rect x="503.7857142857143" y="46.4" width="15.571428571428573" height="213.6" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 0.197 (threshold ≤ 0.05)
+status: FAIL
+Gets: 912,608 | Puts: 1,403,483 | WriteBytes: 2,182,858,133" class="hover-target" /><rect x="522.3571428571429" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 907,039 | Puts: 1,526,228 | WriteBytes: 2,561,051,472" class="hover-target" /><rect x="540.9285714285714" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 907,039 | Puts: 1,526,228 | WriteBytes: 2,561,051,472" class="hover-target" /><path d="M137.0,146.7 L315.0,224.8 L493.0,260.0" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="146.7" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=0.6
+Recall: 0.7400 (threshold ≥ 0.98)
+ARE: 0.825 (threshold ≤ 0.05)
+status: FAIL
+Gets: 900,001 | Puts: 5,066,014 | WriteBytes: 2,835,164,934" class="hover-target" /><circle cx="315.0" cy="224.8" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0017 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 4,910,703 | WriteBytes: 3,313,625,987" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 6,140,382 | WriteBytes: 4,825,664,390" class="hover-target" /><path d="M137.0,131.1 L315.0,242.5 L493.0,260.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="131.1" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 2.865 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,615,410 | Puts: 1,554,361 | WriteBytes: 909,015,211" class="hover-target" /><circle cx="315.0" cy="242.5" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=0) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0004 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,182,470 | Puts: 1,388,689 | WriteBytes: 1,477,617,999" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 906,924 | Puts: 1,526,133 | WriteBytes: 2,560,998,557" class="hover-target" /><path d="M137.0,101.4 L315.0,80.9 L493.0,200.1" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="101.4" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 30.6 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,558,840 | Puts: 1,494,495 | WriteBytes: 872,742,880" class="hover-target" /><circle cx="315.0" cy="80.9" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=0) | u=1,000,000 | alpha=1
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 156.0 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,133,913 | Puts: 1,335,192 | WriteBytes: 1,438,489,099" class="hover-target" /><circle cx="493.0" cy="200.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.012 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,156 | Puts: 979,748 | WriteBytes: 1,605,246,219" class="hover-target" /><path d="M137.0,191.6 L315.0,176.8 L493.0,260.0" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="191.6" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 0.023 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,642,346 | Puts: 1,579,522 | WriteBytes: 916,838,130" class="hover-target" /><circle cx="315.0" cy="176.8" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=0) | u=1,000,000 | alpha=1
+Recall: 0.8200 (threshold ≥ 0.98)
+ARE: 0.076 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,215,149 | Puts: 1,399,090 | WriteBytes: 1,428,156,069" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: FAIL
+Gets: 912,558 | Puts: 1,531,410 | WriteBytes: 2,562,907,495" class="hover-target" /><path d="M137.0,191.6 L315.0,172.6 L493.0,164.7" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="191.6" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 0.023 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,642,346 | Puts: 1,579,522 | WriteBytes: 916,838,130" class="hover-target" /><circle cx="315.0" cy="172.6" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=0) | u=1,000,000 | alpha=1
+Recall: 0.7800 (threshold ≥ 0.98)
+ARE: 0.105 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,214,979 | Puts: 1,308,311 | WriteBytes: 1,158,911,628" class="hover-target" /><circle cx="493.0" cy="164.7" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 0.197 (threshold ≤ 0.05)
+status: FAIL
+Gets: 912,608 | Puts: 1,403,483 | WriteBytes: 2,182,858,133" class="hover-target" /><path d="M137.0,217.8 L315.0,238.1 L493.0,260.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="217.8" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,616,066 | Puts: 1,555,676 | WriteBytes: 910,034,813" class="hover-target" /><circle cx="315.0" cy="238.1" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=0) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,183,868 | Puts: 1,390,893 | WriteBytes: 1,480,129,343" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 907,039 | Puts: 1,526,228 | WriteBytes: 2,561,051,472" class="hover-target" /><path d="M137.0,217.8 L315.0,238.1 L493.0,260.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="217.8" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=0) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,616,066 | Puts: 1,555,676 | WriteBytes: 910,034,813" class="hover-target" /><circle cx="315.0" cy="238.1" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=0) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,183,868 | Puts: 1,390,893 | WriteBytes: 1,480,129,343" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=0) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 907,039 | Puts: 1,526,228 | WriteBytes: 2,561,051,472" class="hover-target" /><line x1="48" y1="260" x2="582" y2="260" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+  <g transform="translate(20, 490)">
+    <rect x="0" y="0" width="672" height="364" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">Universe = 100,000 (100K) · cc-maxloop = 1</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">X-axis: Zipf skewness alpha (0.6 heavy-tail -> 1.4 skewed); HK (H1) plotted as maxloop-free baseline.</text>
+    <g transform="translate(16, 52)"><line x1="48" y1="260" x2="582" y2="260" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="264" text-anchor="end" fill="#475569" font-size="11">0.00</text><line x1="48" y1="200" x2="582" y2="200" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="204" text-anchor="end" fill="#475569" font-size="11">0.25</text><line x1="48" y1="140" x2="582" y2="140" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="144" text-anchor="end" fill="#475569" font-size="11">0.50</text><line x1="48" y1="80" x2="582" y2="80" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="84" text-anchor="end" fill="#475569" font-size="11">0.75</text><line x1="48" y1="20" x2="582" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="24" text-anchor="end" fill="#475569" font-size="11">1.00</text><line x1="582" y1="260" x2="587" y2="260" stroke="#64748b" stroke-width="1" /><text x="590" y="264" text-anchor="start" fill="#475569" font-size="10.5">≤1e-4</text><line x1="582" y1="202.16867469879517" x2="587" y2="202.16867469879517" stroke="#64748b" stroke-width="1" /><text x="590" y="206.16867469879517" text-anchor="start" fill="#475569" font-size="10.5">0.01</text><line x1="582" y1="144.33734939759034" x2="587" y2="144.33734939759034" stroke="#64748b" stroke-width="1" /><text x="590" y="148.33734939759034" text-anchor="start" fill="#475569" font-size="10.5">1</text><line x1="582" y1="86.50602409638557" x2="587" y2="86.50602409638557" stroke="#64748b" stroke-width="1" /><text x="590" y="90.50602409638557" text-anchor="start" fill="#475569" font-size="10.5">100</text><line x1="582" y1="28.674698795180753" x2="587" y2="28.674698795180753" stroke="#64748b" stroke-width="1" /><text x="590" y="32.67469879518075" text-anchor="start" fill="#475569" font-size="10.5">10k</text><text x="14" y="140" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 140)">Recall (bar)</text><text x="630" y="140" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 140)">log10 ARE (line)</text><line x1="48" y1="24.800000000000004" x2="582" y2="24.800000000000004" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.85" /><text x="52" y="20.800000000000004" fill="#16a34a" font-size="10">Recall=0.98</text><line x1="48" y1="181.95749385052477" x2="582" y2="181.95749385052477" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" /><text x="578" y="177.95749385052477" text-anchor="end" fill="#dc2626" font-size="10">ARE=0.05</text><text x="137" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 0.6</text><rect x="73.5" y="41.599999999999994" width="15.571428571428573" height="218.4" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=0.6
+Recall: 0.9100 (threshold ≥ 0.98)
+ARE: 0.184 (threshold ≤ 0.05)
+status: FAIL
+Gets: 900,001 | Puts: 4,935,875 | WriteBytes: 2,830,553,943" class="hover-target" /><rect x="92.07142857142857" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,881,961 | Puts: 1,844,988 | WriteBytes: 1,137,102,344" class="hover-target" /><rect x="110.64285714285714" y="43.99999999999999" width="15.571428571428573" height="216" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=1) | u=100,000 | alpha=0.6
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 14.2 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,586,496 | Puts: 1,545,073 | WriteBytes: 965,950,002" class="hover-target" /><rect x="129.21428571428572" y="20" width="15.571428571428573" height="240" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,979,800 | Puts: 1,943,876 | WriteBytes: 1,192,178,134" class="hover-target" /><rect x="147.78571428571428" y="20" width="15.571428571428573" height="240" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,978,812 | Puts: 1,942,716 | WriteBytes: 1,191,532,014" class="hover-target" /><rect x="166.35714285714286" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,881,772 | Puts: 1,845,003 | WriteBytes: 1,137,110,699" class="hover-target" /><rect x="184.92857142857144" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,881,772 | Puts: 1,845,003 | WriteBytes: 1,137,110,699" class="hover-target" /><text x="315" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 1</text><rect x="251.5" y="20" width="15.571428571428573" height="240" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 4,933,995 | WriteBytes: 3,436,791,087" class="hover-target" /><rect x="270.07142857142856" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,207,734 | Puts: 1,468,209 | WriteBytes: 1,657,470,566" class="hover-target" /><rect x="288.64285714285717" y="32.000000000000014" width="15.571428571428573" height="228" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=1) | u=100,000 | alpha=1
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 291.7 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,080,225 | Puts: 1,318,258 | WriteBytes: 1,544,509,259" class="hover-target" /><rect x="307.2142857142857" y="20" width="15.571428571428573" height="240" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,263,709 | Puts: 1,524,617 | WriteBytes: 1,688,889,822" class="hover-target" /><rect x="325.7857142857143" y="20" width="15.571428571428573" height="240" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,263,922 | Puts: 1,524,884 | WriteBytes: 1,689,038,541" class="hover-target" /><rect x="344.3571428571429" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,209,095 | Puts: 1,469,580 | WriteBytes: 1,658,234,213" class="hover-target" /><rect x="362.92857142857144" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,209,095 | Puts: 1,469,580 | WriteBytes: 1,658,234,213" class="hover-target" /><text x="493" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 1.4</text><rect x="429.5" y="20" width="15.571428571428573" height="240" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 6,151,553 | WriteBytes: 4,838,734,941" class="hover-target" /><rect x="448.07142857142856" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 905,929 | Puts: 1,528,500 | WriteBytes: 2,570,612,870" class="hover-target" /><rect x="466.64285714285717" y="20" width="15.571428571428573" height="240" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.012 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,016 | Puts: 979,312 | WriteBytes: 1,608,994,469" class="hover-target" /><rect x="485.2142857142857" y="20" width="15.571428571428573" height="240" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 914,767 | Puts: 1,537,417 | WriteBytes: 2,575,579,639" class="hover-target" /><rect x="503.7857142857143" y="20" width="15.571428571428573" height="240" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 914,828 | Puts: 1,537,479 | WriteBytes: 2,575,614,173" class="hover-target" /><rect x="522.3571428571429" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 905,853 | Puts: 1,528,422 | WriteBytes: 2,570,569,424" class="hover-target" /><rect x="540.9285714285714" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 905,853 | Puts: 1,528,422 | WriteBytes: 2,570,569,424" class="hover-target" /><path d="M137.0,165.6 L315.0,233.4 L493.0,260.0" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="165.6" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=0.6
+Recall: 0.9100 (threshold ≥ 0.98)
+ARE: 0.184 (threshold ≤ 0.05)
+status: FAIL
+Gets: 900,001 | Puts: 4,935,875 | WriteBytes: 2,830,553,943" class="hover-target" /><circle cx="315.0" cy="233.4" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 4,933,995 | WriteBytes: 3,436,791,087" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 6,151,553 | WriteBytes: 4,838,734,941" class="hover-target" /><path d="M137.0,260.0 L315.0,260.0 L493.0,260.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,881,961 | Puts: 1,844,988 | WriteBytes: 1,137,102,344" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,207,734 | Puts: 1,468,209 | WriteBytes: 1,657,470,566" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 905,929 | Puts: 1,528,500 | WriteBytes: 2,570,612,870" class="hover-target" /><path d="M137.0,111.0 L315.0,73.1 L493.0,200.1" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="111.0" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=1) | u=100,000 | alpha=0.6
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 14.2 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,586,496 | Puts: 1,545,073 | WriteBytes: 965,950,002" class="hover-target" /><circle cx="315.0" cy="73.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=1) | u=100,000 | alpha=1
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 291.7 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,080,225 | Puts: 1,318,258 | WriteBytes: 1,544,509,259" class="hover-target" /><circle cx="493.0" cy="200.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.012 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,016 | Puts: 979,312 | WriteBytes: 1,608,994,469" class="hover-target" /><path d="M137.0,260.0 L315.0,260.0 L493.0,260.0" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,979,800 | Puts: 1,943,876 | WriteBytes: 1,192,178,134" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,263,709 | Puts: 1,524,617 | WriteBytes: 1,688,889,822" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 914,767 | Puts: 1,537,417 | WriteBytes: 2,575,579,639" class="hover-target" /><path d="M137.0,260.0 L315.0,260.0 L493.0,260.0" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,978,812 | Puts: 1,942,716 | WriteBytes: 1,191,532,014" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,263,922 | Puts: 1,524,884 | WriteBytes: 1,689,038,541" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 914,828 | Puts: 1,537,479 | WriteBytes: 2,575,614,173" class="hover-target" /><path d="M137.0,260.0 L315.0,260.0 L493.0,260.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,881,772 | Puts: 1,845,003 | WriteBytes: 1,137,110,699" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,209,095 | Puts: 1,469,580 | WriteBytes: 1,658,234,213" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 905,853 | Puts: 1,528,422 | WriteBytes: 2,570,569,424" class="hover-target" /><path d="M137.0,260.0 L315.0,260.0 L493.0,260.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=1) | u=100,000 | alpha=0.6
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,881,772 | Puts: 1,845,003 | WriteBytes: 1,137,110,699" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=1) | u=100,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,209,095 | Puts: 1,469,580 | WriteBytes: 1,658,234,213" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=1) | u=100,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 905,853 | Puts: 1,528,422 | WriteBytes: 2,570,569,424" class="hover-target" /><line x1="48" y1="260" x2="582" y2="260" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+  <g transform="translate(708, 490)">
+    <rect x="0" y="0" width="672" height="364" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">Universe = 1,000,000 (1M) · cc-maxloop = 1</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">X-axis: Zipf skewness alpha (0.6 heavy-tail -> 1.4 skewed); HK (H1) plotted as maxloop-free baseline.</text>
+    <g transform="translate(16, 52)"><line x1="48" y1="260" x2="582" y2="260" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="264" text-anchor="end" fill="#475569" font-size="11">0.00</text><line x1="48" y1="200" x2="582" y2="200" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="204" text-anchor="end" fill="#475569" font-size="11">0.25</text><line x1="48" y1="140" x2="582" y2="140" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="144" text-anchor="end" fill="#475569" font-size="11">0.50</text><line x1="48" y1="80" x2="582" y2="80" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="84" text-anchor="end" fill="#475569" font-size="11">0.75</text><line x1="48" y1="20" x2="582" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="24" text-anchor="end" fill="#475569" font-size="11">1.00</text><line x1="582" y1="260" x2="587" y2="260" stroke="#64748b" stroke-width="1" /><text x="590" y="264" text-anchor="start" fill="#475569" font-size="10.5">≤1e-4</text><line x1="582" y1="202.16867469879517" x2="587" y2="202.16867469879517" stroke="#64748b" stroke-width="1" /><text x="590" y="206.16867469879517" text-anchor="start" fill="#475569" font-size="10.5">0.01</text><line x1="582" y1="144.33734939759034" x2="587" y2="144.33734939759034" stroke="#64748b" stroke-width="1" /><text x="590" y="148.33734939759034" text-anchor="start" fill="#475569" font-size="10.5">1</text><line x1="582" y1="86.50602409638557" x2="587" y2="86.50602409638557" stroke="#64748b" stroke-width="1" /><text x="590" y="90.50602409638557" text-anchor="start" fill="#475569" font-size="10.5">100</text><line x1="582" y1="28.674698795180753" x2="587" y2="28.674698795180753" stroke="#64748b" stroke-width="1" /><text x="590" y="32.67469879518075" text-anchor="start" fill="#475569" font-size="10.5">10k</text><text x="14" y="140" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 140)">Recall (bar)</text><text x="630" y="140" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 140)">log10 ARE (line)</text><line x1="48" y1="24.800000000000004" x2="582" y2="24.800000000000004" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.85" /><text x="52" y="20.800000000000004" fill="#16a34a" font-size="10">Recall=0.98</text><line x1="48" y1="181.95749385052477" x2="582" y2="181.95749385052477" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" /><text x="578" y="177.95749385052477" text-anchor="end" fill="#dc2626" font-size="10">ARE=0.05</text><text x="137" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 0.6</text><rect x="73.5" y="82.4" width="15.571428571428573" height="177.6" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=0.6
+Recall: 0.7400 (threshold ≥ 0.98)
+ARE: 0.825 (threshold ≤ 0.05)
+status: FAIL
+Gets: 900,001 | Puts: 5,066,014 | WriteBytes: 2,835,164,934" class="hover-target" /><rect x="92.07142857142857" y="22.400000000000002" width="15.571428571428573" height="237.6" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 2.862 (threshold ≤ 0.05)
+status: FAIL
+Gets: 2,316,839 | Puts: 2,255,786 | WriteBytes: 1,299,776,500" class="hover-target" /><rect x="110.64285714285714" y="75.19999999999999" width="15.571428571428573" height="184.8" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 30.6 (threshold ≤ 0.05)
+status: FAIL
+Gets: 2,203,301 | Puts: 2,138,754 | WriteBytes: 1,231,595,143" class="hover-target" /><rect x="129.21428571428572" y="22.400000000000002" width="15.571428571428573" height="237.6" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0038 (threshold ≤ 0.05)
+status: PASS
+Gets: 2,344,493 | Puts: 2,283,869 | WriteBytes: 1,315,631,075" class="hover-target" /><rect x="147.78571428571428" y="22.400000000000002" width="15.571428571428573" height="237.6" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0038 (threshold ≤ 0.05)
+status: PASS
+Gets: 2,344,822 | Puts: 2,284,466 | WriteBytes: 1,315,963,604" class="hover-target" /><rect x="166.35714285714286" y="22.400000000000002" width="15.571428571428573" height="237.6" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+Gets: 2,319,040 | Puts: 2,258,366 | WriteBytes: 1,301,433,143" class="hover-target" /><rect x="184.92857142857144" y="22.400000000000002" width="15.571428571428573" height="237.6" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+Gets: 2,319,040 | Puts: 2,258,366 | WriteBytes: 1,301,433,143" class="hover-target" /><text x="315" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 1</text><rect x="251.5" y="20" width="15.571428571428573" height="240" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0017 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 4,910,703 | WriteBytes: 3,313,625,987" class="hover-target" /><rect x="270.07142857142856" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,448,111 | Puts: 1,654,198 | WriteBytes: 1,625,506,512" class="hover-target" /><rect x="288.64285714285717" y="46.4" width="15.571428571428573" height="213.6" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=1) | u=1,000,000 | alpha=1
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 156.0 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,358,608 | Puts: 1,559,832 | WriteBytes: 1,563,613,579" class="hover-target" /><rect x="307.2142857142857" y="20" width="15.571428571428573" height="240" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,493,175 | Puts: 1,700,388 | WriteBytes: 1,652,585,622" class="hover-target" /><rect x="325.7857142857143" y="20" width="15.571428571428573" height="240" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,493,026 | Puts: 1,700,257 | WriteBytes: 1,652,512,655" class="hover-target" /><rect x="344.3571428571429" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,448,175 | Puts: 1,655,013 | WriteBytes: 1,627,311,747" class="hover-target" /><rect x="362.92857142857144" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,448,175 | Puts: 1,655,013 | WriteBytes: 1,627,311,747" class="hover-target" /><text x="493" y="286" text-anchor="middle" fill="#334155" font-size="12">alpha = 1.4</text><rect x="429.5" y="20" width="15.571428571428573" height="240" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 6,140,382 | WriteBytes: 4,825,664,390" class="hover-target" /><rect x="448.07142857142856" y="20" width="15.571428571428573" height="240" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 913,698 | Puts: 1,532,896 | WriteBytes: 2,564,765,548" class="hover-target" /><rect x="466.64285714285717" y="20" width="15.571428571428573" height="240" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.012 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,235 | Puts: 979,828 | WriteBytes: 1,605,290,779" class="hover-target" /><rect x="485.2142857142857" y="20" width="15.571428571428573" height="240" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 924,495 | Puts: 1,543,778 | WriteBytes: 2,570,826,822" class="hover-target" /><rect x="503.7857142857143" y="20" width="15.571428571428573" height="240" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 924,537 | Puts: 1,543,833 | WriteBytes: 2,570,857,457" class="hover-target" /><rect x="522.3571428571429" y="20" width="15.571428571428573" height="240" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 913,885 | Puts: 1,533,084 | WriteBytes: 2,564,870,264" class="hover-target" /><rect x="540.9285714285714" y="20" width="15.571428571428573" height="240" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 913,885 | Puts: 1,533,084 | WriteBytes: 2,564,870,264" class="hover-target" /><path d="M137.0,146.7 L315.0,224.8 L493.0,260.0" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="146.7" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=0.6
+Recall: 0.7400 (threshold ≥ 0.98)
+ARE: 0.825 (threshold ≤ 0.05)
+status: FAIL
+Gets: 900,001 | Puts: 5,066,014 | WriteBytes: 2,835,164,934" class="hover-target" /><circle cx="315.0" cy="224.8" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0017 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 4,910,703 | WriteBytes: 3,313,625,987" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) (NA (HK)) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,001 | Puts: 6,140,382 | WriteBytes: 4,825,664,390" class="hover-target" /><path d="M137.0,131.1 L315.0,260.0 L493.0,260.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="131.1" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 2.862 (threshold ≤ 0.05)
+status: FAIL
+Gets: 2,316,839 | Puts: 2,255,786 | WriteBytes: 1,299,776,500" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,448,111 | Puts: 1,654,198 | WriteBytes: 1,625,506,512" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 913,698 | Puts: 1,532,896 | WriteBytes: 2,564,765,548" class="hover-target" /><path d="M137.0,101.4 L315.0,80.9 L493.0,200.1" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="101.4" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 30.6 (threshold ≤ 0.05)
+status: FAIL
+Gets: 2,203,301 | Puts: 2,138,754 | WriteBytes: 1,231,595,143" class="hover-target" /><circle cx="315.0" cy="80.9" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=1) | u=1,000,000 | alpha=1
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 156.0 (threshold ≤ 0.05)
+status: FAIL
+Gets: 1,358,608 | Puts: 1,559,832 | WriteBytes: 1,563,613,579" class="hover-target" /><circle cx="493.0" cy="200.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.012 (threshold ≤ 0.05)
+status: PASS
+Gets: 900,235 | Puts: 979,828 | WriteBytes: 1,605,290,779" class="hover-target" /><path d="M137.0,214.5 L315.0,260.0 L493.0,260.0" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="214.5" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0038 (threshold ≤ 0.05)
+status: PASS
+Gets: 2,344,493 | Puts: 2,283,869 | WriteBytes: 1,315,631,075" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,493,175 | Puts: 1,700,388 | WriteBytes: 1,652,585,622" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 924,495 | Puts: 1,543,778 | WriteBytes: 2,570,826,822" class="hover-target" /><path d="M137.0,214.5 L315.0,260.0 L493.0,260.0" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="214.5" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0038 (threshold ≤ 0.05)
+status: PASS
+Gets: 2,344,822 | Puts: 2,284,466 | WriteBytes: 1,315,963,604" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,493,026 | Puts: 1,700,257 | WriteBytes: 1,652,512,655" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 924,537 | Puts: 1,543,833 | WriteBytes: 2,570,857,457" class="hover-target" /><path d="M137.0,217.8 L315.0,260.0 L493.0,260.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="217.8" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+Gets: 2,319,040 | Puts: 2,258,366 | WriteBytes: 1,301,433,143" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,448,175 | Puts: 1,655,013 | WriteBytes: 1,627,311,747" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 913,885 | Puts: 1,533,084 | WriteBytes: 2,564,870,264" class="hover-target" /><path d="M137.0,217.8 L315.0,260.0 L493.0,260.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="137.0" cy="217.8" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=1) | u=1,000,000 | alpha=0.6
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+Gets: 2,319,040 | Puts: 2,258,366 | WriteBytes: 1,301,433,143" class="hover-target" /><circle cx="315.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=1) | u=1,000,000 | alpha=1
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 1,448,175 | Puts: 1,655,013 | WriteBytes: 1,627,311,747" class="hover-target" /><circle cx="493.0" cy="260.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 (ml=1) | u=1,000,000 | alpha=1.4
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+Gets: 913,885 | Puts: 1,533,084 | WriteBytes: 2,564,870,264" class="hover-target" /><line x1="48" y1="260" x2="582" y2="260" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+</svg>

@@ -1,0 +1,1165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="894" viewBox="0 0 1400 894" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <rect x="0" y="0" width="1400" height="894" fill="#f8fafc" rx="12" />
+  <rect x="0.5" y="0.5" width="1399" height="893" fill="none" stroke="#e2e8f0" rx="12" />
+  <text x="20" y="42" fill="#0f172a" font-size="18" font-weight="700">Figure 1 | Track A (C2A_grid) Accuracy Grid: 7 Schemes x 20 Points (Bar: Recall, Line: log10 ARE)</text>
+  <text x="20" y="62" fill="#475569" font-size="12.5">Pass criteria: Recall >= 0.98 & ARE <= 0.05; 16b4 & 16b4-24 pass 15/20, ahead of HK (11/20) and 12b4 (9/20)</text>
+  <rect x="20" y="75" width="11" height="11" rx="2.5" fill="#ea580c" />
+  <text x="36" y="84" fill="#334155" font-size="12" font-weight="500">HK (H1)</text>
+  <rect x="104.4" y="75" width="11" height="11" rx="2.5" fill="#0284c7" />
+  <text x="120.4" y="84" fill="#334155" font-size="12" font-weight="500">CC 12b4</text>
+  <rect x="188.8" y="75" width="11" height="11" rx="2.5" fill="#7c3aed" />
+  <text x="204.8" y="84" fill="#334155" font-size="12" font-weight="500">CC 8b</text>
+  <rect x="258.8" y="75" width="11" height="11" rx="2.5" fill="#d97706" />
+  <text x="274.8" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b-narrow</text>
+  <rect x="386.40000000000003" y="75" width="11" height="11" rx="2.5" fill="#db2777" />
+  <text x="402.40000000000003" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b</text>
+  <rect x="463.6" y="75" width="11" height="11" rx="2.5" fill="#16a34a" />
+  <text x="479.6" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b4</text>
+  <rect x="548" y="75" width="11" height="11" rx="2.5" fill="#0d9488" />
+  <text x="564" y="84" fill="#334155" font-size="12" font-weight="500">CC 16b4-24</text>
+  <g transform="translate(20, 110)">
+    <rect x="0" y="0" width="672" height="374" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">Universe = 10,000 (10K)</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">16 KiB pass: HK (H1), CC 12b4, CC 16b4, CC 16b4-24 | 64 KiB pass: All 7 schemes</text>
+    <g transform="translate(16, 52)"><line x1="48" y1="270" x2="582" y2="270" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="274" text-anchor="end" fill="#475569" font-size="11">0.00</text><line x1="48" y1="207.5" x2="582" y2="207.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="211.5" text-anchor="end" fill="#475569" font-size="11">0.25</text><line x1="48" y1="145" x2="582" y2="145" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="149" text-anchor="end" fill="#475569" font-size="11">0.50</text><line x1="48" y1="82.5" x2="582" y2="82.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="86.5" text-anchor="end" fill="#475569" font-size="11">0.75</text><line x1="48" y1="20" x2="582" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="24" text-anchor="end" fill="#475569" font-size="11">1.00</text><line x1="582" y1="270" x2="587" y2="270" stroke="#64748b" stroke-width="1" /><text x="590" y="274" text-anchor="start" fill="#475569" font-size="10.5">≤1e-4</text><line x1="582" y1="209.75903614457832" x2="587" y2="209.75903614457832" stroke="#64748b" stroke-width="1" /><text x="590" y="213.75903614457832" text-anchor="start" fill="#475569" font-size="10.5">0.01</text><line x1="582" y1="149.51807228915663" x2="587" y2="149.51807228915663" stroke="#64748b" stroke-width="1" /><text x="590" y="153.51807228915663" text-anchor="start" fill="#475569" font-size="10.5">1</text><line x1="582" y1="89.27710843373497" x2="587" y2="89.27710843373497" stroke="#64748b" stroke-width="1" /><text x="590" y="93.27710843373497" text-anchor="start" fill="#475569" font-size="10.5">100</text><line x1="582" y1="29.036144578313284" x2="587" y2="29.036144578313284" stroke="#64748b" stroke-width="1" /><text x="590" y="33.036144578313284" text-anchor="start" fill="#475569" font-size="10.5">10k</text><text x="14" y="145" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 145)">Recall (bar)</text><text x="630" y="145" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 145)">log10 ARE (line)</text><line x1="48" y1="25.000000000000004" x2="582" y2="25.000000000000004" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.85" /><text x="52" y="21.000000000000004" fill="#16a34a" font-size="10">Recall=0.98</text><line x1="48" y1="188.70572276096328" x2="582" y2="188.70572276096328" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" /><text x="578" y="184.70572276096328" text-anchor="end" fill="#dc2626" font-size="10">ARE=0.05</text><text x="101.4" y="296" text-anchor="middle" fill="#334155" font-size="11.5">512 B</text><rect x="63.00000000000001" y="57.50000000000001" width="9.257142857142856" height="212.5" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=512 B | universe=10,000
+Recall: 0.8500 (threshold ≥ 0.98)
+ARE: 0.952 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 911,640,516 | MGetKeys: 0" class="hover-target" /><rect x="74.25714285714287" y="90" width="9.257142857142856" height="180" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=512 B | universe=10,000
+Recall: 0.7200 (threshold ≥ 0.98)
+ARE: 63.8 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,509,209,301 | MGetKeys: 0" class="hover-target" /><rect x="85.51428571428572" y="167.50000000000003" width="9.257142857142856" height="102.49999999999997" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=512 B | universe=10,000
+Recall: 0.4100 (threshold ≥ 0.98)
+ARE: 212.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,271,840,209 | MGetKeys: 0" class="hover-target" /><rect x="96.77142857142857" y="107.5" width="9.257142857142856" height="162.5" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=512 B | universe=10,000
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 7.199 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,428,897,531 | MGetKeys: 0" class="hover-target" /><rect x="108.02857142857144" y="107.5" width="9.257142857142856" height="162.5" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=512 B | universe=10,000
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 7.199 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,428,897,531 | MGetKeys: 0" class="hover-target" /><rect x="119.28571428571428" y="92.50000000000001" width="9.257142857142856" height="177.5" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=512 B | universe=10,000
+Recall: 0.7100 (threshold ≥ 0.98)
+ARE: 6.495 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,510,150,791 | MGetKeys: 0" class="hover-target" /><rect x="130.54285714285714" y="92.50000000000001" width="9.257142857142856" height="177.5" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=512 B | universe=10,000
+Recall: 0.7100 (threshold ≥ 0.98)
+ARE: 6.495 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,510,150,791 | MGetKeys: 0" class="hover-target" /><text x="208.20000000000002" y="296" text-anchor="middle" fill="#334155" font-size="11.5">4 KiB</text><rect x="169.8" y="35.000000000000014" width="9.257142857142856" height="235" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=4 KiB | universe=10,000
+Recall: 0.9400 (threshold ≥ 0.98)
+ARE: 0.491 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 2,928,413,785 | MGetKeys: 5,060,875" class="hover-target" /><rect x="181.05714285714288" y="22.500000000000004" width="9.257142857142856" height="247.5" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=4 KiB | universe=10,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.411 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,857,857,017 | MGetKeys: 1,692,198" class="hover-target" /><rect x="192.31428571428572" y="50" width="9.257142857142856" height="220" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=4 KiB | universe=10,000
+Recall: 0.8800 (threshold ≥ 0.98)
+ARE: 37.4 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,697,200,435 | MGetKeys: 1,692,198" class="hover-target" /><rect x="203.57142857142858" y="60.00000000000001" width="9.257142857142856" height="210" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=4 KiB | universe=10,000
+Recall: 0.8400 (threshold ≥ 0.98)
+ARE: 0.013 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,833,990,596 | MGetKeys: 1,692,198" class="hover-target" /><rect x="214.82857142857142" y="55" width="9.257142857142856" height="215" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=4 KiB | universe=10,000
+Recall: 0.8600 (threshold ≥ 0.98)
+ARE: 0.0093 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,842,072,392 | MGetKeys: 1,692,198" class="hover-target" /><rect x="226.0857142857143" y="25.000000000000004" width="9.257142857142856" height="245" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=4 KiB | universe=10,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.0010 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,859,302,242 | MGetKeys: 1,692,198" class="hover-target" /><rect x="237.34285714285716" y="25.000000000000004" width="9.257142857142856" height="245" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=4 KiB | universe=10,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.0010 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,859,302,242 | MGetKeys: 1,692,198" class="hover-target" /><text x="315" y="296" text-anchor="middle" fill="#334155" font-size="11.5">16 KiB</text><rect x="276.6" y="20" width="9.257142857142856" height="250" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=16 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0037 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,430,399,450 | MGetKeys: 5,755,658" class="hover-target" /><rect x="287.8571428571429" y="20" width="9.257142857142856" height="250" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=16 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,784,251,573 | MGetKeys: 1,692,198" class="hover-target" /><rect x="299.11428571428576" y="27.500000000000007" width="9.257142857142856" height="242.5" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=16 KiB | universe=10,000
+Recall: 0.9700 (threshold ≥ 0.98)
+ARE: 1.749 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,640,642,523 | MGetKeys: 1,692,198" class="hover-target" /><rect x="310.3714285714286" y="30.000000000000007" width="9.257142857142856" height="240" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=16 KiB | universe=10,000
+Recall: 0.9600 (threshold ≥ 0.98)
+ARE: 0.034 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,790,781,275 | MGetKeys: 1,692,198" class="hover-target" /><rect x="321.62857142857143" y="32.500000000000014" width="9.257142857142856" height="237.5" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=16 KiB | universe=10,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.056 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,763,468,683 | MGetKeys: 1,692,198" class="hover-target" /><rect x="332.8857142857143" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=16 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0004 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,784,235,617 | MGetKeys: 1,692,198" class="hover-target" /><rect x="344.14285714285717" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=16 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0004 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,784,235,617 | MGetKeys: 1,692,198" class="hover-target" /><text x="421.79999999999995" y="296" text-anchor="middle" fill="#334155" font-size="11.5">64 KiB</text><rect x="383.4" y="20" width="9.257142857142856" height="250" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0002 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,652,621,148 | MGetKeys: 5,786,050" class="hover-target" /><rect x="394.65714285714284" y="20" width="9.257142857142856" height="250" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,050,452 | MGetKeys: 1,692,198" class="hover-target" /><rect x="405.9142857142857" y="20" width="9.257142857142856" height="250" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,633,058,596 | MGetKeys: 1,692,198" class="hover-target" /><rect x="417.1714285714286" y="22.500000000000004" width="9.257142857142856" height="247.5" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=64 KiB | universe=10,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0009 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,726,964,486 | MGetKeys: 1,692,198" class="hover-target" /><rect x="428.4285714285714" y="22.500000000000004" width="9.257142857142856" height="247.5" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=64 KiB | universe=10,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0078 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,721,258,911 | MGetKeys: 1,692,198" class="hover-target" /><rect x="439.68571428571425" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,046,553 | MGetKeys: 1,692,198" class="hover-target" /><rect x="450.9428571428571" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,046,553 | MGetKeys: 1,692,198" class="hover-target" /><text x="528.6" y="296" text-anchor="middle" fill="#334155" font-size="11.5">256 KiB</text><rect x="490.20000000000005" y="20" width="9.257142857142856" height="250" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,914,719,242 | MGetKeys: 5,788,337" class="hover-target" /><rect x="501.4571428571429" y="20" width="9.257142857142856" height="250" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><rect x="512.7142857142858" y="20" width="9.257142857142856" height="250" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,632,609,097 | MGetKeys: 1,692,198" class="hover-target" /><rect x="523.9714285714286" y="20" width="9.257142857142856" height="250" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><rect x="535.2285714285715" y="20" width="9.257142857142856" height="250" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><rect x="546.4857142857143" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><rect x="557.7428571428572" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,150.2 L208.2,158.8 L315.0,222.7 L421.8,263.7 L528.6,270.0" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="150.2" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=512 B | universe=10,000
+Recall: 0.8500 (threshold ≥ 0.98)
+ARE: 0.952 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 911,640,516 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="158.8" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=4 KiB | universe=10,000
+Recall: 0.9400 (threshold ≥ 0.98)
+ARE: 0.491 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 2,928,413,785 | MGetKeys: 5,060,875" class="hover-target" /><circle cx="315.0" cy="222.7" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=16 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0037 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,430,399,450 | MGetKeys: 5,755,658" class="hover-target" /><circle cx="421.8" cy="263.7" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0002 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,652,621,148 | MGetKeys: 5,786,050" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,914,719,242 | MGetKeys: 5,788,337" class="hover-target" /><path d="M101.4,95.1 L208.2,161.1 L315.0,245.6 L421.8,270.0 L528.6,270.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="95.1" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=512 B | universe=10,000
+Recall: 0.7200 (threshold ≥ 0.98)
+ARE: 63.8 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,509,209,301 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="161.1" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=4 KiB | universe=10,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.411 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,857,857,017 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="245.6" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=16 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,784,251,573 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="270.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,050,452 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,79.4 L208.2,102.2 L315.0,142.2 L421.8,225.9 L528.6,225.9" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="79.4" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=512 B | universe=10,000
+Recall: 0.4100 (threshold ≥ 0.98)
+ARE: 212.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,271,840,209 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="102.2" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=4 KiB | universe=10,000
+Recall: 0.8800 (threshold ≥ 0.98)
+ARE: 37.4 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,697,200,435 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="142.2" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=16 KiB | universe=10,000
+Recall: 0.9700 (threshold ≥ 0.98)
+ARE: 1.749 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,640,642,523 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="225.9" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,633,058,596 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="225.9" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0029 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,632,609,097 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,123.7 L208.2,205.9 L315.0,193.6 L421.8,241.2 L528.6,270.0" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="123.7" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=512 B | universe=10,000
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 7.199 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,428,897,531 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="205.9" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=4 KiB | universe=10,000
+Recall: 0.8400 (threshold ≥ 0.98)
+ARE: 0.013 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,833,990,596 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="193.6" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=16 KiB | universe=10,000
+Recall: 0.9600 (threshold ≥ 0.98)
+ARE: 0.034 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,790,781,275 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="241.2" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=64 KiB | universe=10,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0009 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,726,964,486 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,123.7 L208.2,210.8 L315.0,187.2 L421.8,213.1 L528.6,270.0" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="123.7" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=512 B | universe=10,000
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 7.199 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,428,897,531 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="210.8" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=4 KiB | universe=10,000
+Recall: 0.8600 (threshold ≥ 0.98)
+ARE: 0.0093 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,842,072,392 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="187.2" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=16 KiB | universe=10,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.056 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,763,468,683 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="213.1" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=64 KiB | universe=10,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0078 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,721,258,911 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,125.0 L208.2,239.8 L315.0,253.2 L421.8,270.0 L528.6,270.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="125.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=512 B | universe=10,000
+Recall: 0.7100 (threshold ≥ 0.98)
+ARE: 6.495 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,510,150,791 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="239.8" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=4 KiB | universe=10,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.0010 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,859,302,242 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="253.2" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=16 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0004 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,784,235,617 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="270.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,046,553 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,125.0 L208.2,239.8 L315.0,253.2 L421.8,270.0 L528.6,270.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="125.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=512 B | universe=10,000
+Recall: 0.7100 (threshold ≥ 0.98)
+ARE: 6.495 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,510,150,791 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="239.8" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=4 KiB | universe=10,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.0010 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,859,302,242 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="253.2" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=16 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0004 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,784,235,617 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="270.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=64 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,046,553 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=256 KiB | universe=10,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,727,032,071 | MGetKeys: 1,692,198" class="hover-target" /><line x1="48" y1="270" x2="582" y2="270" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+  <g transform="translate(708, 110)">
+    <rect x="0" y="0" width="672" height="374" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">Universe = 100,000 (100K)</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">16 KiB pass: HK (H1), CC 16b4, CC 16b4-24 | 64 KiB pass: HK (H1), CC 12b4, CC 16b4, CC 16b4-24</text>
+    <g transform="translate(16, 52)"><line x1="48" y1="270" x2="582" y2="270" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="274" text-anchor="end" fill="#475569" font-size="11">0.00</text><line x1="48" y1="207.5" x2="582" y2="207.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="211.5" text-anchor="end" fill="#475569" font-size="11">0.25</text><line x1="48" y1="145" x2="582" y2="145" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="149" text-anchor="end" fill="#475569" font-size="11">0.50</text><line x1="48" y1="82.5" x2="582" y2="82.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="86.5" text-anchor="end" fill="#475569" font-size="11">0.75</text><line x1="48" y1="20" x2="582" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="24" text-anchor="end" fill="#475569" font-size="11">1.00</text><line x1="582" y1="270" x2="587" y2="270" stroke="#64748b" stroke-width="1" /><text x="590" y="274" text-anchor="start" fill="#475569" font-size="10.5">≤1e-4</text><line x1="582" y1="209.75903614457832" x2="587" y2="209.75903614457832" stroke="#64748b" stroke-width="1" /><text x="590" y="213.75903614457832" text-anchor="start" fill="#475569" font-size="10.5">0.01</text><line x1="582" y1="149.51807228915663" x2="587" y2="149.51807228915663" stroke="#64748b" stroke-width="1" /><text x="590" y="153.51807228915663" text-anchor="start" fill="#475569" font-size="10.5">1</text><line x1="582" y1="89.27710843373497" x2="587" y2="89.27710843373497" stroke="#64748b" stroke-width="1" /><text x="590" y="93.27710843373497" text-anchor="start" fill="#475569" font-size="10.5">100</text><line x1="582" y1="29.036144578313284" x2="587" y2="29.036144578313284" stroke="#64748b" stroke-width="1" /><text x="590" y="33.036144578313284" text-anchor="start" fill="#475569" font-size="10.5">10k</text><text x="14" y="145" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 145)">Recall (bar)</text><text x="630" y="145" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 145)">log10 ARE (line)</text><line x1="48" y1="25.000000000000004" x2="582" y2="25.000000000000004" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.85" /><text x="52" y="21.000000000000004" fill="#16a34a" font-size="10">Recall=0.98</text><line x1="48" y1="188.70572276096328" x2="582" y2="188.70572276096328" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" /><text x="578" y="184.70572276096328" text-anchor="end" fill="#dc2626" font-size="10">ARE=0.05</text><text x="101.4" y="296" text-anchor="middle" fill="#334155" font-size="11.5">512 B</text><rect x="63.00000000000001" y="80" width="9.257142857142856" height="190" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=512 B | universe=100,000
+Recall: 0.7600 (threshold ≥ 0.98)
+ARE: 0.968 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 756,903,093 | MGetKeys: 0" class="hover-target" /><rect x="74.25714285714287" y="147.5" width="9.257142857142856" height="122.5" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=512 B | universe=100,000
+Recall: 0.4900 (threshold ≥ 0.98)
+ARE: 1216.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,299,479,781 | MGetKeys: 0" class="hover-target" /><rect x="85.51428571428572" y="237.5" width="9.257142857142856" height="32.5" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=512 B | universe=100,000
+Recall: 0.1300 (threshold ≥ 0.98)
+ARE: 4520.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,014,736,971 | MGetKeys: 0" class="hover-target" /><rect x="96.77142857142857" y="120" width="9.257142857142856" height="150" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=512 B | universe=100,000
+Recall: 0.6000 (threshold ≥ 0.98)
+ARE: 122.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,144,953,651 | MGetKeys: 0" class="hover-target" /><rect x="108.02857142857144" y="120" width="9.257142857142856" height="150" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=512 B | universe=100,000
+Recall: 0.6000 (threshold ≥ 0.98)
+ARE: 122.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,144,953,651 | MGetKeys: 0" class="hover-target" /><rect x="119.28571428571428" y="102.49999999999999" width="9.257142857142856" height="167.5" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=512 B | universe=100,000
+Recall: 0.6700 (threshold ≥ 0.98)
+ARE: 117.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,314,977,241 | MGetKeys: 0" class="hover-target" /><rect x="130.54285714285714" y="102.49999999999999" width="9.257142857142856" height="167.5" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=512 B | universe=100,000
+Recall: 0.6700 (threshold ≥ 0.98)
+ARE: 117.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,314,977,241 | MGetKeys: 0" class="hover-target" /><text x="208.20000000000002" y="296" text-anchor="middle" fill="#334155" font-size="11.5">4 KiB</text><rect x="169.8" y="44.99999999999999" width="9.257142857142856" height="225" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=4 KiB | universe=100,000
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 0.650 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 2,742,964,011 | MGetKeys: 5,082,995" class="hover-target" /><rect x="181.05714285714288" y="44.99999999999999" width="9.257142857142856" height="225" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=4 KiB | universe=100,000
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 207.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,668,344,353 | MGetKeys: 1,692,198" class="hover-target" /><rect x="192.31428571428572" y="137.5" width="9.257142857142856" height="132.5" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=4 KiB | universe=100,000
+Recall: 0.5300 (threshold ≥ 0.98)
+ARE: 1502.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,524,424,275 | MGetKeys: 1,692,198" class="hover-target" /><rect x="203.57142857142858" y="65.00000000000001" width="9.257142857142856" height="205" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=4 KiB | universe=100,000
+Recall: 0.8200 (threshold ≥ 0.98)
+ARE: 0.014 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,672,606,693 | MGetKeys: 1,692,198" class="hover-target" /><rect x="214.82857142857142" y="65.00000000000001" width="9.257142857142856" height="205" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=4 KiB | universe=100,000
+Recall: 0.8200 (threshold ≥ 0.98)
+ARE: 0.014 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,672,606,693 | MGetKeys: 1,692,198" class="hover-target" /><rect x="226.0857142857143" y="25.000000000000004" width="9.257142857142856" height="245" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=4 KiB | universe=100,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,685,881,639 | MGetKeys: 1,692,198" class="hover-target" /><rect x="237.34285714285716" y="25.000000000000004" width="9.257142857142856" height="245" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=4 KiB | universe=100,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,685,881,639 | MGetKeys: 1,692,198" class="hover-target" /><text x="315" y="296" text-anchor="middle" fill="#334155" font-size="11.5">16 KiB</text><rect x="276.6" y="22.500000000000004" width="9.257142857142856" height="247.5" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=16 KiB | universe=100,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.015 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,284,316,339 | MGetKeys: 5,779,477" class="hover-target" /><rect x="287.8571428571429" y="25.000000000000004" width="9.257142857142856" height="245" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=16 KiB | universe=100,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 82.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,629,214,643 | MGetKeys: 1,692,198" class="hover-target" /><rect x="299.11428571428576" y="77.5" width="9.257142857142856" height="192.5" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=16 KiB | universe=100,000
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 727.9 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,533,460,955 | MGetKeys: 1,692,198" class="hover-target" /><rect x="310.3714285714286" y="37.499999999999986" width="9.257142857142856" height="232.5" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=16 KiB | universe=100,000
+Recall: 0.9300 (threshold ≥ 0.98)
+ARE: 0.042 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,633,932,186 | MGetKeys: 1,692,198" class="hover-target" /><rect x="321.62857142857143" y="39.999999999999986" width="9.257142857142856" height="230" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=16 KiB | universe=100,000
+Recall: 0.9200 (threshold ≥ 0.98)
+ARE: 0.051 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,631,770,661 | MGetKeys: 1,692,198" class="hover-target" /><rect x="332.8857142857143" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=16 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0005 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,631,614,485 | MGetKeys: 1,692,198" class="hover-target" /><rect x="344.14285714285717" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=16 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0005 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,631,614,485 | MGetKeys: 1,692,198" class="hover-target" /><text x="421.79999999999995" y="296" text-anchor="middle" fill="#334155" font-size="11.5">64 KiB</text><rect x="383.4" y="20" width="9.257142857142856" height="250" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=64 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,436,791,087 | MGetKeys: 5,812,022" class="hover-target" /><rect x="394.65714285714284" y="20" width="9.257142857142856" height="250" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=64 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0013 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,574,485,072 | MGetKeys: 1,692,198" class="hover-target" /><rect x="405.9142857142857" y="32.500000000000014" width="9.257142857142856" height="237.5" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=64 KiB | universe=100,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 291.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,495,354,566 | MGetKeys: 1,692,198" class="hover-target" /><rect x="417.1714285714286" y="60.00000000000001" width="9.257142857142856" height="210" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=64 KiB | universe=100,000
+Recall: 0.8400 (threshold ≥ 0.98)
+ARE: 0.083 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,536,943,219 | MGetKeys: 1,692,198" class="hover-target" /><rect x="428.4285714285714" y="55" width="9.257142857142856" height="215" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=64 KiB | universe=100,000
+Recall: 0.8600 (threshold ≥ 0.98)
+ARE: 0.117 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,432,408,919 | MGetKeys: 1,692,198" class="hover-target" /><rect x="439.68571428571425" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=64 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,575,027,558 | MGetKeys: 1,692,198" class="hover-target" /><rect x="450.9428571428571" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=64 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,575,027,558 | MGetKeys: 1,692,198" class="hover-target" /><text x="528.6" y="296" text-anchor="middle" fill="#334155" font-size="11.5">256 KiB</text><rect x="490.20000000000005" y="20" width="9.257142857142856" height="250" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,605,774,368 | MGetKeys: 5,814,269" class="hover-target" /><rect x="501.4571428571429" y="20" width="9.257142857142856" height="250" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,498,102,840 | MGetKeys: 1,692,198" class="hover-target" /><rect x="512.7142857142858" y="20" width="9.257142857142856" height="250" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0012 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,451,685,410 | MGetKeys: 1,692,198" class="hover-target" /><rect x="523.9714285714286" y="35.000000000000014" width="9.257142857142856" height="235" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=256 KiB | universe=100,000
+Recall: 0.9400 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,514,289,854 | MGetKeys: 1,692,198" class="hover-target" /><rect x="535.2285714285715" y="60.00000000000001" width="9.257142857142856" height="210" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=256 KiB | universe=100,000
+Recall: 0.8400 (threshold ≥ 0.98)
+ARE: 0.161 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,339,796,432 | MGetKeys: 1,692,198" class="hover-target" /><rect x="546.4857142857143" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,498,247,660 | MGetKeys: 1,692,198" class="hover-target" /><rect x="557.7428571428572" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,498,247,660 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,149.9 L208.2,155.2 L315.0,204.6 L421.8,242.3 L528.6,270.0" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="149.9" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=512 B | universe=100,000
+Recall: 0.7600 (threshold ≥ 0.98)
+ARE: 0.968 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 756,903,093 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="155.2" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=4 KiB | universe=100,000
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 0.650 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 2,742,964,011 | MGetKeys: 5,082,995" class="hover-target" /><circle cx="315.0" cy="204.6" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=16 KiB | universe=100,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.015 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,284,316,339 | MGetKeys: 5,779,477" class="hover-target" /><circle cx="421.8" cy="242.3" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=64 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,436,791,087 | MGetKeys: 5,812,022" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,605,774,368 | MGetKeys: 5,814,269" class="hover-target" /><path d="M101.4,56.6 L208.2,79.8 L315.0,91.9 L421.8,236.5 L528.6,270.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="56.6" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=512 B | universe=100,000
+Recall: 0.4900 (threshold ≥ 0.98)
+ARE: 1216.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,299,479,781 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="79.8" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=4 KiB | universe=100,000
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 207.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,668,344,353 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="91.9" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=16 KiB | universe=100,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 82.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,629,214,643 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="236.5" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=64 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0013 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,574,485,072 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,498,102,840 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,39.4 L208.2,53.8 L315.0,63.3 L421.8,75.3 L528.6,237.1" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="39.4" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=512 B | universe=100,000
+Recall: 0.1300 (threshold ≥ 0.98)
+ARE: 4520.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,014,736,971 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="53.8" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=4 KiB | universe=100,000
+Recall: 0.5300 (threshold ≥ 0.98)
+ARE: 1502.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,524,424,275 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="63.3" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=16 KiB | universe=100,000
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 727.9 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,533,460,955 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="75.3" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=64 KiB | universe=100,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 291.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,495,354,566 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="237.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0012 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,451,685,410 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,86.6 L208.2,205.2 L315.0,190.9 L421.8,182.0 L528.6,270.0" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="86.6" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=512 B | universe=100,000
+Recall: 0.6000 (threshold ≥ 0.98)
+ARE: 122.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,144,953,651 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="205.2" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=4 KiB | universe=100,000
+Recall: 0.8200 (threshold ≥ 0.98)
+ARE: 0.014 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,672,606,693 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="190.9" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=16 KiB | universe=100,000
+Recall: 0.9300 (threshold ≥ 0.98)
+ARE: 0.042 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,633,932,186 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="182.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=64 KiB | universe=100,000
+Recall: 0.8400 (threshold ≥ 0.98)
+ARE: 0.083 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,536,943,219 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=256 KiB | universe=100,000
+Recall: 0.9400 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,514,289,854 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,86.6 L208.2,205.2 L315.0,188.5 L421.8,177.6 L528.6,173.4" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="86.6" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=512 B | universe=100,000
+Recall: 0.6000 (threshold ≥ 0.98)
+ARE: 122.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,144,953,651 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="205.2" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=4 KiB | universe=100,000
+Recall: 0.8200 (threshold ≥ 0.98)
+ARE: 0.014 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,672,606,693 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="188.5" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=16 KiB | universe=100,000
+Recall: 0.9200 (threshold ≥ 0.98)
+ARE: 0.051 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,631,770,661 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="177.6" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=64 KiB | universe=100,000
+Recall: 0.8600 (threshold ≥ 0.98)
+ARE: 0.117 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,432,408,919 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="173.4" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=256 KiB | universe=100,000
+Recall: 0.8400 (threshold ≥ 0.98)
+ARE: 0.161 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,339,796,432 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,87.2 L208.2,246.0 L315.0,248.7 L421.8,243.3 L528.6,270.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="87.2" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=512 B | universe=100,000
+Recall: 0.6700 (threshold ≥ 0.98)
+ARE: 117.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,314,977,241 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="246.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=4 KiB | universe=100,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,685,881,639 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="248.7" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=16 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0005 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,631,614,485 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="243.3" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=64 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,575,027,558 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,498,247,660 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,87.2 L208.2,246.0 L315.0,248.7 L421.8,243.3 L528.6,270.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="87.2" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=512 B | universe=100,000
+Recall: 0.6700 (threshold ≥ 0.98)
+ARE: 117.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,314,977,241 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="246.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=4 KiB | universe=100,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,685,881,639 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="248.7" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=16 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0005 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,631,614,485 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="243.3" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=64 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0008 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,575,027,558 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=256 KiB | universe=100,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,498,247,660 | MGetKeys: 1,692,198" class="hover-target" /><line x1="48" y1="270" x2="582" y2="270" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+  <g transform="translate(20, 500)">
+    <rect x="0" y="0" width="672" height="374" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">Universe = 500,000 (500K)</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">16 KiB pass: HK (H1), CC 16b4, CC 16b4-24 | 64 KiB pass: HK (H1), CC 12b4, CC 16b4, CC 16b4-24</text>
+    <g transform="translate(16, 52)"><line x1="48" y1="270" x2="582" y2="270" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="274" text-anchor="end" fill="#475569" font-size="11">0.00</text><line x1="48" y1="207.5" x2="582" y2="207.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="211.5" text-anchor="end" fill="#475569" font-size="11">0.25</text><line x1="48" y1="145" x2="582" y2="145" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="149" text-anchor="end" fill="#475569" font-size="11">0.50</text><line x1="48" y1="82.5" x2="582" y2="82.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="86.5" text-anchor="end" fill="#475569" font-size="11">0.75</text><line x1="48" y1="20" x2="582" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="24" text-anchor="end" fill="#475569" font-size="11">1.00</text><line x1="582" y1="270" x2="587" y2="270" stroke="#64748b" stroke-width="1" /><text x="590" y="274" text-anchor="start" fill="#475569" font-size="10.5">≤1e-4</text><line x1="582" y1="209.75903614457832" x2="587" y2="209.75903614457832" stroke="#64748b" stroke-width="1" /><text x="590" y="213.75903614457832" text-anchor="start" fill="#475569" font-size="10.5">0.01</text><line x1="582" y1="149.51807228915663" x2="587" y2="149.51807228915663" stroke="#64748b" stroke-width="1" /><text x="590" y="153.51807228915663" text-anchor="start" fill="#475569" font-size="10.5">1</text><line x1="582" y1="89.27710843373497" x2="587" y2="89.27710843373497" stroke="#64748b" stroke-width="1" /><text x="590" y="93.27710843373497" text-anchor="start" fill="#475569" font-size="10.5">100</text><line x1="582" y1="29.036144578313284" x2="587" y2="29.036144578313284" stroke="#64748b" stroke-width="1" /><text x="590" y="33.036144578313284" text-anchor="start" fill="#475569" font-size="10.5">10k</text><text x="14" y="145" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 145)">Recall (bar)</text><text x="630" y="145" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 145)">log10 ARE (line)</text><line x1="48" y1="25.000000000000004" x2="582" y2="25.000000000000004" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.85" /><text x="52" y="21.000000000000004" fill="#16a34a" font-size="10">Recall=0.98</text><line x1="48" y1="188.70572276096328" x2="582" y2="188.70572276096328" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" /><text x="578" y="184.70572276096328" text-anchor="end" fill="#dc2626" font-size="10">ARE=0.05</text><text x="101.4" y="296" text-anchor="middle" fill="#334155" font-size="11.5">512 B</text><rect x="63.00000000000001" y="77.5" width="9.257142857142856" height="192.5" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=512 B | universe=500,000
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 0.973 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 695,836,368 | MGetKeys: 0" class="hover-target" /><rect x="74.25714285714287" y="167.50000000000003" width="9.257142857142856" height="102.49999999999997" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=512 B | universe=500,000
+Recall: 0.4100 (threshold ≥ 0.98)
+ARE: 1985.6 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,162,640,001 | MGetKeys: 0" class="hover-target" /><rect x="85.51428571428572" y="250" width="9.257142857142856" height="20" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=512 B | universe=500,000
+Recall: 0.0800 (threshold ≥ 0.98)
+ARE: 10710.8 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 883,056,081 | MGetKeys: 0" class="hover-target" /><rect x="96.77142857142857" y="130" width="9.257142857142856" height="140" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=512 B | universe=500,000
+Recall: 0.5600 (threshold ≥ 0.98)
+ARE: 158.8 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,100,795,691 | MGetKeys: 0" class="hover-target" /><rect x="108.02857142857144" y="130" width="9.257142857142856" height="140" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=512 B | universe=500,000
+Recall: 0.5600 (threshold ≥ 0.98)
+ARE: 158.8 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,100,795,691 | MGetKeys: 0" class="hover-target" /><rect x="119.28571428571428" y="122.50000000000001" width="9.257142857142856" height="147.5" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=512 B | universe=500,000
+Recall: 0.5900 (threshold ≥ 0.98)
+ARE: 175.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,214,297,211 | MGetKeys: 0" class="hover-target" /><rect x="130.54285714285714" y="122.50000000000001" width="9.257142857142856" height="147.5" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=512 B | universe=500,000
+Recall: 0.5900 (threshold ≥ 0.98)
+ARE: 175.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,214,297,211 | MGetKeys: 0" class="hover-target" /><text x="208.20000000000002" y="296" text-anchor="middle" fill="#334155" font-size="11.5">4 KiB</text><rect x="169.8" y="50" width="9.257142857142856" height="220" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=4 KiB | universe=500,000
+Recall: 0.8800 (threshold ≥ 0.98)
+ARE: 0.734 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 2,699,441,682 | MGetKeys: 5,094,789" class="hover-target" /><rect x="181.05714285714288" y="52.5" width="9.257142857142856" height="217.5" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=4 KiB | universe=500,000
+Recall: 0.8700 (threshold ≥ 0.98)
+ARE: 256.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,580,370,414 | MGetKeys: 1,692,198" class="hover-target" /><rect x="192.31428571428572" y="172.5" width="9.257142857142856" height="97.5" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=4 KiB | universe=500,000
+Recall: 0.3900 (threshold ≥ 0.98)
+ARE: 2040.2 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,369,708,169 | MGetKeys: 1,692,198" class="hover-target" /><rect x="203.57142857142858" y="67.49999999999999" width="9.257142857142856" height="202.5" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=4 KiB | universe=500,000
+Recall: 0.8100 (threshold ≥ 0.98)
+ARE: 0.016 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,587,639,724 | MGetKeys: 1,692,198" class="hover-target" /><rect x="214.82857142857142" y="67.49999999999999" width="9.257142857142856" height="202.5" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=4 KiB | universe=500,000
+Recall: 0.8100 (threshold ≥ 0.98)
+ARE: 0.016 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,587,639,724 | MGetKeys: 1,692,198" class="hover-target" /><rect x="226.0857142857143" y="32.500000000000014" width="9.257142857142856" height="237.5" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=4 KiB | universe=500,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.0032 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,595,718,139 | MGetKeys: 1,692,198" class="hover-target" /><rect x="237.34285714285716" y="32.500000000000014" width="9.257142857142856" height="237.5" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=4 KiB | universe=500,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.0032 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,595,718,139 | MGetKeys: 1,692,198" class="hover-target" /><text x="315" y="296" text-anchor="middle" fill="#334155" font-size="11.5">16 KiB</text><rect x="276.6" y="25.000000000000004" width="9.257142857142856" height="245" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=16 KiB | universe=500,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.035 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,209,780,570 | MGetKeys: 5,790,822" class="hover-target" /><rect x="287.8571428571429" y="25.000000000000004" width="9.257142857142856" height="245" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=16 KiB | universe=500,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 7.678 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,549,115,513 | MGetKeys: 1,692,198" class="hover-target" /><rect x="299.11428571428576" y="95.00000000000001" width="9.257142857142856" height="175" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=16 KiB | universe=500,000
+Recall: 0.7000 (threshold ≥ 0.98)
+ARE: 741.4 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,473,821,017 | MGetKeys: 1,692,198" class="hover-target" /><rect x="310.3714285714286" y="42.49999999999999" width="9.257142857142856" height="227.5" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=16 KiB | universe=500,000
+Recall: 0.9100 (threshold ≥ 0.98)
+ARE: 0.053 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,535,562,828 | MGetKeys: 1,692,198" class="hover-target" /><rect x="321.62857142857143" y="47.5" width="9.257142857142856" height="222.5" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=16 KiB | universe=500,000
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 0.046 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,534,504,903 | MGetKeys: 1,692,198" class="hover-target" /><rect x="332.8857142857143" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=16 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0005 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,551,607,626 | MGetKeys: 1,692,198" class="hover-target" /><rect x="344.14285714285717" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=16 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0005 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,551,607,626 | MGetKeys: 1,692,198" class="hover-target" /><text x="421.79999999999995" y="296" text-anchor="middle" fill="#334155" font-size="11.5">64 KiB</text><rect x="383.4" y="22.500000000000004" width="9.257142857142856" height="247.5" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=64 KiB | universe=500,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0013 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,350,706,017 | MGetKeys: 5,824,923" class="hover-target" /><rect x="394.65714285714284" y="20" width="9.257142857142856" height="250" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=64 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,505,494,710 | MGetKeys: 1,692,198" class="hover-target" /><rect x="405.9142857142857" y="44.99999999999999" width="9.257142857142856" height="225" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=64 KiB | universe=500,000
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 196.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,462,842,643 | MGetKeys: 1,692,198" class="hover-target" /><rect x="417.1714285714286" y="69.99999999999999" width="9.257142857142856" height="200" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=64 KiB | universe=500,000
+Recall: 0.8000 (threshold ≥ 0.98)
+ARE: 0.074 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,460,383,293 | MGetKeys: 1,692,198" class="hover-target" /><rect x="428.4285714285714" y="72.5" width="9.257142857142856" height="197.5" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=64 KiB | universe=500,000
+Recall: 0.7900 (threshold ≥ 0.98)
+ARE: 0.105 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,249,786,115 | MGetKeys: 1,692,198" class="hover-target" /><rect x="439.68571428571425" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=64 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,505,924,712 | MGetKeys: 1,692,198" class="hover-target" /><rect x="450.9428571428571" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=64 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,505,924,712 | MGetKeys: 1,692,198" class="hover-target" /><text x="528.6" y="296" text-anchor="middle" fill="#334155" font-size="11.5">256 KiB</text><rect x="490.20000000000005" y="20" width="9.257142857142856" height="250" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=256 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,489,161,921 | MGetKeys: 5,827,222" class="hover-target" /><rect x="501.4571428571429" y="20" width="9.257142857142856" height="250" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=256 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,441,024,188 | MGetKeys: 1,692,198" class="hover-target" /><rect x="512.7142857142858" y="27.500000000000007" width="9.257142857142856" height="242.5" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=256 KiB | universe=500,000
+Recall: 0.9700 (threshold ≥ 0.98)
+ARE: 18.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,382,631,670 | MGetKeys: 1,692,198" class="hover-target" /><rect x="523.9714285714286" y="47.5" width="9.257142857142856" height="222.5" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=256 KiB | universe=500,000
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 0.049 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,439,656,034 | MGetKeys: 1,692,198" class="hover-target" /><rect x="535.2285714285715" y="87.5" width="9.257142857142856" height="182.5" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=256 KiB | universe=500,000
+Recall: 0.7300 (threshold ≥ 0.98)
+ARE: 0.236 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,052,541,450 | MGetKeys: 1,692,198" class="hover-target" /><rect x="546.4857142857143" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=256 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,441,176,806 | MGetKeys: 1,692,198" class="hover-target" /><rect x="557.7428571428572" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=256 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,441,176,806 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,149.9 L208.2,153.6 L315.0,193.3 L421.8,236.5 L528.6,270.0" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="149.9" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=512 B | universe=500,000
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 0.973 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 695,836,368 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="153.6" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=4 KiB | universe=500,000
+Recall: 0.8800 (threshold ≥ 0.98)
+ARE: 0.734 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 2,699,441,682 | MGetKeys: 5,094,789" class="hover-target" /><circle cx="315.0" cy="193.3" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=16 KiB | universe=500,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 0.035 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,209,780,570 | MGetKeys: 5,790,822" class="hover-target" /><circle cx="421.8" cy="236.5" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=64 KiB | universe=500,000
+Recall: 0.9900 (threshold ≥ 0.98)
+ARE: 0.0013 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,350,706,017 | MGetKeys: 5,824,923" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=256 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,489,161,921 | MGetKeys: 5,827,222" class="hover-target" /><path d="M101.4,50.2 L208.2,76.9 L315.0,122.9 L421.8,270.0 L528.6,270.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="50.2" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=512 B | universe=500,000
+Recall: 0.4100 (threshold ≥ 0.98)
+ARE: 1985.6 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,162,640,001 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="76.9" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=4 KiB | universe=500,000
+Recall: 0.8700 (threshold ≥ 0.98)
+ARE: 256.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,580,370,414 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="122.9" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=16 KiB | universe=500,000
+Recall: 0.9800 (threshold ≥ 0.98)
+ARE: 7.678 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,549,115,513 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="270.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=64 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,505,494,710 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=256 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,441,024,188 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,28.1 L208.2,49.8 L315.0,63.1 L421.8,80.5 L528.6,111.4" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="28.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=512 B | universe=500,000
+Recall: 0.0800 (threshold ≥ 0.98)
+ARE: 10710.8 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 883,056,081 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="49.8" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=4 KiB | universe=500,000
+Recall: 0.3900 (threshold ≥ 0.98)
+ARE: 2040.2 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,369,708,169 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="63.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=16 KiB | universe=500,000
+Recall: 0.7000 (threshold ≥ 0.98)
+ARE: 741.4 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,473,821,017 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="80.5" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=64 KiB | universe=500,000
+Recall: 0.9000 (threshold ≥ 0.98)
+ARE: 196.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,462,842,643 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="111.4" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=256 KiB | universe=500,000
+Recall: 0.9700 (threshold ≥ 0.98)
+ARE: 18.5 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,382,631,670 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,83.2 L208.2,203.4 L315.0,187.9 L421.8,183.5 L528.6,189.0" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="83.2" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=512 B | universe=500,000
+Recall: 0.5600 (threshold ≥ 0.98)
+ARE: 158.8 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,100,795,691 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="203.4" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=4 KiB | universe=500,000
+Recall: 0.8100 (threshold ≥ 0.98)
+ARE: 0.016 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,587,639,724 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="187.9" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=16 KiB | universe=500,000
+Recall: 0.9100 (threshold ≥ 0.98)
+ARE: 0.053 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,535,562,828 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="183.5" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=64 KiB | universe=500,000
+Recall: 0.8000 (threshold ≥ 0.98)
+ARE: 0.074 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,460,383,293 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="189.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=256 KiB | universe=500,000
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 0.049 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,439,656,034 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,83.2 L208.2,203.4 L315.0,189.8 L421.8,179.0 L528.6,168.4" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="83.2" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=512 B | universe=500,000
+Recall: 0.5600 (threshold ≥ 0.98)
+ARE: 158.8 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,100,795,691 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="203.4" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=4 KiB | universe=500,000
+Recall: 0.8100 (threshold ≥ 0.98)
+ARE: 0.016 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,587,639,724 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="189.8" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=16 KiB | universe=500,000
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 0.046 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,534,504,903 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="179.0" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=64 KiB | universe=500,000
+Recall: 0.7900 (threshold ≥ 0.98)
+ARE: 0.105 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,249,786,115 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="168.4" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=256 KiB | universe=500,000
+Recall: 0.7300 (threshold ≥ 0.98)
+ARE: 0.236 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,052,541,450 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,81.9 L208.2,224.8 L315.0,250.3 L421.8,270.0 L528.6,270.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="81.9" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=512 B | universe=500,000
+Recall: 0.5900 (threshold ≥ 0.98)
+ARE: 175.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,214,297,211 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="224.8" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=4 KiB | universe=500,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.0032 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,595,718,139 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="250.3" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=16 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0005 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,551,607,626 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="270.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=64 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,505,924,712 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=256 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,441,176,806 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,81.9 L208.2,224.8 L315.0,250.3 L421.8,270.0 L528.6,270.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="81.9" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=512 B | universe=500,000
+Recall: 0.5900 (threshold ≥ 0.98)
+ARE: 175.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,214,297,211 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="224.8" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=4 KiB | universe=500,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.0032 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,595,718,139 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="250.3" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=16 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0005 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,551,607,626 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="270.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=64 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,505,924,712 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=256 KiB | universe=500,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,441,176,806 | MGetKeys: 1,692,198" class="hover-target" /><line x1="48" y1="270" x2="582" y2="270" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+  <g transform="translate(708, 500)">
+    <rect x="0" y="0" width="672" height="374" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="600">Universe = 1,000,000 (1M)</text>
+    <text x="16" y="45" fill="#64748b" font-size="11">16 KiB pass: CC 16b4, CC 16b4-24 | 64 KiB pass: HK (H1), CC 12b4, CC 16b4, CC 16b4-24</text>
+    <g transform="translate(16, 52)"><line x1="48" y1="270" x2="582" y2="270" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="274" text-anchor="end" fill="#475569" font-size="11">0.00</text><line x1="48" y1="207.5" x2="582" y2="207.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="211.5" text-anchor="end" fill="#475569" font-size="11">0.25</text><line x1="48" y1="145" x2="582" y2="145" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="149" text-anchor="end" fill="#475569" font-size="11">0.50</text><line x1="48" y1="82.5" x2="582" y2="82.5" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="86.5" text-anchor="end" fill="#475569" font-size="11">0.75</text><line x1="48" y1="20" x2="582" y2="20" stroke="#cbd5e1" stroke-width="1" opacity="0.85" /><text x="40" y="24" text-anchor="end" fill="#475569" font-size="11">1.00</text><line x1="582" y1="270" x2="587" y2="270" stroke="#64748b" stroke-width="1" /><text x="590" y="274" text-anchor="start" fill="#475569" font-size="10.5">≤1e-4</text><line x1="582" y1="209.75903614457832" x2="587" y2="209.75903614457832" stroke="#64748b" stroke-width="1" /><text x="590" y="213.75903614457832" text-anchor="start" fill="#475569" font-size="10.5">0.01</text><line x1="582" y1="149.51807228915663" x2="587" y2="149.51807228915663" stroke="#64748b" stroke-width="1" /><text x="590" y="153.51807228915663" text-anchor="start" fill="#475569" font-size="10.5">1</text><line x1="582" y1="89.27710843373497" x2="587" y2="89.27710843373497" stroke="#64748b" stroke-width="1" /><text x="590" y="93.27710843373497" text-anchor="start" fill="#475569" font-size="10.5">100</text><line x1="582" y1="29.036144578313284" x2="587" y2="29.036144578313284" stroke="#64748b" stroke-width="1" /><text x="590" y="33.036144578313284" text-anchor="start" fill="#475569" font-size="10.5">10k</text><text x="14" y="145" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(-90 14 145)">Recall (bar)</text><text x="630" y="145" text-anchor="middle" fill="#334155" font-size="11" transform="rotate(90 630 145)">log10 ARE (line)</text><line x1="48" y1="25.000000000000004" x2="582" y2="25.000000000000004" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.85" /><text x="52" y="21.000000000000004" fill="#16a34a" font-size="10">Recall=0.98</text><line x1="48" y1="188.70572276096328" x2="582" y2="188.70572276096328" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.85" /><text x="578" y="184.70572276096328" text-anchor="end" fill="#dc2626" font-size="10">ARE=0.05</text><text x="101.4" y="296" text-anchor="middle" fill="#334155" font-size="11.5">512 B</text><rect x="63.00000000000001" y="87.5" width="9.257142857142856" height="182.5" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=512 B | universe=1,000,000
+Recall: 0.7300 (threshold ≥ 0.98)
+ARE: 0.970 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 693,610,623 | MGetKeys: 0" class="hover-target" /><rect x="74.25714285714287" y="195" width="9.257142857142856" height="75" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=512 B | universe=1,000,000
+Recall: 0.3000 (threshold ≥ 0.98)
+ARE: 4038.3 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,128,719,631 | MGetKeys: 0" class="hover-target" /><rect x="85.51428571428572" y="252.49999999999997" width="9.257142857142856" height="17.50000000000003" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=512 B | universe=1,000,000
+Recall: 0.0700 (threshold ≥ 0.98)
+ARE: 12469.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 948,707,931 | MGetKeys: 0" class="hover-target" /><rect x="96.77142857142857" y="130" width="9.257142857142856" height="140" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=512 B | universe=1,000,000
+Recall: 0.5600 (threshold ≥ 0.98)
+ARE: 138.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,057,320,831 | MGetKeys: 0" class="hover-target" /><rect x="108.02857142857144" y="130" width="9.257142857142856" height="140" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=512 B | universe=1,000,000
+Recall: 0.5600 (threshold ≥ 0.98)
+ARE: 138.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,057,320,831 | MGetKeys: 0" class="hover-target" /><rect x="119.28571428571428" y="115" width="9.257142857142856" height="155" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=512 B | universe=1,000,000
+Recall: 0.6200 (threshold ≥ 0.98)
+ARE: 199.9 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,184,217,051 | MGetKeys: 0" class="hover-target" /><rect x="130.54285714285714" y="115" width="9.257142857142856" height="155" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=512 B | universe=1,000,000
+Recall: 0.6200 (threshold ≥ 0.98)
+ARE: 199.9 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,184,217,051 | MGetKeys: 0" class="hover-target" /><text x="208.20000000000002" y="296" text-anchor="middle" fill="#334155" font-size="11.5">4 KiB</text><rect x="169.8" y="50" width="9.257142857142856" height="220" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=4 KiB | universe=1,000,000
+Recall: 0.8800 (threshold ≥ 0.98)
+ARE: 0.722 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 2,669,426,017 | MGetKeys: 5,098,479" class="hover-target" /><rect x="181.05714285714288" y="75" width="9.257142857142856" height="195" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=4 KiB | universe=1,000,000
+Recall: 0.7800 (threshold ≥ 0.98)
+ARE: 808.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,535,389,761 | MGetKeys: 1,692,198" class="hover-target" /><rect x="192.31428571428572" y="180" width="9.257142857142856" height="90" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=4 KiB | universe=1,000,000
+Recall: 0.3600 (threshold ≥ 0.98)
+ARE: 1900.6 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,344,073,876 | MGetKeys: 1,692,198" class="hover-target" /><rect x="203.57142857142858" y="77.5" width="9.257142857142856" height="192.5" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=4 KiB | universe=1,000,000
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 0.019 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,542,366,044 | MGetKeys: 1,692,198" class="hover-target" /><rect x="214.82857142857142" y="77.5" width="9.257142857142856" height="192.5" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=4 KiB | universe=1,000,000
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 0.019 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,542,366,044 | MGetKeys: 1,692,198" class="hover-target" /><rect x="226.0857142857143" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=4 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0060 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,561,792,716 | MGetKeys: 1,692,198" class="hover-target" /><rect x="237.34285714285716" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=4 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0060 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,561,792,716 | MGetKeys: 1,692,198" class="hover-target" /><text x="315" y="296" text-anchor="middle" fill="#334155" font-size="11.5">16 KiB</text><rect x="276.6" y="32.500000000000014" width="9.257142857142856" height="237.5" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=16 KiB | universe=1,000,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.056 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 3,174,044,761 | MGetKeys: 5,795,456" class="hover-target" /><rect x="287.8571428571429" y="37.499999999999986" width="9.257142857142856" height="232.5" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=16 KiB | universe=1,000,000
+Recall: 0.9300 (threshold ≥ 0.98)
+ARE: 74.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,514,289,076 | MGetKeys: 1,692,198" class="hover-target" /><rect x="299.11428571428576" y="107.5" width="9.257142857142856" height="162.5" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=16 KiB | universe=1,000,000
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 759.6 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,449,581,997 | MGetKeys: 1,692,198" class="hover-target" /><rect x="310.3714285714286" y="47.5" width="9.257142857142856" height="222.5" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=16 KiB | universe=1,000,000
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 0.025 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,517,394,163 | MGetKeys: 1,692,198" class="hover-target" /><rect x="321.62857142857143" y="39.999999999999986" width="9.257142857142856" height="230" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=16 KiB | universe=1,000,000
+Recall: 0.9200 (threshold ≥ 0.98)
+ARE: 0.036 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,506,412,833 | MGetKeys: 1,692,198" class="hover-target" /><rect x="332.8857142857143" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=16 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,521,779,742 | MGetKeys: 1,692,198" class="hover-target" /><rect x="344.14285714285717" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=16 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,521,779,742 | MGetKeys: 1,692,198" class="hover-target" /><text x="421.79999999999995" y="296" text-anchor="middle" fill="#334155" font-size="11.5">64 KiB</text><rect x="383.4" y="20" width="9.257142857142856" height="250" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=64 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0017 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,313,625,987 | MGetKeys: 5,829,556" class="hover-target" /><rect x="394.65714285714284" y="20" width="9.257142857142856" height="250" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=64 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0004 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,477,617,999 | MGetKeys: 1,692,198" class="hover-target" /><rect x="405.9142857142857" y="47.5" width="9.257142857142856" height="222.5" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=64 KiB | universe=1,000,000
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 156.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,438,489,099 | MGetKeys: 1,692,198" class="hover-target" /><rect x="417.1714285714286" y="65.00000000000001" width="9.257142857142856" height="205" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=64 KiB | universe=1,000,000
+Recall: 0.8200 (threshold ≥ 0.98)
+ARE: 0.076 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,428,156,069 | MGetKeys: 1,692,198" class="hover-target" /><rect x="428.4285714285714" y="75" width="9.257142857142856" height="195" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=64 KiB | universe=1,000,000
+Recall: 0.7800 (threshold ≥ 0.98)
+ARE: 0.105 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,158,911,628 | MGetKeys: 1,692,198" class="hover-target" /><rect x="439.68571428571425" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=64 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,480,129,343 | MGetKeys: 1,692,198" class="hover-target" /><rect x="450.9428571428571" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=64 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,480,129,343 | MGetKeys: 1,692,198" class="hover-target" /><text x="528.6" y="296" text-anchor="middle" fill="#334155" font-size="11.5">256 KiB</text><rect x="490.20000000000005" y="20" width="9.257142857142856" height="250" rx="2" fill="#ea580c" fill-opacity="0.58" stroke="#ea580c" stroke-width="1" data-tip="HK (H1) | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,452,019,475 | MGetKeys: 5,831,978" class="hover-target" /><rect x="501.4571428571429" y="20" width="9.257142857142856" height="250" rx="2" fill="#0284c7" fill-opacity="0.58" stroke="#0284c7" stroke-width="1" data-tip="CC 12b4 | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,420,197,981 | MGetKeys: 1,692,198" class="hover-target" /><rect x="512.7142857142858" y="20" width="9.257142857142856" height="250" rx="2" fill="#7c3aed" fill-opacity="0.58" stroke="#7c3aed" stroke-width="1" data-tip="CC 8b | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,364,063,359 | MGetKeys: 1,692,198" class="hover-target" /><rect x="523.9714285714286" y="72.5" width="9.257142857142856" height="197.5" rx="2" fill="#d97706" fill-opacity="0.58" stroke="#d97706" stroke-width="1" data-tip="CC 16b-narrow | budget=256 KiB | universe=1,000,000
+Recall: 0.7900 (threshold ≥ 0.98)
+ARE: 0.040 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,410,431,805 | MGetKeys: 1,692,198" class="hover-target" /><rect x="535.2285714285715" y="95.00000000000001" width="9.257142857142856" height="175" rx="2" fill="#db2777" fill-opacity="0.58" stroke="#db2777" stroke-width="1" data-tip="CC 16b | budget=256 KiB | universe=1,000,000
+Recall: 0.7000 (threshold ≥ 0.98)
+ARE: 0.222 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,074,542,842 | MGetKeys: 1,692,198" class="hover-target" /><rect x="546.4857142857143" y="20" width="9.257142857142856" height="250" rx="2" fill="#16a34a" fill-opacity="0.58" stroke="#16a34a" stroke-width="1" data-tip="CC 16b4 | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,420,479,823 | MGetKeys: 1,692,198" class="hover-target" /><rect x="557.7428571428572" y="20" width="9.257142857142856" height="250" rx="2" fill="#0d9488" fill-opacity="0.58" stroke="#0d9488" stroke-width="1" data-tip="CC 16b4-24 | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,420,479,823 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,149.9 L208.2,153.8 L315.0,187.3 L421.8,233.3 L528.6,270.0" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="149.9" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=512 B | universe=1,000,000
+Recall: 0.7300 (threshold ≥ 0.98)
+ARE: 0.970 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 693,610,623 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="153.8" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=4 KiB | universe=1,000,000
+Recall: 0.8800 (threshold ≥ 0.98)
+ARE: 0.722 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 2,669,426,017 | MGetKeys: 5,098,479" class="hover-target" /><circle cx="315.0" cy="187.3" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=16 KiB | universe=1,000,000
+Recall: 0.9500 (threshold ≥ 0.98)
+ARE: 0.056 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 3,174,044,761 | MGetKeys: 5,795,456" class="hover-target" /><circle cx="421.8" cy="233.3" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=64 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0017 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,313,625,987 | MGetKeys: 5,829,556" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" data-tip="HK (H1) | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0001 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 3,452,019,475 | MGetKeys: 5,831,978" class="hover-target" /><path d="M101.4,40.9 L208.2,61.9 L315.0,93.1 L421.8,251.8 L528.6,270.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="40.9" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=512 B | universe=1,000,000
+Recall: 0.3000 (threshold ≥ 0.98)
+ARE: 4038.3 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,128,719,631 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="61.9" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=4 KiB | universe=1,000,000
+Recall: 0.7800 (threshold ≥ 0.98)
+ARE: 808.1 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,535,389,761 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="93.1" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=16 KiB | universe=1,000,000
+Recall: 0.9300 (threshold ≥ 0.98)
+ARE: 74.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,514,289,076 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="251.8" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=64 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0004 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,477,617,999 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" data-tip="CC 12b4 | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,420,197,981 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,26.1 L208.2,50.8 L315.0,62.8 L421.8,83.5 L528.6,270.0" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="26.1" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=512 B | universe=1,000,000
+Recall: 0.0700 (threshold ≥ 0.98)
+ARE: 12469.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 948,707,931 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="50.8" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=4 KiB | universe=1,000,000
+Recall: 0.3600 (threshold ≥ 0.98)
+ARE: 1900.6 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,344,073,876 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="62.8" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=16 KiB | universe=1,000,000
+Recall: 0.6500 (threshold ≥ 0.98)
+ARE: 759.6 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,449,581,997 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="83.5" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=64 KiB | universe=1,000,000
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 156.0 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,438,489,099 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2" data-tip="CC 8b | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,364,063,359 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,85.0 L208.2,201.4 L315.0,197.9 L421.8,183.3 L528.6,191.6" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="85.0" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=512 B | universe=1,000,000
+Recall: 0.5600 (threshold ≥ 0.98)
+ARE: 138.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,057,320,831 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="201.4" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=4 KiB | universe=1,000,000
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 0.019 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,542,366,044 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="197.9" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=16 KiB | universe=1,000,000
+Recall: 0.8900 (threshold ≥ 0.98)
+ARE: 0.025 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,517,394,163 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="183.3" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=64 KiB | universe=1,000,000
+Recall: 0.8200 (threshold ≥ 0.98)
+ARE: 0.076 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,428,156,069 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="191.6" r="4.2" fill="#ffffff" stroke="#d97706" stroke-width="2.2" data-tip="CC 16b-narrow | budget=256 KiB | universe=1,000,000
+Recall: 0.7900 (threshold ≥ 0.98)
+ARE: 0.040 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,410,431,805 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,85.0 L208.2,201.4 L315.0,193.1 L421.8,178.9 L528.6,169.2" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="85.0" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=512 B | universe=1,000,000
+Recall: 0.5600 (threshold ≥ 0.98)
+ARE: 138.7 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,057,320,831 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="201.4" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=4 KiB | universe=1,000,000
+Recall: 0.7700 (threshold ≥ 0.98)
+ARE: 0.019 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,542,366,044 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="193.1" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=16 KiB | universe=1,000,000
+Recall: 0.9200 (threshold ≥ 0.98)
+ARE: 0.036 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,506,412,833 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="178.9" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=64 KiB | universe=1,000,000
+Recall: 0.7800 (threshold ≥ 0.98)
+ARE: 0.105 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,158,911,628 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="169.2" r="4.2" fill="#ffffff" stroke="#db2777" stroke-width="2.2" data-tip="CC 16b | budget=256 KiB | universe=1,000,000
+Recall: 0.7000 (threshold ≥ 0.98)
+ARE: 0.222 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,074,542,842 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,80.2 L208.2,216.4 L315.0,270.0 L421.8,247.1 L528.6,270.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="80.2" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=512 B | universe=1,000,000
+Recall: 0.6200 (threshold ≥ 0.98)
+ARE: 199.9 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,184,217,051 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="216.4" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=4 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0060 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,561,792,716 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="270.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=16 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,521,779,742 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="247.1" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=64 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,480,129,343 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#16a34a" stroke-width="2.2" data-tip="CC 16b4 | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,420,479,823 | MGetKeys: 1,692,198" class="hover-target" /><path d="M101.4,80.2 L208.2,216.4 L315.0,270.0 L421.8,247.1 L528.6,270.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="101.4" cy="80.2" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=512 B | universe=1,000,000
+Recall: 0.6200 (threshold ≥ 0.98)
+ARE: 199.9 (threshold ≤ 0.05)
+status: FAIL
+WriteBytes: 1,184,217,051 | MGetKeys: 0" class="hover-target" /><circle cx="208.2" cy="216.4" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=4 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0060 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,561,792,716 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="315.0" cy="270.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=16 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,521,779,742 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="421.8" cy="247.1" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=64 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0006 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,480,129,343 | MGetKeys: 1,692,198" class="hover-target" /><circle cx="528.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.2" data-tip="CC 16b4-24 | budget=256 KiB | universe=1,000,000
+Recall: 1.0000 (threshold ≥ 0.98)
+ARE: 0.0000 (threshold ≤ 0.05)
+status: PASS
+WriteBytes: 1,420,479,823 | MGetKeys: 1,692,198" class="hover-target" /><line x1="48" y1="270" x2="582" y2="270" stroke="#94a3b8" stroke-width="1.2" /></g>
+  </g>
+</svg>
