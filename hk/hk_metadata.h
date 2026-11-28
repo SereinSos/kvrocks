@@ -81,7 +81,7 @@ struct HKParams {
  * @brief HK instance metadata persisted in RocksDB metadata CF.
  *
  * Fixed 32-byte big-endian layout:
- * [version:8][k:4][width:4][depth:4][decay_ieee754:8][page_size:4]。
+ * [version:8][k:4][width:4][depth:4][decay_ieee754:8][page_size:4].
  * Excludes heap_size; derived on read from occupied heap slots.
  */
 struct HKMetadata {

@@ -7,7 +7,7 @@
  * when `max_count - heap_min == 1 || heap_min == 0`) and Optimization II (increment on fp hit only if `in_heap || count <= heap_min`).
  * Each bucket holds a 32-bit fp and 32-bit count; depth, decay, and width come from `HKParams`
  * (defaults in `bench_main.cc` `MakeHKParams`: depth = 7, decay = 0.9,
- * width = max(1, memory_budget / (depth × 8))）。
+ * width = max(1, memory_budget / (depth * 8))).
  *
  * Read path (obtains `in_heap` and `heap_min` before the bucket loop to support Optimization II):
  * - Indexed path (`Store::kUseIndex == true`): checks `ReadIndex` for `in_heap`;

@@ -2,7 +2,7 @@
 
 A standalone C++20 simulator for evaluating Top-K data type designs in **Apache Kvrocks** under stateless-process, RocksDB-persisted constraints. It benchmarks **Cuckoo Counter (`CC`)** and **HeavyKeeper (`HK`)** across counter/heap storage layouts, bucket encodings, and cache-penetration workloads to measure logical KV cost, real RocksDB I/O and latency, and estimation accuracy.
 
-Full benchmark results and design selection are documented in [doc/topk-exploration-report.md](doc/topk-exploration-report.md).
+Full benchmark results and design selection are documented in [doc/topk-exploration-report.md](doc/topk-exploration-report.md). Module APIs and call relationships are documented in [doc/api-and-call-graph.md](doc/api-and-call-graph.md), and the SCOR script guide is in [scripts/README.md](scripts/README.md).
 
 ---
 
@@ -43,10 +43,20 @@ Full benchmark results and design selection are documented in [doc/topk-explorat
 │   ├── heavy_keeper.h         # HeavyKeeper<Store> (Optimizations I & II, decay^count, min-heap)
 │   ├── pr3242_layouts.h       # PR #3242 field-level subkey layouts (calibration only)
 │   └── hk_calibration.h       # CA-2 calibration against PR #3242 (414 Gets / 18 Puts)
-├── scripts/
-│   ├── topk_bench_en.sh       # End-to-end benchmark runner, archiver, and plotter
-│   ├── plot_bench_csv_en.py   # Offline interactive HTML/SVG report generator (stdlib only)
-│   └── parse_rocksdb_log_en.py# RocksDB LOG statistics parser
+├── scripts/                   # SCOR benchmark runners, log parser, and HTML/SVG plotters
+│   ├── README.md              # Script-to-SCOR phase mapping and usage guide
+│   ├── topk_bench_en.sh       # Core staged benchmark runner, archiver, and plotter
+│   ├── plot_bench_csv_en.py   # Generic offline HTML/SVG report generator (stdlib only)
+│   ├── parse_rocksdb_log_en.py# RocksDB LOG statistics parser
+│   ├── run_c2b3_penetration.sh# Track B3: 2,000-instance cache-penetration runner
+│   ├── run_c2b4_sparse.sh     # Track B4: sparse cold-key & page-size runner
+│   ├── run_c4_confirm.sh      # Step 4: multi-seed & 10M confirmation runner
+│   ├── plot_c2a_*_html.py     # Track A accuracy/alpha/high-count/3D plotters
+│   ├── plot_c2b*_html.py      # Track B1/B2/B3/B4 storage-cost plotters
+│   ├── plot_e2b_highcount_html.py # Track B2 5M high-count persistence plotter
+│   ├── plot_c4_confirm_html.py# Step 4 multi-seed & 10M confirmation plotter
+│   ├── render_light_reports.py# Light-theme HTML report bundler
+│   └── export_light_svgs.js   # Static SVG figure exporter (Node.js + jsdom)
 ├── tests/                     # Unit tests (stage1..stage4)
 │   ├── stage1_test.cc
 │   ├── stage2_cc_test.cc
@@ -54,6 +64,7 @@ Full benchmark results and design selection are documented in [doc/topk-explorat
 │   └── stage4_heap_fixed_test.cc
 └── doc/
     ├── topk-exploration-report.md  # Full exploration and benchmark report
+    ├── api-and-call-graph.md       # Module API reference and call graph
     └── images/                     # 8 English SVG figures referenced by the report
 ```
 
