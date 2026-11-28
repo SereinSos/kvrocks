@@ -43,10 +43,10 @@ Full benchmark results and design selection are documented in [doc/topk-explorat
 │   ├── heavy_keeper.h         # HeavyKeeper<Store> (Optimizations I & II, decay^count, min-heap)
 │   ├── pr3242_layouts.h       # PR #3242 field-level subkey layouts (calibration only)
 │   └── hk_calibration.h       # CA-2 calibration against PR #3242 (414 Gets / 18 Puts)
-├── scripts/                   # SCOR benchmark runners, log parser, and HTML/SVG plotters
+├── scripts/                   # Full SCOR benchmark runners, log parser, and generic plotter
 │   ├── README.md              # Script-to-SCOR phase mapping and usage guide
 │   ├── topk_bench_en.sh       # Core staged benchmark runner, archiver, and plotter
-│   ├── plot_bench_csv_en.py   # Generic offline HTML/SVG report generator (stdlib only)
+│   ├── plot_bench_csv_en.py   # Reusable offline HTML/SVG report generator (stdlib only)
 │   ├── parse_rocksdb_log_en.py# RocksDB LOG statistics parser
 │   ├── run_s1_screening.sh    # Step 1: invariance checks & extreme-corner pruning
 │   ├── run_c2a_accuracy.sh    # Step 2 Track A: accuracy grid, alpha/maxloop, 5M stress
@@ -54,13 +54,7 @@ Full benchmark results and design selection are documented in [doc/topk-explorat
 │   ├── run_c2b2_rocksdb.sh    # Step 2 Track B2: single-instance RocksDB & E2-B 5M stress
 │   ├── run_c2b3_penetration.sh# Step 2 Track B3: 2,000-instance cache-penetration runner
 │   ├── run_c2b4_sparse.sh     # Step 2 Track B4: sparse cold-key & page-size runner
-│   ├── run_c4_confirm.sh      # Step 4: multi-seed & 10M confirmation runner
-│   ├── plot_c2a_*_html.py     # Track A accuracy/alpha/high-count/3D plotters
-│   ├── plot_c2b*_html.py      # Track B1/B2/B3/B4 storage-cost plotters
-│   ├── plot_e2b_highcount_html.py # Track B2 5M high-count persistence plotter
-│   ├── plot_c4_confirm_html.py# Step 4 multi-seed & 10M confirmation plotter
-│   ├── render_light_reports.py# Light-theme HTML report bundler
-│   └── export_light_svgs.js   # Static SVG figure exporter (Node.js + jsdom)
+│   └── run_c4_confirm.sh      # Step 4: multi-seed & 10M confirmation runner
 ├── tests/                     # Unit tests (stage1..stage4)
 │   ├── stage1_test.cc
 │   ├── stage2_cc_test.cc
@@ -125,9 +119,11 @@ Staged RocksDB benchmark with multi-instance cache penetration (requires `topk_s
   --instances=2000 --block-cache-mb=64 --write-buffer-mb=16 \
   --no-wal-archive --fresh --no-smoke -y
 
-# Generate offline HTML/SVG charts from existing CSV results
+# Generate offline HTML/SVG report from existing CSV results
 ./scripts/topk_bench_en.sh plot
 ```
+
+> **Note**: Phase-specific multi-run summary plotting scripts used to produce the 8 static figures in `doc/images/` were one-off report-generation artifacts and are intentionally excluded from this repository. Use `plot_bench_csv_en.py` (or `topk_bench_en.sh plot`) for reusable per-run interactive HTML/SVG reports.
 
 ---
 

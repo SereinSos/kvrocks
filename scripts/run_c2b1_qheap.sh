@@ -16,7 +16,6 @@
 #   --cc-encoding=<M>  CC bucket encoding (default: 16b4)
 #   --mem-bin=<path>   Path to in-memory topk_sim_bench (default: <mvp>/build/topk_sim_bench)
 #   --out-dir=<path>   Output directory (default: <mvp>/current-data/C2B1_qheap)
-#   --no-plot          Skip HTML report generation
 #   --dry-run          Print commands without executing
 #   -h, --help         Show help
 
@@ -27,7 +26,6 @@ MVP_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 MEM_BIN="${MVP_DIR}/build/topk_sim_bench"
 OUT_DIR="${MVP_DIR}/current-data/C2B1_qheap"
 CC_ENCODING="16b4"
-DO_PLOT=1
 DRY_RUN=0
 
 for arg in "$@"; do
@@ -35,7 +33,6 @@ for arg in "$@"; do
     --cc-encoding=*) CC_ENCODING="${arg#*=}" ;;
     --mem-bin=*) MEM_BIN="${arg#*=}" ;;
     --out-dir=*) OUT_DIR="${arg#*=}" ;;
-    --no-plot) DO_PLOT=0 ;;
     --dry-run) DRY_RUN=1 ;;
     -h|--help)
       sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'
@@ -91,9 +88,5 @@ for entry in "${POINTS[@]}"; do
       --out="${OUT_DIR}/C2B1_${pid}_${wl_tag}_${CC_ENCODING}.csv"
   done
 done
-
-if [[ "${DO_PLOT}" -eq 1 && -f "${SCRIPT_DIR}/plot_c2b1_qheap_html.py" ]]; then
-  run_cmd python3 "${SCRIPT_DIR}/plot_c2b1_qheap_html.py" --input-dir "${OUT_DIR}"
-fi
 
 echo "[C2B1] Done. Outputs under: ${OUT_DIR}"

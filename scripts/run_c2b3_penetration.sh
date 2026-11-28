@@ -26,7 +26,6 @@ MVP_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 BENCH_SH="${SCRIPT_DIR}/topk_bench_en.sh"
 STATS_ENV="${MVP_DIR}/run_plan_stats.env"
 PARSE_LOG_PY="${SCRIPT_DIR}/parse_rocksdb_log_en.py"
-PLOT_B3_PY="${SCRIPT_DIR}/plot_c2b3_penetration_html.py"
 DATA_DIR="${MVP_DIR}/current-data"
 
 ONLY="1,2,3,4,5,6"
@@ -184,18 +183,16 @@ fi
 
 echo
 echo "========================================================================"
-echo "[C2B3] Aggregating RocksDB LOG stats and generating HTML report"
+echo "[C2B3] Aggregating RocksDB LOG stats"
 echo "========================================================================"
 if [[ "${DRY_RUN}" -eq 1 ]]; then
   echo "  python3 ${PARSE_LOG_PY} ${DATA_DIR}/*_C2B3_* --csv ${DATA_DIR}/C2B3_rocksdb_log_stats.csv"
-  echo "  python3 ${PLOT_B3_PY} --data-dir ${DATA_DIR}"
 else
   shopt -s nullglob
   c2b3_dirs=("${DATA_DIR}"/*_C2B3_*)
   shopt -u nullglob
   if [[ ${#c2b3_dirs[@]} -gt 0 ]]; then
     python3 "${PARSE_LOG_PY}" "${c2b3_dirs[@]}" --csv "${DATA_DIR}/C2B3_rocksdb_log_stats.csv" || true
-    python3 "${PLOT_B3_PY}" --data-dir "${DATA_DIR}"
   else
     echo "No *_C2B3_* result directories found under ${DATA_DIR}; skipping aggregation." >&2
   fi

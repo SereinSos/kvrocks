@@ -15,7 +15,6 @@
 #   --cc-encoding=<M>  CC encoding for groups 1-2 (default: 16b4)
 #   --commands=<N>     Commands for groups 1-3 (default: 1000000)
 #   --warmup=<N>       Warmup for groups 1-3 (default: 100000)
-#   --no-plot          Skip summary HTML report generation
 #   --dry-run          Print commands without executing
 #   -h, --help         Show help
 
@@ -31,7 +30,6 @@ ONLY="1,2,3,4"
 CC_ENCODING="16b4"
 COMMANDS=1000000
 WARMUP=100000
-DO_PLOT=1
 DRY_RUN=0
 
 for arg in "$@"; do
@@ -40,7 +38,6 @@ for arg in "$@"; do
     --cc-encoding=*) CC_ENCODING="${arg#*=}" ;;
     --commands=*) COMMANDS="${arg#*=}" ;;
     --warmup=*) WARMUP="${arg#*=}" ;;
-    --no-plot) DO_PLOT=0 ;;
     --dry-run) DRY_RUN=1 ;;
     -h|--help)
       sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
@@ -140,13 +137,4 @@ if should_run 4; then
   done
 fi
 
-if [[ "${DO_PLOT}" -eq 1 ]]; then
-  if [[ -f "${SCRIPT_DIR}/plot_c2b2_rocksdb_html.py" ]]; then
-    run_cmd python3 "${SCRIPT_DIR}/plot_c2b2_rocksdb_html.py" --data-dir "${DATA_DIR}"
-  fi
-  if [[ -f "${SCRIPT_DIR}/plot_e2b_highcount_html.py" ]] && should_run 4; then
-    run_cmd python3 "${SCRIPT_DIR}/plot_e2b_highcount_html.py" --data-dir "${DATA_DIR}"
-  fi
-fi
-
-echo "[C2B2] Done. Outputs under: ${DATA_DIR}"
+echo "[C2B2] Done. Per-run CSVs and HTML reports are under: ${DATA_DIR}"

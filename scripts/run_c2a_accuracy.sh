@@ -13,7 +13,6 @@
 #   --only=1,2,3       Run only specified groups (default: 1,2,3)
 #   --mem-bin=<path>   Path to in-memory topk_sim_bench (default: <mvp>/build/topk_sim_bench)
 #   --data-dir=<path>  Output root directory (default: <mvp>/current-data)
-#   --no-plot          Skip HTML report generation
 #   --dry-run          Print commands without executing
 #   -h, --help         Show help
 
@@ -24,7 +23,6 @@ MVP_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 MEM_BIN="${MVP_DIR}/build/topk_sim_bench"
 DATA_DIR="${MVP_DIR}/current-data"
 ONLY="1,2,3"
-DO_PLOT=1
 DRY_RUN=0
 
 for arg in "$@"; do
@@ -32,7 +30,6 @@ for arg in "$@"; do
     --only=*) ONLY="${arg#*=}" ;;
     --mem-bin=*) MEM_BIN="${arg#*=}" ;;
     --data-dir=*) DATA_DIR="${arg#*=}" ;;
-    --no-plot) DO_PLOT=0 ;;
     --dry-run) DRY_RUN=1 ;;
     -h|--help)
       sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
@@ -86,9 +83,6 @@ if should_run 1; then
       done
     done
   done
-  if [[ "${DO_PLOT}" -eq 1 && -f "${SCRIPT_DIR}/plot_c2a_grid_html.py" ]]; then
-    run_cmd python3 "${SCRIPT_DIR}/plot_c2a_grid_html.py" --input-dir "${OUT_DIR}"
-  fi
 fi
 
 if should_run 2; then
@@ -116,9 +110,6 @@ if should_run 2; then
       done
     done
   done
-  if [[ "${DO_PLOT}" -eq 1 && -f "${SCRIPT_DIR}/plot_c2a_alpha_html.py" ]]; then
-    run_cmd python3 "${SCRIPT_DIR}/plot_c2a_alpha_html.py" --input-dir "${OUT_DIR}"
-  fi
 fi
 
 if should_run 3; then
@@ -137,9 +128,6 @@ if should_run 3; then
       done
     done
   done
-  if [[ "${DO_PLOT}" -eq 1 && -f "${SCRIPT_DIR}/plot_c2a_highcount_html.py" ]]; then
-    run_cmd python3 "${SCRIPT_DIR}/plot_c2a_highcount_html.py" --input-dir "${OUT_DIR}"
-  fi
 fi
 
 echo "[C2A] Done. Outputs under: ${DATA_DIR}/C2A_*"

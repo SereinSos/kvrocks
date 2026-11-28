@@ -19,7 +19,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MVP_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 MEM_BIN="${MVP_DIR}/build/topk_sim_bench"
 BENCH_SH="${SCRIPT_DIR}/topk_bench_en.sh"
-PLOT_B4_PY="${SCRIPT_DIR}/plot_c2b4_sparse_html.py"
 DATA_DIR="${MVP_DIR}/current-data"
 MEM_OUT_DIR="${DATA_DIR}/C2B4_sparse_mem"
 
@@ -99,7 +98,4 @@ if should_run 2; then
 fi
 
 echo
-echo "========================================================================"
-echo "[C2B4] Generating offline HTML report"
-echo "========================================================================"
-run_cmd python3 "${PLOT_B4_PY}" --data-dir "${DATA_DIR}"
+echo "[C2B4] Done. Per-run CSVs and HTML reports are under: ${DATA_DIR}"

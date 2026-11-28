@@ -27,7 +27,6 @@ MVP_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 BENCH_SH="${SCRIPT_DIR}/topk_bench_en.sh"
 STATS_ENV="${MVP_DIR}/run_plan_stats.env"
 PARSE_LOG_PY="${SCRIPT_DIR}/parse_rocksdb_log_en.py"
-PLOT_C4_PY="${SCRIPT_DIR}/plot_c4_confirm_html.py"
 DATA_DIR="${MVP_DIR}/current-data"
 
 ONLY="1,2"
@@ -128,18 +127,16 @@ fi
 
 echo
 echo "========================================================================"
-echo "[C4] Aggregating RocksDB LOG stats and generating confirmation report"
+echo "[C4] Aggregating RocksDB LOG stats"
 echo "========================================================================"
 if [[ "${DRY_RUN}" -eq 1 ]]; then
   echo "  python3 ${PARSE_LOG_PY} ${DATA_DIR}/*_C4_* --csv ${DATA_DIR}/C4_rocksdb_log_stats.csv"
-  echo "  python3 ${PLOT_C4_PY} --data-dir ${DATA_DIR}"
 else
   shopt -s nullglob
   c4_dirs=("${DATA_DIR}"/*_C4_*)
   shopt -u nullglob
   if [[ ${#c4_dirs[@]} -gt 0 ]]; then
     python3 "${PARSE_LOG_PY}" "${c4_dirs[@]}" --csv "${DATA_DIR}/C4_rocksdb_log_stats.csv" || true
-    python3 "${PLOT_C4_PY}" --data-dir "${DATA_DIR}"
   else
     echo "No *_C4_* result directories found under ${DATA_DIR}; skipping aggregation." >&2
   fi
