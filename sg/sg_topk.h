@@ -129,6 +129,22 @@ class SGTopK {
     return (params_.k + kCountsPerHPage - 1U) / kCountsPerHPage;
   }
 
+  rocksdb::Status Add(rocksdb::Slice item, std::optional<std::string> *expelled) {
+    return IncrBy(item, 1U, expelled);
+  }
+
+  rocksdb::Status IncrBy(rocksdb::Slice item, uint32_t inc, std::optional<std::string> *expelled) {
+    if (expelled != nullptr) expelled->reset();
+    auto st = ValidateReady();
+    if (!st.ok()) return st;
+    if (inc == 0) return rocksdb::Status::OK();
+
+    st = EnsureDirLoaded();
+    if (!st.ok()) return st;
+
+    return UpdateItem(std::string_view(item.data(), item.size()), inc, expelled);
+  }
+
   rocksdb::Status Query(rocksdb::Slice item, bool *in_topk) {
     if (in_topk != nullptr) *in_topk = false;
     auto st = ValidateReady();
@@ -312,6 +328,29 @@ class SGTopK {
     return rocksdb::Status::OK();
   }
 
+  double DecayProb(uint32_t count) const {
+    if (decay_table_ != nullptr) return decay_table_->Prob(count);
+    return std::pow(params_.decay, static_cast<double>(count));
+  }
+
+  template <class R = Rng>
+  double NextRandUnit() {
+    if (rng_ == nullptr) return 0.5;
+    return static_cast<R *>(rng_)->NextUnitDouble();
+  }
+
+  /// @brief Coin flips until the first decay success for probability @p prob (geometric draw).
+  /// @return Trial count in [1, UINT64_MAX]; UINT64_MAX when decay never fires (prob <= 0.0).
+  uint64_t SampleDecayTrials(double prob) {
+    if (!(prob > 0.0)) return std::numeric_limits<uint64_t>::max();
+    if (prob >= 1.0) return 1U;
+    double u = NextRandUnit();
+    if (!(u > 0.0)) return 1U;
+    const double trials = std::floor(std::log(u) / std::log1p(-prob)) + 1.0;
+    if (!(trials < 1.8446744073709552e19)) return std::numeric_limits<uint64_t>::max();
+    return static_cast<uint64_t>(trials);
+  }
+
   rocksdb::Status EnsureDirLoaded() {
     if (dir_.loaded) return rocksdb::Status::OK();
     dir_.loaded = true;
@@ -478,6 +517,343 @@ class SGTopK {
       }
     }
     *out = 0;
+    return rocksdb::Status::OK();
+  }
+
+  rocksdb::Status RecomputeMin() {
+    auto s = EnsureAllHPagesLoaded();
+    if (!s.ok()) return s;
+    uint32_t ms = 0;
+    uint32_t mc = 0xFFFFFFFFU;
+    const uint32_t limit = std::min<uint32_t>(params_.k, static_cast<uint32_t>(dir_.fps.size()));
+    for (uint32_t i = 0; i < limit; ++i) {
+      if (dir_.fps[i] != 0) {
+        uint32_t c = h_pages_[i / kCountsPerHPage].cnts[i % kCountsPerHPage];
+        if (c < mc) {
+          mc = c;
+          ms = i;
+        }
+      }
+    }
+    dir_.min_slot = ms;
+    dir_.min_count = (mc == 0xFFFFFFFFU) ? 0U : mc;
+    return rocksdb::Status::OK();
+  }
+
+  /// @brief Place one (fp16, val) record into a 7-slot cold bucket without duplicating fp16.
+  ///
+  /// A bucket keeps at most one record per fingerprint across both value regions. The existing
+  /// record is located first, then updated in place (low values fit every region, high values fit
+  /// only the 32-bit slots) or migrated into the other region with the source slot cleared.
+  static void PlaceInColdBucket(sg_detail::ColdBucket32B *b, uint16_t fp16, uint32_t val) {
+    if (fp16 == 0) return;
+
+    for (size_t i = 0; i < 7; ++i) {
+      if (b->fp[i] != fp16) continue;
+      const bool in_hi_region = (i >= 5);
+      if (val <= 65535U || in_hi_region) {
+        b->cnt[i] = val;
+        return;
+      }
+      // val > 65,535 cannot be stored in a 16-bit slot: migrate the record into slot 5 or 6.
+      for (size_t h = 5; h < 7; ++h) {
+        if (b->fp[h] != 0) continue;
+        b->fp[h] = fp16;
+        b->cnt[h] = val;
+        b->fp[i] = 0;
+        b->cnt[i] = 0;
+        return;
+      }
+      const size_t hm = (b->cnt[5] <= b->cnt[6]) ? 5 : 6;
+      if (val > b->cnt[hm]) {
+        if (b->cnt[hm] <= 65535U) {
+          // Demote the smaller 32-bit record into the slot this migration vacates.
+          b->fp[i] = b->fp[hm];
+          b->cnt[i] = b->cnt[hm];
+        } else {
+          b->fp[i] = 0;
+          b->cnt[i] = 0;
+        }
+        b->fp[hm] = fp16;
+        b->cnt[hm] = val;
+      } else {
+        b->cnt[i] = 65535U;
+      }
+      return;
+    }
+
+    if (val <= 65535U) {
+      for (size_t i = 0; i < 7; ++i) {
+        if (b->fp[i] == 0) {
+          b->fp[i] = fp16;
+          b->cnt[i] = val;
+          return;
+        }
+      }
+      size_t min_i = 0;
+      for (size_t i = 1; i < 7; ++i) {
+        if (b->cnt[i] < b->cnt[min_i]) min_i = i;
+      }
+      if (val > b->cnt[min_i]) {
+        b->fp[min_i] = fp16;
+        b->cnt[min_i] = val;
+      }
+    } else {
+      for (size_t i = 5; i < 7; ++i) {
+        if (b->fp[i] == 0) {
+          b->fp[i] = fp16;
+          b->cnt[i] = val;
+          return;
+        }
+      }
+      size_t hm = (b->cnt[5] <= b->cnt[6]) ? 5 : 6;
+      if (val > b->cnt[hm]) {
+        if (b->cnt[hm] <= 65535U) {
+          size_t min_lo = 0;
+          for (size_t i = 1; i < 5; ++i) {
+            if (b->cnt[i] < b->cnt[min_lo]) min_lo = i;
+          }
+          if (b->fp[min_lo] == 0 || b->cnt[hm] > b->cnt[min_lo]) {
+            b->fp[min_lo] = b->fp[hm];
+            b->cnt[min_lo] = b->cnt[hm];
+          }
+        }
+        b->fp[hm] = fp16;
+        b->cnt[hm] = val;
+      }
+    }
+  }
+
+  rocksdb::Status DemoteToCold(uint64_t ev_fp64, uint32_t ev_cnt) {
+    const uint32_t b_idx = static_cast<uint32_t>(ev_fp64 % params_.num_buckets);
+    const uint32_t bpp = BucketsPerBPage();
+    const uint32_t bp = b_idx / bpp;
+    const uint32_t boff = (b_idx % bpp) * SGParams::kColdBucketBytes;
+    BPageEntry *page = nullptr;
+    auto s = EnsureBPageLoaded(bp, &page);
+    if (!s.ok()) return s;
+
+    sg_detail::ColdBucket32B b;
+    const auto *orig = reinterpret_cast<const uint8_t *>(page->raw.data()) + boff;
+    b.Decode(orig);
+    PlaceInColdBucket(&b, sg_detail::DeriveColdFp16(ev_fp64), ev_cnt);
+    uint8_t enc[SGParams::kColdBucketBytes];
+    b.Encode(enc);
+    if (std::memcmp(orig, enc, SGParams::kColdBucketBytes) != 0) {
+      std::memcpy(page->raw.data() + boff, enc, SGParams::kColdBucketBytes);
+      page->dirty = true;
+    }
+    return rocksdb::Status::OK();
+  }
+
+  rocksdb::Status UpdateItem(std::string_view item, uint32_t inc, std::optional<std::string> *expelled) {
+    const uint64_t fp64 = sg_detail::SipHash24(item.data(), item.size(), params_.hash_seed);
+
+    int h_slot = -1;
+    int empty_slot = -1;
+    const uint32_t cur_span = static_cast<uint32_t>(dir_.fps.size());
+    for (uint32_t i = 0; i < cur_span; ++i) {
+      if (dir_.fps[i] == 0) {
+        if (empty_slot < 0) empty_slot = static_cast<int>(i);
+        continue;
+      }
+      if (dir_.fps[i] == fp64) {
+        h_slot = static_cast<int>(i);
+        break;
+      }
+    }
+    if (empty_slot < 0 && cur_span < params_.k) {
+      empty_slot = static_cast<int>(cur_span);
+    }
+
+    // 1. Hot-Heap Short-Circuit (bypasses 'B' completely)
+    if (h_slot >= 0) {
+      const uint32_t hp_id = static_cast<uint32_t>(h_slot) / kCountsPerHPage;
+      const uint32_t off = static_cast<uint32_t>(h_slot) % kCountsPerHPage;
+      HPageEntry *hp = nullptr;
+      auto s = EnsureHPageLoaded(hp_id, &hp);
+      if (!s.ok()) return s;
+      const uint64_t next = static_cast<uint64_t>(hp->cnts[off]) + inc;
+      const uint32_t clamped = static_cast<uint32_t>(std::min<uint64_t>(next, 0xFFFFFFFFULL));
+      if (hp->cnts[off] != clamped) {
+        hp->cnts[off] = clamped;
+        hp->dirty = true;
+      }
+      if (dir_.occupied == params_.k && static_cast<uint32_t>(h_slot) == dir_.min_slot) {
+        s = RecomputeMin();
+        if (!s.ok()) return s;
+        dir_.dirty = true;
+      }
+      return rocksdb::Status::OK();
+    }
+
+    // 2. Cold-Start Direct Admission (when occupied < k, insert directly into Hot Heap with zero 'B' I/O)
+    if (dir_.occupied < params_.k) {
+      const uint32_t s_idx = static_cast<uint32_t>(empty_slot);
+      if (s_idx >= dir_.fps.size()) dir_.fps.resize(s_idx + 1, 0ULL);
+      dir_.fps[s_idx] = fp64;
+      dir_.occupied += 1;
+      HPageEntry *hp = nullptr;
+      auto s = EnsureHPageLoaded(s_idx / kCountsPerHPage, &hp);
+      if (!s.ok()) return s;
+      hp->cnts[s_idx % kCountsPerHPage] = inc;
+      hp->dirty = true;
+      WriteV(s_idx, item);
+      if (dir_.occupied == params_.k) {
+        s = RecomputeMin();
+        if (!s.ok()) return s;
+      }
+      dir_.dirty = true;
+      return rocksdb::Status::OK();
+    }
+
+    // 3. Cold 7-Slot 32B Bucket Update + Probabilistic Read-Only Reject
+    const uint32_t b_idx = static_cast<uint32_t>(fp64 % params_.num_buckets);
+    const uint32_t bpp = BucketsPerBPage();
+    const uint32_t bp = b_idx / bpp;
+    const uint32_t boff = (b_idx % bpp) * SGParams::kColdBucketBytes;
+    BPageEntry *page = nullptr;
+    auto s = EnsureBPageLoaded(bp, &page);
+    if (!s.ok()) return s;
+
+    sg_detail::ColdBucket32B b;
+    const auto *orig = reinterpret_cast<const uint8_t *>(page->raw.data()) + boff;
+    b.Decode(orig);
+
+    const uint16_t fp16 = sg_detail::DeriveColdFp16(fp64);
+    int hit = -1;
+    uint32_t est = 0;
+
+    for (size_t i = 0; i < 7; ++i) {
+      if (b.fp[i] == fp16) {
+        const uint64_t next = static_cast<uint64_t>(b.cnt[i]) + inc;
+        est = static_cast<uint32_t>(std::min<uint64_t>(next, 0xFFFFFFFFULL));
+        if (i < 5 && est > 65535U) {
+          size_t hm = (b.fp[5] == 0) ? 5 : ((b.fp[6] == 0) ? 6 : ((b.cnt[5] <= b.cnt[6]) ? 5 : 6));
+          if (b.fp[hm] == 0) {
+            b.fp[hm] = fp16; b.cnt[hm] = est; b.fp[i] = 0; b.cnt[i] = 0; hit = static_cast<int>(hm);
+          } else if (b.cnt[hm] <= 65535U) {
+            uint16_t tfp = b.fp[hm]; uint32_t tc = b.cnt[hm];
+            b.fp[hm] = fp16; b.cnt[hm] = est; b.fp[i] = tfp; b.cnt[i] = tc; hit = static_cast<int>(hm);
+          } else if (est > b.cnt[hm]) {
+            b.fp[hm] = fp16; b.cnt[hm] = est; b.fp[i] = 0; b.cnt[i] = 0; hit = static_cast<int>(hm);
+          } else {
+            b.cnt[i] = 65535U; hit = static_cast<int>(i);
+          }
+        } else {
+          b.cnt[i] = est;
+          hit = static_cast<int>(i);
+        }
+        break;
+      }
+    }
+
+    if (hit < 0) {
+      const size_t start_slot = (inc > 65535U) ? 5 : 0;
+      for (size_t i = start_slot; i < 7; ++i) {
+        if (b.fp[i] == 0) {
+          b.fp[i] = fp16;
+          b.cnt[i] = inc;
+          est = inc;
+          hit = static_cast<int>(i);
+          break;
+        }
+      }
+    }
+
+    if (hit < 0) {
+      size_t min_i = 0;
+      for (size_t i = 1; i < 7; ++i) {
+        if (b.cnt[i] < b.cnt[min_i]) min_i = i;
+      }
+      // Jump-sampled decay: draw a geometric count of coin flips per decrement instead of
+      // iterating every unit of 'inc'. Saturated counters drive DecayProb to 0.0, which exits
+      // immediately rather than spinning 'inc' times.
+      uint64_t rem = inc;
+      bool emptied = (b.cnt[min_i] == 0);
+      const bool empty_entry = emptied;
+      while (!emptied && rem > 0) {
+        const double prob = DecayProb(b.cnt[min_i]);
+        if (prob <= 0.0) break;
+        if (prob >= 1.0) {
+          const uint64_t step = std::min<uint64_t>(rem, b.cnt[min_i]);
+          rem -= step;
+          b.cnt[min_i] -= static_cast<uint32_t>(step);
+          emptied = (b.cnt[min_i] == 0);
+          break;
+        }
+        const uint64_t trials = SampleDecayTrials(prob);
+        if (trials > rem) break;
+        rem -= trials;
+        b.cnt[min_i] -= 1;
+        emptied = (b.cnt[min_i] == 0);
+      }
+      if (emptied) {
+        // The decayed unit that empties the slot also carries over to the incoming record, so it
+        // keeps rem + 1 units; an already-empty slot keeps the whole increment.
+        const uint32_t rem_cnt =
+            empty_entry ? inc
+                        : static_cast<uint32_t>(std::min<uint64_t>(rem + 1ULL, 0xFFFFFFFFULL));
+        est = rem_cnt;
+        if (min_i < 5 && rem_cnt > 65535U) {
+          b.fp[min_i] = 0;
+          PlaceInColdBucket(&b, fp16, rem_cnt);
+          for (size_t idx = 0; idx < 7; ++idx) {
+            if (b.fp[idx] == fp16) hit = static_cast<int>(idx);
+          }
+        } else {
+          b.fp[min_i] = fp16;
+          b.cnt[min_i] = rem_cnt;
+          hit = static_cast<int>(min_i);
+        }
+      }
+    }
+
+    // 4. Guarded Swap into Hot Heap when est > min_count
+    const bool promote = (hit >= 0) && (est > dir_.min_count);
+    if (promote) {
+      b.fp[hit] = 0;
+      b.cnt[hit] = 0;
+      const uint64_t ev_fp64 = dir_.fps[dir_.min_slot];
+      const uint32_t ev_cnt = dir_.min_count;
+      if ((ev_fp64 % params_.num_buckets) == b_idx) {
+        PlaceInColdBucket(&b, sg_detail::DeriveColdFp16(ev_fp64), ev_cnt);
+      }
+    }
+
+    uint8_t enc[SGParams::kColdBucketBytes];
+    b.Encode(enc);
+    if (std::memcmp(orig, enc, SGParams::kColdBucketBytes) != 0) {
+      std::memcpy(page->raw.data() + boff, enc, SGParams::kColdBucketBytes);
+      page->dirty = true;
+    }
+
+    if (promote) {
+      const uint32_t victim = dir_.min_slot;
+      const uint64_t ev_fp64 = dir_.fps[victim];
+      const uint32_t ev_cnt = dir_.min_count;
+      if (expelled != nullptr) {
+        std::string ev_item;
+        s = ReadV(victim, &ev_item);
+        if (!s.ok()) return s;
+        *expelled = std::move(ev_item);
+      }
+      if ((ev_fp64 % params_.num_buckets) != b_idx) {
+        s = DemoteToCold(ev_fp64, ev_cnt);
+        if (!s.ok()) return s;
+      }
+      dir_.fps[victim] = fp64;
+      HPageEntry *hp = nullptr;
+      s = EnsureHPageLoaded(victim / kCountsPerHPage, &hp);
+      if (!s.ok()) return s;
+      hp->cnts[victim % kCountsPerHPage] = est;
+      hp->dirty = true;
+      WriteV(victim, item);
+      s = RecomputeMin();
+      if (!s.ok()) return s;
+      dir_.dirty = true;
+    }
+
     return rocksdb::Status::OK();
   }
 

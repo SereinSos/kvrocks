@@ -61,6 +61,7 @@ add_test(NAME stage4_heap_fixed_test COMMAND stage4_heap_fixed_test)
 add_test(NAME stage5_sg_test COMMAND stage5_sg_test)
 add_test(NAME sg_ut1_4 COMMAND sg_batch1_cold_bucket_test UT-1.4)
 add_test(NAME sg_ut2_2 COMMAND sg_batch2_decay_stress_test UT-2.2)
+add_test(NAME sg_ut3_1 COMMAND sg_batch3_dir_meta_test UT-3.1)
 add_test(NAME sg_ut3_2 COMMAND sg_batch3_dir_meta_test UT-3.2)
 add_test(NAME sg_ut3_3 COMMAND sg_batch3_dir_meta_test UT-3.3)
 

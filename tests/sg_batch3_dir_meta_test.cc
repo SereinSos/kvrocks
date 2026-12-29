@@ -22,6 +22,70 @@ namespace {
 using namespace topk_sim;
 using namespace topk_sim::sg_test;
 
+// UT-3.1: SGParams::IsValid parameter boundaries and invalid parameter rejection.
+void TestUT3_1_SGParamsValidation() {
+  const SGParams base = SGParams::FromReserve(10, 64, 7, 0.9, 42ULL);
+  SG_CHECK(base.IsValid(), "UT-3.1: base SGParams must be valid");
+
+  std::vector<std::pair<std::string, SGParams>> invalid_cases;
+  auto add_invalid = [&](const std::string &name, auto mutator) {
+    SGParams p = base;
+    mutator(p);
+    invalid_cases.emplace_back(name, p);
+  };
+
+  add_invalid("k=0", [](SGParams &p) { p.k = 0; });
+  add_invalid("width=0", [](SGParams &p) { p.width = 0; });
+  add_invalid("depth=0", [](SGParams &p) { p.depth = 0; });
+  add_invalid("num_buckets=0", [](SGParams &p) { p.num_buckets = 0; });
+  add_invalid("decay=0.0", [](SGParams &p) { p.decay = 0.0; });
+  add_invalid("decay=-0.1", [](SGParams &p) { p.decay = -0.1; });
+  add_invalid("decay=1.0001", [](SGParams &p) { p.decay = 1.0001; });
+  add_invalid("decay=NaN", [](SGParams &p) { p.decay = std::numeric_limits<double>::quiet_NaN(); });
+  add_invalid("decay=+Inf", [](SGParams &p) { p.decay = std::numeric_limits<double>::infinity(); });
+  add_invalid("page_size=16", [](SGParams &p) { p.page_size = 16; });
+  add_invalid("page_size=48", [](SGParams &p) { p.page_size = 48; });
+  // Upper bound is kRocksDBDefaultBlockSize (16,384 B): one 32 B step above it is rejected.
+  add_invalid("page_size=16416", [](SGParams &p) { p.page_size = 16416; });
+
+  KvrocksKV kv("sg_ut3_1", 1);
+  Rng rng(301);
+
+  for (const auto &[name, p] : invalid_cases) {
+    SG_CHECK(!p.IsValid(), std::string("UT-3.1: expected IsValid()==false for ") + name);
+    SGTopK<KvrocksKV> sg(&kv, p, &rng, nullptr);
+
+    std::optional<std::string> expelled;
+    SG_CHECK(IsInvalidArgStatus(sg.Add("x", &expelled)),
+             std::string("UT-3.1: Add must return InvalidArgument for ") + name);
+    bool in_topk = false;
+    SG_CHECK(IsInvalidArgStatus(sg.Query("x", &in_topk)),
+             std::string("UT-3.1: Query must return InvalidArgument for ") + name);
+    uint32_t cnt = 0;
+    SG_CHECK(IsInvalidArgStatus(sg.Count("x", &cnt)),
+             std::string("UT-3.1: Count must return InvalidArgument for ") + name);
+    std::vector<std::pair<std::string, uint32_t>> list_out;
+    SG_CHECK(IsInvalidArgStatus(sg.List(&list_out)),
+             std::string("UT-3.1: List must return InvalidArgument for ") + name);
+  }
+
+  // Valid boundary cases.
+  auto check_valid = [&](const std::string &name, auto mutator) {
+    SGParams p = base;
+    mutator(p);
+    SG_CHECK(p.IsValid(), std::string("UT-3.1: expected IsValid()==true for ") + name);
+  };
+  check_valid("k=1", [](SGParams &p) { p.k = 1; });
+  check_valid("decay=1.0", [](SGParams &p) { p.decay = 1.0; });
+  check_valid("decay=1e-9", [](SGParams &p) { p.decay = 1e-9; });
+  check_valid("page_size=32", [](SGParams &p) { p.page_size = 32; });
+  check_valid("page_size=4096", [](SGParams &p) { p.page_size = 4096; });
+  check_valid("page_size=8192", [](SGParams &p) { p.page_size = 8192; });
+  check_valid("page_size=16384", [](SGParams &p) { p.page_size = kRocksDBDefaultBlockSize; });
+
+  std::cout << "[PASS] UT-3.1 SGParams::IsValid boundary & rejection\n";
+}
+
 // UT-3.2: FromReserve default min_buckets=128 amplification and TOPK.INFO field fidelity.
 void TestUT3_2_FromReserveMinBucketsAndInfoFidelity() {
   // Case 1: Default RedisBloom TOPK.RESERVE key 10 (width=8, depth=7, decay=0.9 -> 448 B = 14 buckets -> floor 128).
@@ -143,6 +207,7 @@ int main(int argc, char **argv) {
   return RunSelectedCases(
       argc, argv,
       {
+          {"UT-3.1", TestUT3_1_SGParamsValidation},
           {"UT-3.2", TestUT3_2_FromReserveMinBucketsAndInfoFidelity},
           {"UT-3.3", TestUT3_3_SGMetadataCodecRoundTripAndCorruption},
       },
