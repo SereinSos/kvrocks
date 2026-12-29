@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+usage() {
+  echo 'usage: scripts/project build|test|configure-local' >&2
+  exit 2
+}
+[[ $# == 1 ]] || usage
+jobs=10
+build_dir=${BUILD_DIR:-build}
+case $1 in
+  build) exec cmake --build "$build_dir" --parallel "$jobs" ;;
+  test) cd "$build_dir"; exec ctest --parallel "$jobs" --output-on-failure ;;
+  configure-local)
+    deps=${ROCKSDB_DEPS:-$PWD/../kvrocks-topk-pr3242/build/_deps}
+    deps=$(realpath "$deps")
+    bz2=/usr/lib/x86_64-linux-gnu/libbz2.so.1.0
+    for file in "$bz2" "$deps/rocksdb-src/include/rocksdb/db.h" "$deps/rocksdb-build/librocksdb.a"; do
+      [[ -f $file ]] || { echo "Missing: $file" >&2; exit 1; }
+    done
+    mkdir -p "$build_dir/link_shims"
+    ln -sfn "$bz2" "$build_dir/link_shims/libbz2.so"
+    exec cmake -S . -B "$build_dir" -DCMAKE_BUILD_TYPE=Release -DTOPK_SIM_STANDALONE_ROCKSDB=ON \
+      "-DCMAKE_CXX_FLAGS=-I$deps/rocksdb-src/include" \
+      "-DCMAKE_EXE_LINKER_FLAGS=-L$deps/rocksdb-build -L$PWD/$build_dir/link_shims" \
+      -DCMAKE_CXX_STANDARD_LIBRARIES=-luring ;;
+  *) usage ;;
+esac

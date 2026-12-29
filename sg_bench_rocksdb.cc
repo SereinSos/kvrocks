@@ -267,12 +267,19 @@ class RealRocksSession {
         {rocksdb::kDefaultColumnFamilyName, cf_opts},
         {"metadata", cf_opts},
     };
+#if ROCKSDB_MAJOR >= 11
+    auto s = rocksdb::DB::Open(db_opts, db_dir_, cf_descs, &handles_, &db_);
+    if (!s.ok()) {
+      throw std::runtime_error("Failed to open RocksDB: " + s.ToString());
+    }
+#else
     rocksdb::DB *raw_db = nullptr;
     auto s = rocksdb::DB::Open(db_opts, db_dir_, cf_descs, &handles_, &raw_db);
     if (!s.ok()) {
       throw std::runtime_error("Failed to open RocksDB: " + s.ToString());
     }
     db_.reset(raw_db);
+#endif
   }
 
   ~RealRocksSession() {
@@ -949,11 +956,17 @@ int main(int argc, char **argv) {
 
   if (want("3")) {
     std::cout << "=== SUITE 3: Single-Instance Real RocksDB P1..P6 (All Baselines) ===\n";
-    for (auto [name, k, ilen] : std::vector<std::tuple<const char *, uint32_t, uint32_t>>{
-             {"P1_wh", 10, 13}, {"P2_wh", 100, 13}, {"P3_wh", 100, 128},
-             {"P4_wh", 500, 13}, {"P5_wh", 1000, 13}, {"P6_wh", 1000, 256}}) {
+    std::vector<std::tuple<const char *, uint32_t, uint32_t>> s3_cases = {
+        {"P1_wh", 10, 13}, {"P2_wh", 100, 13}, {"P3_wh", 100, 128},
+        {"P4_wh", 500, 13}, {"P5_wh", 1000, 13}, {"P6_wh", 1000, 256}};
+    std::vector<AlgoKind> s3_algos = {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kM1_16b4, AlgoKind::kH10};
+    if (cli.exp == "b4") {
+      s3_cases = {{"P2_wh", 100, 13}, {"P6_wh", 1000, 256}};
+      s3_algos = {AlgoKind::kSGTopK, AlgoKind::kM10_16b4};
+    }
+    for (auto [name, k, ilen] : s3_cases) {
       if (!cli.only_case.empty() && cli.only_case != name) continue;
-      for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kM1_16b4, AlgoKind::kH10}) {
+      for (AlgoKind ak : s3_algos) {
         if (!cli.only_algo.empty() && cli.only_algo != AlgoName(ak)) continue;
         auto r = RunRocksSingle(ak, 200000, 20000, 100000, 1.0, ilen, 65536, k, false, true, cli.seed, cli.db_dir_root);
         std::cout << name << " " << AlgoName(ak) << ": Logical=" << r.logical_mib << "MiB WAL=" << r.wal_mib
@@ -1070,7 +1083,8 @@ int main(int argc, char **argv) {
 
   if (want("7")) {
     std::cout << "=== SUITE 7: Variadic Batch ADD/INCRBY & 16GiB WAL Survival ===\n";
-    for (uint32_t k : {100U, 1000U}) {
+    std::vector<uint32_t> s7_ks = (cli.exp == "b4") ? std::vector<uint32_t>{1000U} : std::vector<uint32_t>{100U, 1000U};
+    for (uint32_t k : s7_ks) {
       for (uint32_t bsz : {1U, 50U}) {
         WorkloadConfig wc; wc.total_commands = 150000; wc.universe_size = 100000; wc.zipf_alpha = 1.0;
         wc.item_len = 64; wc.add_ratio = 0.85; wc.incrby_ratio = 0.15; wc.incrby_max = 100;
