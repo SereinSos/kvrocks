@@ -3,7 +3,8 @@
  * @brief Reproducible 7-suite head-to-head benchmark comparing SG-TopK against M10 (CC 16b4), M1, and H10 (HK d=7).
  *
  * Usage:
- *   ./sg_bench_rocksdb [--suite=all|1|2|3|4|5|6|7]
+ *   ./sg_bench_rocksdb [--suite=all|1|2|3|4|5|6|7|3,4,5,7] [--exp=legacy|b1|b2|b3|b4]
+ *                      [--db-dir=<tmp_dir>] [--out-csv=<file.csv>] [--seed=<u64>] [--print-env]
  */
 #include <rocksdb/cache.h>
 #include <rocksdb/db.h>
@@ -13,6 +14,7 @@
 #include <rocksdb/statistics.h>
 #include <rocksdb/status.h>
 #include <rocksdb/table.h>
+#include <rocksdb/version.h>
 #include <rocksdb/write_batch.h>
 
 #include <algorithm>
@@ -21,11 +23,13 @@
 #include <cstdint>
 #include <cstring>
 #include <filesystem>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <memory>
 #include <mutex>
 #include <optional>
+#include <set>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -46,6 +50,132 @@
 namespace sg_bench {
 
 using namespace topk_sim;
+
+struct BenchCLI {
+  std::string exp = "legacy";
+  std::string suite = "all";
+  std::string db_dir_root = "./run_rdb_tmp";
+  std::string out_csv;
+  uint64_t seed = 42;
+  bool print_env_only = false;
+};
+
+std::string RocksDBVersionStr() {
+  return std::to_string(ROCKSDB_MAJOR) + "." + std::to_string(ROCKSDB_MINOR) + "." +
+         std::to_string(ROCKSDB_PATCH);
+}
+
+bool IsSafeDbDirRoot(const std::string &dir) {
+  if (dir.empty() || dir == "/" || dir == "." || dir == "..") return false;
+  std::filesystem::path p(dir);
+  auto norm = p.lexically_normal();
+  if (norm.empty() || norm == "/" || norm == "." || norm == "..") return false;
+  return true;
+}
+
+std::string MakeRunDbDir(const std::string &root, const std::string &tag) {
+  std::filesystem::path p(root);
+  p /= tag;
+  return p.string();
+}
+
+void PrintEnvBanner(std::ostream &os, const BenchCLI &cli) {
+  os << "=== SG-TopK Benchmark Environment ===\n"
+     << "RocksDB Version : " << RocksDBVersionStr() << "\n"
+     << "Experiment      : " << cli.exp << " (suite=" << cli.suite << ")\n"
+     << "Seed            : " << cli.seed << "\n"
+     << "Temp DB Root    : " << cli.db_dir_root << "\n"
+     << "Output CSV      : " << (cli.out_csv.empty() ? "(none)" : cli.out_csv) << "\n"
+     << "RocksDB Config  : L0-L1=NoCompression, L2+=Snappy, Bloom=10b/key, PartitionFilters=true, BlockSize=16KiB\n";
+}
+
+class CsvWriter {
+ public:
+  explicit CsvWriter(const std::string &path) {
+    if (!path.empty()) {
+      std::filesystem::path p(path);
+      if (p.has_parent_path()) {
+        std::error_code ec;
+        std::filesystem::create_directories(p.parent_path(), ec);
+      }
+      ofs_.open(path, std::ios::out | std::ios::trunc);
+      if (!ofs_.is_open()) {
+        throw std::runtime_error("Failed to open output CSV: " + path);
+      }
+      ofs_ << "rocksdb_version,exp,suite,algorithm,case,k,item_bytes,batch,alpha,seed,passed,total,"
+              "recall,are,logical_MiB,wal_MiB,flush_MiB,compact_MiB,write_amp,cache_hit_pct,"
+              "sst_KiB,compacted_sst_MiB,cold_pages,p50_us,p99_us,p999_us,list_p50_us,list_p99_us,"
+              "cold_query_p50_us,cold_query_p99_us,cpu_pct,db_dir_KiB,batch_write_B,"
+              "repl_amp,window_min,throughput_Kps,budget_bytes\n";
+      ofs_.flush();
+    }
+  }
+
+  bool enabled() const { return ofs_.is_open(); }
+
+  struct Row {
+    std::string exp;
+    std::string suite;
+    std::string algorithm;
+    std::string case_name;
+    std::string k;
+    std::string item_bytes;
+    std::string batch;
+    std::string alpha;
+    uint64_t seed = 42;
+    std::string passed;
+    std::string total;
+    std::string recall;
+    std::string are;
+    std::string logical_mib;
+    std::string wal_mib;
+    std::string flush_mib;
+    std::string compact_mib;
+    std::string write_amp;
+    std::string cache_hit_pct;
+    std::string sst_kib;
+    std::string compacted_sst_mib;
+    std::string cold_pages;
+    std::string p50_us;
+    std::string p99_us;
+    std::string p999_us;
+    std::string list_p50_us;
+    std::string list_p99_us;
+    std::string cold_query_p50_us;
+    std::string cold_query_p99_us;
+    std::string cpu_pct;
+    std::string db_dir_kib;
+    std::string batch_write_b;
+    std::string repl_amp;
+    std::string window_min;
+    std::string throughput_kps;
+    std::string budget_bytes;
+  };
+
+  static std::string Fmt(double v, int prec = 2) {
+    std::ostringstream oss;
+    oss << std::fixed << std::setprecision(prec) << v;
+    return oss.str();
+  }
+
+  void WriteRow(const Row &r) {
+    if (!ofs_.is_open()) return;
+    ofs_ << RocksDBVersionStr() << "," << r.exp << "," << r.suite << "," << r.algorithm << ","
+         << r.case_name << "," << r.k << "," << r.item_bytes << "," << r.batch << "," << r.alpha
+         << "," << r.seed << "," << r.passed << "," << r.total << "," << r.recall << "," << r.are
+         << "," << r.logical_mib << "," << r.wal_mib << "," << r.flush_mib << "," << r.compact_mib
+         << "," << r.write_amp << "," << r.cache_hit_pct << "," << r.sst_kib << ","
+         << r.compacted_sst_mib << "," << r.cold_pages << "," << r.p50_us << "," << r.p99_us << ","
+         << r.p999_us << "," << r.list_p50_us << "," << r.list_p99_us << "," << r.cold_query_p50_us
+         << "," << r.cold_query_p99_us << "," << r.cpu_pct << "," << r.db_dir_kib << ","
+         << r.batch_write_b << "," << r.repl_amp << "," << r.window_min << "," << r.throughput_kps
+         << "," << r.budget_bytes << "\n";
+    ofs_.flush();
+  }
+
+ private:
+  std::ofstream ofs_;
+};
 
 struct RocksEnvConfig {
   std::string db_dir;
@@ -453,8 +583,9 @@ struct RocksMetrics {
 RocksMetrics RunRocksSingle(AlgoKind kind, uint64_t cmds, uint64_t warmup,
                             uint32_t univ, double alpha, uint32_t ilen,
                             uint64_t budget, uint32_t k, bool rh,
-                            bool full_compact, uint64_t seed = 42) {
-  RocksEnvConfig ecfg{"./run_rdb_single_" + std::to_string(int(kind)), 512, 32};
+                            bool full_compact, uint64_t seed = 42,
+                            const std::string &db_dir_root = "./run_rdb_tmp") {
+  RocksEnvConfig ecfg{MakeRunDbDir(db_dir_root, "single_" + std::to_string(int(kind))), 512, 32};
   RealRocksSession sess(ecfg);
   RealRocksKV kv(&sess, "topk_single", 1);
 
@@ -533,8 +664,9 @@ RocksMetrics RunRocksMulti(AlgoKind kind, uint32_t instances, uint32_t threads,
                            size_t cache_mb, size_t wb_mb,
                            uint64_t total_cmds, uint64_t warmup_cmds,
                            uint32_t univ, double alpha, uint32_t ilen,
-                           uint64_t budget, uint32_t k, bool full_compact, uint64_t seed = 42) {
-  RocksEnvConfig ecfg{"./run_rdb_multi_" + std::to_string(int(kind)), cache_mb, wb_mb};
+                           uint64_t budget, uint32_t k, bool full_compact, uint64_t seed = 42,
+                           const std::string &db_dir_root = "./run_rdb_tmp") {
+  RocksEnvConfig ecfg{MakeRunDbDir(db_dir_root, "multi_" + std::to_string(int(kind))), cache_mb, wb_mb};
   RealRocksSession sess(ecfg);
 
   auto ccp = BuildCC(k, budget);
@@ -646,12 +778,39 @@ int main(int argc, char **argv) {
   using namespace sg_bench;
   using namespace topk_sim;
 
-  std::string suite = "all";
+  BenchCLI cli;
   for (int i = 1; i < argc; ++i) {
     std::string a = argv[i];
-    if (a.rfind("--suite=", 0) == 0) suite = a.substr(8);
+    if (a.rfind("--suite=", 0) == 0) cli.suite = a.substr(8);
+    else if (a.rfind("--exp=", 0) == 0) cli.exp = a.substr(6);
+    else if (a.rfind("--db-dir=", 0) == 0) cli.db_dir_root = a.substr(9);
+    else if (a.rfind("--out-csv=", 0) == 0) cli.out_csv = a.substr(10);
+    else if (a.rfind("--seed=", 0) == 0) cli.seed = std::stoull(a.substr(7));
+    else if (a == "--print-env") cli.print_env_only = true;
+    else {
+      std::cerr << "Unknown argument: " << a << "\n";
+      return 2;
+    }
   }
-  auto want = [&](const char *id) { return suite == "all" || suite == id; };
+  if (!IsSafeDbDirRoot(cli.db_dir_root)) {
+    std::cerr << "Refusing unsafe --db-dir=" << cli.db_dir_root << "\n";
+    return 2;
+  }
+
+  PrintEnvBanner(std::cout, cli);
+  if (cli.print_env_only) return 0;
+
+  CsvWriter csv(cli.out_csv);
+
+  std::set<std::string> suite_set;
+  if (cli.suite != "all") {
+    std::stringstream ss(cli.suite);
+    std::string tok;
+    while (std::getline(ss, tok, ',')) {
+      if (!tok.empty()) suite_set.insert(tok);
+    }
+  }
+  auto want = [&](const char *id) { return cli.suite == "all" || suite_set.count(id) > 0; };
 
   if (want("1")) {
     std::cout << "=== SUITE 1: 20-Point Accuracy Grid (SipHash-2-4 + Compact 'D') ===\n";
@@ -683,7 +842,7 @@ int main(int argc, char **argv) {
     std::cout << "=== SUITE 3: Single-Instance Real RocksDB P1..P6 ===\n";
     for (auto [name, k, ilen] : std::vector<std::tuple<const char *, uint32_t, uint32_t>>{
              {"P1_wh", 10, 13}, {"P2_wh", 100, 13}, {"P3_wh", 100, 128}, {"P5_wh", 1000, 13}, {"P6_wh", 1000, 256}}) {
-      auto rsg = RunRocksSingle(AlgoKind::kSGTopK, 200000, 20000, 100000, 1.0, ilen, 65536, k, false, true);
+      auto rsg = RunRocksSingle(AlgoKind::kSGTopK, 200000, 20000, 100000, 1.0, ilen, 65536, k, false, true, cli.seed, cli.db_dir_root);
       std::cout << name << " SG-TopK: WAL=" << rsg.wal_mib << "MiB SST=" << rsg.sst_kib
                 << "KiB P50=" << rsg.p50_us << "us P99=" << rsg.p99_us << "us Rec=" << rsg.recall << "\n";
     }
@@ -692,7 +851,7 @@ int main(int argc, char **argv) {
   if (want("4")) {
     std::cout << "=== SUITE 4: Multi-Instance Deep Cache Penetration (Q_cache=4.0) ===\n";
     for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kM1_16b4, AlgoKind::kH10}) {
-      auto rm = RunRocksMulti(ak, 500, 2, 8, 2, 250000, 25000, 100000, 1.0, 64, 65536, 100, false, 42);
+      auto rm = RunRocksMulti(ak, 500, 2, 8, 2, 250000, 25000, 100000, 1.0, 64, 65536, 100, false, cli.seed, cli.db_dir_root);
       std::cout << AlgoName(ak) << ": WAL=" << rm.wal_mib << "MiB Flush=" << rm.flush_mib
                 << "MiB Compact=" << rm.compact_mib << "MiB CacheHit=" << rm.cache_hit_pct
                 << "% P50=" << rm.p50_us << "us P99=" << rm.p99_us << "us\n";
@@ -702,7 +861,7 @@ int main(int argc, char **argv) {
   if (want("5")) {
     std::cout << "=== SUITE 5: 2,000 Sparse Cold Keys (Compact 'D' + Cold-Start Short-Circuit) ===\n";
     for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kM1_16b4, AlgoKind::kH10}) {
-      auto rm = RunRocksMulti(ak, 2000, 2, 64, 16, 100000, 0, 100000, 1.0, 64, 65536, 100, true, 42);
+      auto rm = RunRocksMulti(ak, 2000, 2, 64, 16, 100000, 0, 100000, 1.0, 64, 65536, 100, true, cli.seed, cli.db_dir_root);
       std::cout << std::left << std::setw(13) << AlgoName(ak)
                 << " | WAL=" << std::fixed << std::setprecision(2) << rm.wal_mib << "MiB"
                 << " Flush=" << rm.flush_mib << "MiB"
@@ -745,7 +904,7 @@ int main(int argc, char **argv) {
         wc.item_len = 64; wc.add_ratio = 0.85; wc.incrby_ratio = 0.15; wc.incrby_max = 100;
         wc.query_ratio = 0; wc.count_ratio = 0; wc.list_ratio = 0; wc.workload_seed = 42;
         for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kH10}) {
-          RocksEnvConfig ecfg{"./run_rdb_batch_" + std::to_string(int(ak)), 256, 32};
+          RocksEnvConfig ecfg{MakeRunDbDir(cli.db_dir_root, "batch_" + std::to_string(int(ak))), 256, 32};
           RealRocksSession sess(ecfg);
           RealRocksKV kv(&sess, "batch_topk", 1);
           Rng rng(42);
