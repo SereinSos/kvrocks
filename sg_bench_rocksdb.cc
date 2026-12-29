@@ -56,6 +56,8 @@ struct BenchCLI {
   std::string suite = "all";
   std::string db_dir_root = "./run_rdb_tmp";
   std::string out_csv;
+  std::string only_case;
+  std::string only_algo;
   uint64_t seed = 42;
   bool print_env_only = false;
 };
@@ -567,6 +569,7 @@ MemMetrics RunMemCase(AlgoKind kind, uint64_t cmds, uint32_t univ, double alpha,
 }
 
 struct RocksMetrics {
+  double logical_mib = 0;
   double wal_mib = 0;
   double flush_mib = 0;
   double compact_mib = 0;
@@ -644,6 +647,7 @@ RocksMetrics RunRocksSingle(AlgoKind kind, uint64_t cmds, uint64_t warmup,
   uint64_t d_wal = snap1.wal_bytes - snap0.wal_bytes;
   uint64_t d_fl = snap1.flush_bytes - snap0.flush_bytes;
   uint64_t d_cp = snap1.compact_bytes - snap0.compact_bytes;
+  rm.logical_mib = kv.stats().write_bytes / (1024.0 * 1024.0);
   rm.wal_mib = d_wal / (1024.0 * 1024.0);
   rm.flush_mib = d_fl / (1024.0 * 1024.0);
   rm.compact_mib = d_cp / (1024.0 * 1024.0);
@@ -785,6 +789,8 @@ int main(int argc, char **argv) {
     else if (a.rfind("--exp=", 0) == 0) cli.exp = a.substr(6);
     else if (a.rfind("--db-dir=", 0) == 0) cli.db_dir_root = a.substr(9);
     else if (a.rfind("--out-csv=", 0) == 0) cli.out_csv = a.substr(10);
+    else if (a.rfind("--only-case=", 0) == 0) cli.only_case = a.substr(12);
+    else if (a.rfind("--only-algo=", 0) == 0) cli.only_algo = a.substr(12);
     else if (a.rfind("--seed=", 0) == 0) cli.seed = std::stoull(a.substr(7));
     else if (a == "--print-env") cli.print_env_only = true;
     else {
@@ -812,39 +818,83 @@ int main(int argc, char **argv) {
   }
   auto want = [&](const char *id) { return cli.suite == "all" || suite_set.count(id) > 0; };
 
+  const std::string exp_tag = (cli.exp == "legacy") ? "b1" : cli.exp;
+
+  if (cli.exp == "legacy" || cli.exp == "b1" || cli.exp == "b4") {
   if (want("1")) {
     std::cout << "=== SUITE 1: 20-Point Accuracy Grid (SipHash-2-4 + Compact 'D') ===\n";
     int psg = 0, pm10 = 0, ph10 = 0;
     for (uint64_t b : {512ULL, 4096ULL, 16384ULL, 65536ULL, 262144ULL}) {
       for (uint32_t u : {10000U, 100000U, 500000U, 1000000U}) {
-        auto rsg = RunMemCase(AlgoKind::kSGTopK, 200000, u, 1.0, 13, b, 100, false);
-        auto rm10 = RunMemCase(AlgoKind::kM10_16b4, 200000, u, 1.0, 13, b, 100, false);
-        auto rh10 = RunMemCase(AlgoKind::kH10, 200000, u, 1.0, 13, b, 100, false);
+        auto rsg = RunMemCase(AlgoKind::kSGTopK, 200000, u, 1.0, 13, b, 100, false, cli.seed);
+        auto rm10 = RunMemCase(AlgoKind::kM10_16b4, 200000, u, 1.0, 13, b, 100, false, cli.seed);
+        auto rh10 = RunMemCase(AlgoKind::kH10, 200000, u, 1.0, 13, b, 100, false, cli.seed);
         if (rsg.recall >= 0.98 && rsg.are <= 0.05) ++psg;
         if (rm10.recall >= 0.98 && rm10.are <= 0.05) ++pm10;
         if (rh10.recall >= 0.98 && rh10.are <= 0.05) ++ph10;
       }
     }
     std::cout << "Pass count: SG-TopK=" << psg << "/20 | M10=" << pm10 << "/20 | H10=" << ph10 << "/20\n";
+    for (auto [name, p] : std::vector<std::pair<const char *, int>>{{"SG-TopK", psg}, {"M10(CC-16b4)", pm10}, {"H10(HK-d7)", ph10}}) {
+      CsvWriter::Row row;
+      row.exp = exp_tag; row.suite = "1"; row.algorithm = name; row.case_name = "grid20";
+      row.k = "100"; row.item_bytes = "13"; row.alpha = "1.0"; row.seed = cli.seed;
+      row.passed = std::to_string(p); row.total = "20";
+      csv.WriteRow(row);
+    }
   }
 
   if (want("2")) {
-    std::cout << "=== SUITE 2: Skewness & 2M High-Count Stress ===\n";
+    std::cout << "=== SUITE 2: Skewness & 2M High-Count Stress (SG-TopK / M10 / H10) ===\n";
     for (double a : {0.6, 1.0, 1.4}) {
-      auto rsg = RunMemCase(AlgoKind::kSGTopK, 200000, 1000000, a, 13, 65536, 100, false);
-      auto rm10 = RunMemCase(AlgoKind::kM10_16b4, 200000, 1000000, a, 13, 65536, 100, false);
-      std::cout << "U=1M a=" << a << " | SG=" << rsg.recall << "/" << rsg.are << " (" << rsg.write_mib << "MiB)"
-                << " | M10=" << rm10.recall << "/" << rm10.are << " (" << rm10.write_mib << "MiB)\n";
+      for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kH10}) {
+        auto r = RunMemCase(ak, 200000, 1000000, a, 13, 65536, 100, false, cli.seed);
+        std::cout << "U=1M cmds=200K a=" << a << " " << AlgoName(ak)
+                  << " | Rec=" << r.recall << " ARE=" << r.are << " Logical=" << r.write_mib << "MiB\n";
+        CsvWriter::Row row;
+        row.exp = exp_tag; row.suite = "2"; row.algorithm = AlgoName(ak); row.case_name = "skew_200k";
+        row.k = "100"; row.item_bytes = "13"; row.alpha = CsvWriter::Fmt(a, 1); row.seed = cli.seed;
+        row.recall = CsvWriter::Fmt(r.recall, 4); row.are = CsvWriter::Fmt(r.are, 6);
+        row.logical_mib = CsvWriter::Fmt(r.write_mib, 2); row.budget_bytes = "65536";
+        csv.WriteRow(row);
+      }
+    }
+    for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kH10}) {
+      auto r = RunMemCase(ak, 2000000, 1000000, 1.0, 13, 65536, 100, false, cli.seed);
+      std::cout << "U=1M cmds=2M a=1.0 " << AlgoName(ak)
+                << " | Rec=" << r.recall << " ARE=" << r.are << " Logical=" << r.write_mib << "MiB\n";
+      CsvWriter::Row row;
+      row.exp = exp_tag; row.suite = "2"; row.algorithm = AlgoName(ak); row.case_name = "high_count_2m";
+      row.k = "100"; row.item_bytes = "13"; row.alpha = "1.0"; row.seed = cli.seed;
+      row.recall = CsvWriter::Fmt(r.recall, 4); row.are = CsvWriter::Fmt(r.are, 6);
+      row.logical_mib = CsvWriter::Fmt(r.write_mib, 2); row.budget_bytes = "65536";
+      csv.WriteRow(row);
     }
   }
 
   if (want("3")) {
-    std::cout << "=== SUITE 3: Single-Instance Real RocksDB P1..P6 ===\n";
+    std::cout << "=== SUITE 3: Single-Instance Real RocksDB P1..P6 (All Baselines) ===\n";
     for (auto [name, k, ilen] : std::vector<std::tuple<const char *, uint32_t, uint32_t>>{
-             {"P1_wh", 10, 13}, {"P2_wh", 100, 13}, {"P3_wh", 100, 128}, {"P5_wh", 1000, 13}, {"P6_wh", 1000, 256}}) {
-      auto rsg = RunRocksSingle(AlgoKind::kSGTopK, 200000, 20000, 100000, 1.0, ilen, 65536, k, false, true, cli.seed, cli.db_dir_root);
-      std::cout << name << " SG-TopK: WAL=" << rsg.wal_mib << "MiB SST=" << rsg.sst_kib
-                << "KiB P50=" << rsg.p50_us << "us P99=" << rsg.p99_us << "us Rec=" << rsg.recall << "\n";
+             {"P1_wh", 10, 13}, {"P2_wh", 100, 13}, {"P3_wh", 100, 128},
+             {"P4_wh", 500, 13}, {"P5_wh", 1000, 13}, {"P6_wh", 1000, 256}}) {
+      if (!cli.only_case.empty() && cli.only_case != name) continue;
+      for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kM1_16b4, AlgoKind::kH10}) {
+        if (!cli.only_algo.empty() && cli.only_algo != AlgoName(ak)) continue;
+        auto r = RunRocksSingle(ak, 200000, 20000, 100000, 1.0, ilen, 65536, k, false, true, cli.seed, cli.db_dir_root);
+        std::cout << name << " " << AlgoName(ak) << ": Logical=" << r.logical_mib << "MiB WAL=" << r.wal_mib
+                  << "MiB SST=" << r.sst_kib << "KiB P50=" << r.p50_us << "us P99=" << r.p99_us
+                  << "us Rec=" << r.recall << " ARE=" << r.are << "\n";
+        CsvWriter::Row row;
+        row.exp = exp_tag; row.suite = "3"; row.algorithm = AlgoName(ak); row.case_name = name;
+        row.k = std::to_string(k); row.item_bytes = std::to_string(ilen); row.alpha = "1.0"; row.seed = cli.seed;
+        row.recall = CsvWriter::Fmt(r.recall, 4); row.are = CsvWriter::Fmt(r.are, 6);
+        row.logical_mib = CsvWriter::Fmt(r.logical_mib, 2); row.wal_mib = CsvWriter::Fmt(r.wal_mib, 2);
+        row.flush_mib = CsvWriter::Fmt(r.flush_mib, 2); row.compact_mib = CsvWriter::Fmt(r.compact_mib, 2);
+        row.write_amp = CsvWriter::Fmt(r.write_amp, 3); row.sst_kib = CsvWriter::Fmt(r.sst_kib, 2);
+        row.p50_us = CsvWriter::Fmt(r.p50_us, 2); row.p99_us = CsvWriter::Fmt(r.p99_us, 2);
+        row.budget_bytes = "65536";
+        csv.WriteRow(row);
+      }
     }
   }
 
@@ -855,6 +905,15 @@ int main(int argc, char **argv) {
       std::cout << AlgoName(ak) << ": WAL=" << rm.wal_mib << "MiB Flush=" << rm.flush_mib
                 << "MiB Compact=" << rm.compact_mib << "MiB CacheHit=" << rm.cache_hit_pct
                 << "% P50=" << rm.p50_us << "us P99=" << rm.p99_us << "us\n";
+      CsvWriter::Row row;
+      row.exp = exp_tag; row.suite = "4"; row.algorithm = AlgoName(ak); row.case_name = "cache_penetration";
+      row.k = "100"; row.item_bytes = "64"; row.alpha = "1.0"; row.seed = cli.seed;
+      row.wal_mib = CsvWriter::Fmt(rm.wal_mib, 2); row.flush_mib = CsvWriter::Fmt(rm.flush_mib, 2);
+      row.compact_mib = CsvWriter::Fmt(rm.compact_mib, 2); row.write_amp = CsvWriter::Fmt(rm.write_amp, 3);
+      row.cache_hit_pct = CsvWriter::Fmt(rm.cache_hit_pct, 2);
+      row.p50_us = CsvWriter::Fmt(rm.p50_us, 2); row.p99_us = CsvWriter::Fmt(rm.p99_us, 2);
+      row.budget_bytes = "65536";
+      csv.WriteRow(row);
     }
   }
 
@@ -868,31 +927,69 @@ int main(int argc, char **argv) {
                 << " SST_cp=" << (rm.sst_kib / 1024.0) << "MiB"
                 << " BPages=" << rm.b_pages
                 << " P50=" << std::setprecision(1) << rm.p50_us << "us P99=" << rm.p99_us << "us\n";
+      CsvWriter::Row row;
+      row.exp = exp_tag; row.suite = "5"; row.algorithm = AlgoName(ak); row.case_name = "sparse_2000";
+      row.k = "100"; row.item_bytes = "64"; row.alpha = "1.0"; row.seed = cli.seed;
+      row.wal_mib = CsvWriter::Fmt(rm.wal_mib, 2); row.flush_mib = CsvWriter::Fmt(rm.flush_mib, 2);
+      row.compact_mib = CsvWriter::Fmt(rm.compact_mib, 2);
+      row.compacted_sst_mib = CsvWriter::Fmt(rm.sst_kib / 1024.0, 2);
+      row.cold_pages = std::to_string(rm.b_pages);
+      row.p50_us = CsvWriter::Fmt(rm.p50_us, 2); row.p99_us = CsvWriter::Fmt(rm.p99_us, 2);
+      row.budget_bytes = "65536";
+      csv.WriteRow(row);
     }
   }
 
   if (want("6")) {
-    std::cout << "=== SUITE 6: Hotspot Drift & Time-Bucket Rotation ===\n";
+    std::cout << "=== SUITE 6: Hotspot Drift (Single-Key vs Window-Rotation, Logical & Real RocksDB WAL) ===\n";
     WorkloadConfig wc1; wc1.total_commands = 200000; wc1.universe_size = 50000; wc1.zipf_alpha = 1.1;
     wc1.item_len = 24; wc1.add_ratio = 1.0; wc1.query_ratio = 0; wc1.count_ratio = 0; wc1.list_ratio = 0; wc1.workload_seed = 111;
     WorkloadConfig wc2 = wc1; wc2.workload_seed = 222;
-    for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kH10}) {
-      KvrocksKV kv1("w1", 1), kv2("w2", 2);
-      Rng rng(42);
-      auto ccp = BuildCC(100, 65536); auto hkp = BuildHK(100, 65536);
-      auto sgp = SGParams::FromExactBudget(100, 65536); SGDecayTable lut(0.9);
-      DispatchCmd(ak, TopKCommand{CommandType::kReserve, {}, {}}, kv1, ccp, hkp, sgp, lut, rng, nullptr);
-      DispatchCmd(ak, TopKCommand{CommandType::kReserve, {}, {}}, kv2, ccp, hkp, sgp, lut, rng, nullptr);
-      ZipfCommandStream s1(wc1), s2(wc2);
-      ExactTopKOracle orc;
-      TopKCommand cmd;
-      while (s1.Next(&cmd)) { for (auto &it : cmd.items) it = "E1_" + it; DispatchCmd(ak, cmd, kv1, ccp, hkp, sgp, lut, rng, nullptr); }
-      while (s2.Next(&cmd)) { for (auto &it : cmd.items) it = "E2_" + it; orc.Observe(cmd); DispatchCmd(ak, cmd, kv2, ccp, hkp, sgp, lut, rng, nullptr); }
-      CommandReply lrep;
-      DispatchCmd(ak, TopKCommand{CommandType::kList, {}, {}}, kv2, ccp, hkp, sgp, lut, rng, &lrep);
-      auto acc = orc.Evaluate(100, lrep.list_results);
-      std::cout << AlgoName(ak) << " WindowRotation: Recall=" << acc.recall
-                << " WAL=" << ((kv1.stats().write_bytes + kv2.stats().write_bytes) / (1024.0 * 1024.0)) << "MiB\n";
+    for (bool rotate : {false, true}) {
+      const char *mode = rotate ? "window_rotation" : "single_key";
+      for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kH10}) {
+        RocksEnvConfig ecfg{MakeRunDbDir(cli.db_dir_root, std::string("drift_") + mode + "_" + std::to_string(int(ak))), 256, 32};
+        RealRocksSession sess(ecfg);
+        RealRocksKV kv1(&sess, "w1", 1);
+        RealRocksKV kv2(&sess, rotate ? "w2" : "w1", rotate ? 2 : 1);
+        Rng rng(cli.seed);
+        auto ccp = BuildCC(100, 65536); auto hkp = BuildHK(100, 65536);
+        auto sgp = SGParams::FromExactBudget(100, 65536); SGDecayTable lut(0.9);
+        auto snap0 = sess.Snapshot();
+        DispatchCmd(ak, TopKCommand{CommandType::kReserve, {}, {}}, kv1, ccp, hkp, sgp, lut, rng, nullptr);
+        if (rotate) {
+          DispatchCmd(ak, TopKCommand{CommandType::kReserve, {}, {}}, kv2, ccp, hkp, sgp, lut, rng, nullptr);
+        }
+        ZipfCommandStream s1(wc1), s2(wc2);
+        ExactTopKOracle orc;
+        TopKCommand cmd;
+        while (s1.Next(&cmd)) {
+          for (auto &it : cmd.items) it = "E1_" + it;
+          DispatchCmd(ak, cmd, kv1, ccp, hkp, sgp, lut, rng, nullptr);
+        }
+        while (s2.Next(&cmd)) {
+          for (auto &it : cmd.items) it = "E2_" + it;
+          orc.Observe(cmd);
+          DispatchCmd(ak, cmd, rotate ? kv2 : kv1, ccp, hkp, sgp, lut, rng, nullptr);
+        }
+        sess.DrainCompactions();
+        auto snap1 = sess.Snapshot();
+        CommandReply lrep;
+        DispatchCmd(ak, TopKCommand{CommandType::kList, {}, {}}, rotate ? kv2 : kv1, ccp, hkp, sgp, lut, rng, &lrep);
+        auto acc = orc.Evaluate(100, lrep.list_results);
+        double logical_mib = (kv1.stats().write_bytes + (rotate ? kv2.stats().write_bytes : 0ULL)) / (1024.0 * 1024.0);
+        double wal_mib = (snap1.wal_bytes - snap0.wal_bytes) / (1024.0 * 1024.0);
+        std::cout << AlgoName(ak) << " " << mode << ": E2_Recall=" << acc.recall
+                  << " E2_ARE=" << acc.are << " Logical=" << logical_mib
+                  << "MiB PhysicalWAL=" << wal_mib << "MiB\n";
+        CsvWriter::Row row;
+        row.exp = exp_tag; row.suite = "6"; row.algorithm = AlgoName(ak); row.case_name = mode;
+        row.k = "100"; row.item_bytes = "24"; row.alpha = "1.1"; row.seed = cli.seed;
+        row.recall = CsvWriter::Fmt(acc.recall, 4); row.are = CsvWriter::Fmt(acc.are, 6);
+        row.logical_mib = CsvWriter::Fmt(logical_mib, 2); row.wal_mib = CsvWriter::Fmt(wal_mib, 2);
+        row.budget_bytes = "65536";
+        csv.WriteRow(row);
+      }
     }
   }
 
@@ -902,12 +999,12 @@ int main(int argc, char **argv) {
       for (uint32_t bsz : {1U, 50U}) {
         WorkloadConfig wc; wc.total_commands = 150000; wc.universe_size = 100000; wc.zipf_alpha = 1.0;
         wc.item_len = 64; wc.add_ratio = 0.85; wc.incrby_ratio = 0.15; wc.incrby_max = 100;
-        wc.query_ratio = 0; wc.count_ratio = 0; wc.list_ratio = 0; wc.workload_seed = 42;
+        wc.query_ratio = 0; wc.count_ratio = 0; wc.list_ratio = 0; wc.workload_seed = cli.seed;
         for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kH10}) {
           RocksEnvConfig ecfg{MakeRunDbDir(cli.db_dir_root, "batch_" + std::to_string(int(ak))), 256, 32};
           RealRocksSession sess(ecfg);
           RealRocksKV kv(&sess, "batch_topk", 1);
-          Rng rng(42);
+          Rng rng(cli.seed);
           auto ccp = BuildCC(k, 65536); auto hkp = BuildHK(k, 65536);
           auto sgp = SGParams::FromExactBudget(k, 65536); SGDecayTable lut(0.9);
           DispatchCmd(ak, TopKCommand{CommandType::kReserve, {}, {}}, kv, ccp, hkp, sgp, lut, rng, nullptr);
@@ -936,12 +1033,25 @@ int main(int argc, char **argv) {
           uint64_t wb = snap1.wal_bytes - snap0.wal_bytes;
           double mins = (16384.0 / ((double(wb) / double(fed) * 20000.0) / (1024.0 * 1024.0))) / 60.0;
           double kops = (double(fed) / std::chrono::duration<double>(t1 - t0).count()) / 1000.0;
+          double repl_amp = double(wb) / double(wire);
           std::cout << "k=" << k << " B=" << bsz << " " << AlgoName(ak)
-                    << ": WAL=" << (wb / 1048576.0) << "MiB ReplAmp=" << (double(wb) / double(wire))
+                    << ": WAL=" << (wb / 1048576.0) << "MiB ReplAmp=" << repl_amp
                     << "x Window=" << mins << "min Tput=" << kops << "K/s\n";
+          CsvWriter::Row row;
+          row.exp = exp_tag; row.suite = "7"; row.algorithm = AlgoName(ak); row.case_name = "batch_wal";
+          row.k = std::to_string(k); row.item_bytes = "64"; row.batch = std::to_string(bsz);
+          row.alpha = "1.0"; row.seed = cli.seed;
+          row.logical_mib = CsvWriter::Fmt(kv.stats().write_bytes / 1048576.0, 2);
+          row.wal_mib = CsvWriter::Fmt(wb / 1048576.0, 2);
+          row.repl_amp = CsvWriter::Fmt(repl_amp, 2);
+          row.window_min = CsvWriter::Fmt(mins, 2);
+          row.throughput_kps = CsvWriter::Fmt(kops, 2);
+          row.budget_bytes = "65536";
+          csv.WriteRow(row);
         }
       }
     }
   }
+  }  // end legacy/b1/b4
   return 0;
 }
