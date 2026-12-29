@@ -579,15 +579,40 @@ struct RocksMetrics {
   uint64_t b_pages = 0;
   double p50_us = 0;
   double p99_us = 0;
+  double list_p50_us = 0;
+  double list_p99_us = 0;
+  double cold_query_p50_us = 0;
+  double cold_query_p99_us = 0;
   double recall = 0;
   double are = 0;
+  uint64_t sketch_budget = 0;
 };
+
+uint64_t ComputeEqualSketchBudget(AlgoKind kind, uint32_t k, uint32_t ilen, uint64_t total_budget) {
+  // Unified raw-string + hot-structure accounting:
+  // Every scheme stores k raw item strings + ~32 B per-item key/slot metadata.
+  // SG-TopK additionally maintains compact 'H' (16 B/slot) + 'D' (~0.25 B/slot).
+  uint64_t str_and_heap = static_cast<uint64_t>(k) * (static_cast<uint64_t>(ilen) + 32ULL);
+  uint64_t extra_hot = (kind == AlgoKind::kSGTopK) ? (static_cast<uint64_t>(k) * 17ULL) : 0ULL;
+  uint64_t fixed_cost = str_and_heap + extra_hot;
+  if (total_budget <= fixed_cost + 4096ULL) return 4096ULL;
+  return total_budget - fixed_cost;
+}
+
+MemMetrics RunMemCaseEqualBudget(AlgoKind kind, uint64_t cmds, uint32_t univ, double alpha,
+                                 uint32_t ilen, uint64_t total_budget, uint32_t k, bool rh,
+                                 uint64_t seed = 42, uint64_t *out_sketch_budget = nullptr) {
+  uint64_t sb = ComputeEqualSketchBudget(kind, k, ilen, total_budget);
+  if (out_sketch_budget) *out_sketch_budget = sb;
+  return RunMemCase(kind, cmds, univ, alpha, ilen, sb, k, rh, seed);
+}
 
 RocksMetrics RunRocksSingle(AlgoKind kind, uint64_t cmds, uint64_t warmup,
                             uint32_t univ, double alpha, uint32_t ilen,
                             uint64_t budget, uint32_t k, bool rh,
                             bool full_compact, uint64_t seed = 42,
-                            const std::string &db_dir_root = "./run_rdb_tmp") {
+                            const std::string &db_dir_root = "./run_rdb_tmp",
+                            bool equal_total_budget = false) {
   RocksEnvConfig ecfg{MakeRunDbDir(db_dir_root, "single_" + std::to_string(int(kind))), 512, 32};
   RealRocksSession sess(ecfg);
   RealRocksKV kv(&sess, "topk_single", 1);
@@ -607,9 +632,10 @@ RocksMetrics RunRocksSingle(AlgoKind kind, uint64_t cmds, uint64_t warmup,
   ZipfCommandStream stream(wcfg);
   ExactTopKOracle oracle;
   Rng rng(seed);
-  auto ccp = BuildCC(k, budget);
-  auto hkp = BuildHK(k, budget);
-  auto sgp = SGParams::FromExactBudget(k, budget, 0.9, 0x243F6A8885A308D3ULL);
+  uint64_t sketch_budget = equal_total_budget ? ComputeEqualSketchBudget(kind, k, ilen, budget) : budget;
+  auto ccp = BuildCC(k, sketch_budget);
+  auto hkp = BuildHK(k, sketch_budget);
+  auto sgp = SGParams::FromExactBudget(k, sketch_budget, 0.9, 0x243F6A8885A308D3ULL);
   SGDecayTable lut(sgp.decay);
 
   DispatchCmd(kind, TopKCommand{CommandType::kReserve, {}, {}}, kv, ccp, hkp, sgp, lut, rng, nullptr);
@@ -617,7 +643,13 @@ RocksMetrics RunRocksSingle(AlgoKind kind, uint64_t cmds, uint64_t warmup,
   uint64_t idx = 0;
   RealRocksSession::TickerSnap snap0;
   std::vector<double> lats;
+  std::vector<double> list_lats;
+  std::vector<double> cold_query_lats;
   lats.reserve(cmds);
+  if (rh) {
+    list_lats.reserve(cmds / 2);
+    cold_query_lats.reserve(cmds / 2);
+  }
 
   while (stream.Next(&cmd)) {
     oracle.Observe(cmd);
@@ -627,10 +659,21 @@ RocksMetrics RunRocksSingle(AlgoKind kind, uint64_t cmds, uint64_t warmup,
       kv.ResetStats();
     }
     if (idx >= warmup) {
+      CommandReply rep;
+      CommandReply *rep_ptr = (rh && cmd.type == CommandType::kQuery) ? &rep : nullptr;
       auto c0 = std::chrono::steady_clock::now();
-      DispatchCmd(kind, cmd, kv, ccp, hkp, sgp, lut, rng, nullptr);
+      DispatchCmd(kind, cmd, kv, ccp, hkp, sgp, lut, rng, rep_ptr);
       auto c1 = std::chrono::steady_clock::now();
-      lats.push_back(std::chrono::duration<double, std::micro>(c1 - c0).count());
+      double us = std::chrono::duration<double, std::micro>(c1 - c0).count();
+      lats.push_back(us);
+      if (rh) {
+        if (cmd.type == CommandType::kList) {
+          list_lats.push_back(us);
+        } else if (cmd.type == CommandType::kQuery) {
+          bool is_cold = rep.query_results.empty() || !rep.query_results[0];
+          if (is_cold) cold_query_lats.push_back(us);
+        }
+      }
     } else {
       DispatchCmd(kind, cmd, kv, ccp, hkp, sgp, lut, rng, nullptr);
     }
@@ -654,8 +697,13 @@ RocksMetrics RunRocksSingle(AlgoKind kind, uint64_t cmds, uint64_t warmup,
   rm.write_amp = d_wal > 0 ? double(d_wal + d_fl + d_cp) / double(d_wal) : 1.0;
   rm.p50_us = Percentile(lats, 0.50);
   rm.p99_us = Percentile(lats, 0.99);
+  rm.list_p50_us = Percentile(list_lats, 0.50);
+  rm.list_p99_us = Percentile(list_lats, 0.99);
+  rm.cold_query_p50_us = Percentile(cold_query_lats, 0.50);
+  rm.cold_query_p99_us = Percentile(cold_query_lats, 0.99);
   rm.recall = acc.recall;
   rm.are = acc.are;
+  rm.sketch_budget = sketch_budget;
   if (full_compact) {
     auto sp = sess.FlushAndCompact();
     rm.sst_kib = sp.sst_compact_bytes / 1024.0;
@@ -781,6 +829,7 @@ RocksMetrics RunRocksMulti(AlgoKind kind, uint32_t instances, uint32_t threads,
 int main(int argc, char **argv) {
   using namespace sg_bench;
   using namespace topk_sim;
+  std::cout << std::unitbuf;
 
   BenchCLI cli;
   for (int i = 1; i < argc; ++i) {
@@ -1053,5 +1102,73 @@ int main(int argc, char **argv) {
     }
   }
   }  // end legacy/b1/b4
+
+  if (cli.exp == "b2") {
+    std::cout << "=== EXP-B2: Equal Total Budget (incl. Raw Strings) & Read-Heavy (1:4:1:4) ===\n";
+    struct B2Profile {
+      const char *name;
+      uint32_t k;
+      uint32_t ilen;
+      uint64_t total_budget;
+    };
+    const std::vector<B2Profile> profiles = {
+        {"P2", 100, 13, 65536},
+        {"P3", 100, 128, 65536},
+        {"P5", 1000, 13, 131072},
+        {"P6", 1000, 256, 393216},
+    };
+
+    std::cout << "--- Part A: In-Memory Equal-Total-Budget Accuracy (200K cmds, U=100K, a=1.0) ---\n";
+    for (const auto &p : profiles) {
+      for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kH10}) {
+        uint64_t sb = 0;
+        auto m = RunMemCaseEqualBudget(ak, 200000, 100000, 1.0, p.ilen, p.total_budget, p.k, false, cli.seed, &sb);
+        std::cout << p.name << "_mem_eq " << AlgoName(ak) << " (Total=" << p.total_budget
+                  << "B Sketch=" << sb << "B): Rec=" << m.recall << " ARE=" << m.are
+                  << " Logical=" << m.write_mib << "MiB\n";
+        CsvWriter::Row row;
+        row.exp = "b2"; row.suite = "b2_mem"; row.algorithm = AlgoName(ak);
+        row.case_name = std::string(p.name) + "_eq_mem";
+        row.k = std::to_string(p.k); row.item_bytes = std::to_string(p.ilen);
+        row.alpha = "1.0"; row.seed = cli.seed;
+        row.recall = CsvWriter::Fmt(m.recall, 4); row.are = CsvWriter::Fmt(m.are, 6);
+        row.logical_mib = CsvWriter::Fmt(m.write_mib, 2);
+        row.budget_bytes = std::to_string(p.total_budget);
+        csv.WriteRow(row);
+      }
+    }
+
+    std::cout << "--- Part B: Real RocksDB Read-Heavy (ADD:QUERY:COUNT:LIST = 1:4:1:4) ---\n";
+    for (const auto &p : profiles) {
+      const uint64_t rh_cmds = (p.k >= 1000) ? 10000ULL : 50000ULL;
+      const uint64_t rh_warmup = 10000ULL;
+      for (AlgoKind ak : {AlgoKind::kSGTopK, AlgoKind::kM10_16b4, AlgoKind::kH10}) {
+        auto r = RunRocksSingle(ak, rh_cmds, rh_warmup, 100000, 1.0, p.ilen, p.total_budget, p.k,
+                                true, true, cli.seed, cli.db_dir_root, true);
+        std::cout << p.name << "_rh " << AlgoName(ak)
+                  << " (cmds=" << rh_cmds << " Total=" << p.total_budget << "B Sketch=" << r.sketch_budget << "B)"
+                  << ": WAL=" << r.wal_mib << "MiB SST=" << r.sst_kib << "KiB"
+                  << " All(P50=" << r.p50_us << ",P99=" << r.p99_us << ")us"
+                  << " LIST(P50=" << r.list_p50_us << ",P99=" << r.list_p99_us << ")us"
+                  << " ColdQ(P50=" << r.cold_query_p50_us << ",P99=" << r.cold_query_p99_us << ")us"
+                  << " Rec=" << r.recall << " ARE=" << r.are << "\n";
+        CsvWriter::Row row;
+        row.exp = "b2"; row.suite = "b2_rh"; row.algorithm = AlgoName(ak);
+        row.case_name = std::string(p.name) + "_rh";
+        row.k = std::to_string(p.k); row.item_bytes = std::to_string(p.ilen);
+        row.alpha = "1.0"; row.seed = cli.seed;
+        row.recall = CsvWriter::Fmt(r.recall, 4); row.are = CsvWriter::Fmt(r.are, 6);
+        row.logical_mib = CsvWriter::Fmt(r.logical_mib, 2); row.wal_mib = CsvWriter::Fmt(r.wal_mib, 2);
+        row.flush_mib = CsvWriter::Fmt(r.flush_mib, 2); row.compact_mib = CsvWriter::Fmt(r.compact_mib, 2);
+        row.write_amp = CsvWriter::Fmt(r.write_amp, 3); row.sst_kib = CsvWriter::Fmt(r.sst_kib, 2);
+        row.p50_us = CsvWriter::Fmt(r.p50_us, 2); row.p99_us = CsvWriter::Fmt(r.p99_us, 2);
+        row.list_p50_us = CsvWriter::Fmt(r.list_p50_us, 2); row.list_p99_us = CsvWriter::Fmt(r.list_p99_us, 2);
+        row.cold_query_p50_us = CsvWriter::Fmt(r.cold_query_p50_us, 2);
+        row.cold_query_p99_us = CsvWriter::Fmt(r.cold_query_p99_us, 2);
+        row.budget_bytes = std::to_string(p.total_budget);
+        csv.WriteRow(row);
+      }
+    }
+  }
   return 0;
 }
