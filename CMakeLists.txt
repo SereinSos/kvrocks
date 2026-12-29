@@ -37,6 +37,17 @@ add_executable(stage4_heap_fixed_test tests/stage4_heap_fixed_test.cc)
 target_include_directories(stage4_heap_fixed_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_options(stage4_heap_fixed_test PRIVATE -Wall -Wextra -Wpedantic)
 
+add_executable(stage5_sg_test tests/stage5_sg_test.cc)
+target_include_directories(stage5_sg_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_options(stage5_sg_test PRIVATE -Wall -Wextra -Wpedantic)
+
+enable_testing()
+add_test(NAME stage1_test COMMAND stage1_test)
+add_test(NAME stage2_cc_test COMMAND stage2_cc_test)
+add_test(NAME stage3_hk_test COMMAND stage3_hk_test)
+add_test(NAME stage4_heap_fixed_test COMMAND stage4_heap_fixed_test)
+add_test(NAME stage5_sg_test COMMAND stage5_sg_test)
+
 if(TOPK_SIM_USE_ROCKSDB)
   target_compile_definitions(topk_sim_mvp PRIVATE TOPK_SIM_USE_ROCKSDB=1)
   target_compile_definitions(topk_sim_bench PRIVATE TOPK_SIM_USE_ROCKSDB=1)
