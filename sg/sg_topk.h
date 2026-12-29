@@ -129,6 +129,108 @@ class SGTopK {
     return (params_.k + kCountsPerHPage - 1U) / kCountsPerHPage;
   }
 
+  rocksdb::Status Query(rocksdb::Slice item, bool *in_topk) {
+    if (in_topk != nullptr) *in_topk = false;
+    auto st = ValidateReady();
+    if (!st.ok()) return st;
+
+    st = EnsureDirLoaded();
+    if (!st.ok()) return st;
+
+    const uint64_t fp64 = sg_detail::SipHash24(item.data(), item.size(), params_.hash_seed);
+    const uint32_t limit = std::min<uint32_t>(params_.k, static_cast<uint32_t>(dir_.fps.size()));
+    for (uint32_t i = 0; i < limit; ++i) {
+      if (dir_.fps[i] == fp64) {
+        if (in_topk != nullptr) *in_topk = true;
+        return rocksdb::Status::OK();
+      }
+    }
+    return rocksdb::Status::OK();
+  }
+
+  rocksdb::Status Count(rocksdb::Slice item, uint32_t *count) {
+    if (count != nullptr) *count = 0;
+    auto st = ValidateReady();
+    if (!st.ok()) return st;
+
+    st = EnsureDirLoaded();
+    if (!st.ok()) return st;
+
+    const uint64_t fp64 = sg_detail::SipHash24(item.data(), item.size(), params_.hash_seed);
+    const uint32_t limit = std::min<uint32_t>(params_.k, static_cast<uint32_t>(dir_.fps.size()));
+    for (uint32_t i = 0; i < limit; ++i) {
+      if (dir_.fps[i] == fp64) {
+        HPageEntry *hp = nullptr;
+        st = EnsureHPageLoaded(i / kCountsPerHPage, &hp);
+        if (!st.ok()) return st;
+        if (count != nullptr) *count = hp->cnts[i % kCountsPerHPage];
+        return rocksdb::Status::OK();
+      }
+    }
+
+    uint32_t cold_est = 0;
+    st = ReadColdCount(fp64, &cold_est);
+    if (!st.ok()) return st;
+    if (count != nullptr) *count = cold_est;
+    return rocksdb::Status::OK();
+  }
+
+  rocksdb::Status List(std::vector<std::pair<std::string, uint32_t>> *out) {
+    if (out != nullptr) out->clear();
+    auto st = ValidateReady();
+    if (!st.ok()) return st;
+
+    st = EnsureDirLoaded();
+    if (!st.ok()) return st;
+    st = EnsureAllHPagesLoaded();
+    if (!st.ok()) return st;
+
+    std::vector<uint32_t> occ;
+    std::vector<uint32_t> missing_v;
+    const uint32_t limit = std::min<uint32_t>(params_.k, static_cast<uint32_t>(dir_.fps.size()));
+    occ.reserve(limit);
+    for (uint32_t i = 0; i < limit; ++i) {
+      if (dir_.fps[i] != 0) {
+        occ.push_back(i);
+        if (v_cache_.find(i) == v_cache_.end()) missing_v.push_back(i);
+      }
+    }
+
+    if (missing_v.size() == 1) {
+      std::string val;
+      auto s = kv_->Get(sg_detail::MakeSubKey32('V', missing_v[0]), &val);
+      if (s.IsNotFound()) return rocksdb::Status::Corruption("missing SG-TopK 'V' record");
+      if (!s.ok()) return s;
+      v_cache_.emplace(missing_v[0], VEntry{std::move(val), false});
+    } else if (missing_v.size() > 1) {
+      std::vector<std::string> keys(missing_v.size());
+      for (size_t j = 0; j < missing_v.size(); ++j) {
+        keys[j] = sg_detail::MakeSubKey32('V', missing_v[j]);
+      }
+      std::vector<std::string> vals;
+      std::vector<rocksdb::Status> sts;
+      kv_->MultiGet(keys, &vals, &sts);
+      for (size_t j = 0; j < missing_v.size(); ++j) {
+        if (sts[j].IsNotFound()) return rocksdb::Status::Corruption("missing SG-TopK 'V' record");
+        if (!sts[j].ok()) return sts[j];
+        v_cache_.emplace(missing_v[j], VEntry{std::move(vals[j]), false});
+      }
+    }
+
+    if (out != nullptr) {
+      out->reserve(occ.size());
+      for (uint32_t s : occ) {
+        uint32_t c = h_pages_[s / kCountsPerHPage].cnts[s % kCountsPerHPage];
+        out->emplace_back(v_cache_[s].val, c);
+      }
+      std::sort(out->begin(), out->end(), [](const auto &a, const auto &b) {
+        if (a.second != b.second) return a.second > b.second;
+        return a.first < b.first;
+      });
+    }
+    return rocksdb::Status::OK();
+  }
+
   /**
    * @brief Stage all dirty records into the caller's WriteBatch.
    */
