@@ -17,6 +17,8 @@
 #include <rocksdb/version.h>
 #include <rocksdb/write_batch.h>
 
+#include <sys/resource.h>
+
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -79,6 +81,30 @@ std::string MakeRunDbDir(const std::string &root, const std::string &tag) {
   std::filesystem::path p(root);
   p /= tag;
   return p.string();
+}
+
+double GetCpuSec() {
+  struct rusage ru {};
+  getrusage(RUSAGE_SELF, &ru);
+  return static_cast<double>(ru.ru_utime.tv_sec) + ru.ru_utime.tv_usec * 1e-6 +
+         static_cast<double>(ru.ru_stime.tv_sec) + ru.ru_stime.tv_usec * 1e-6;
+}
+
+uint64_t DirSizeBytes(const std::string &dir) {
+  uint64_t total = 0;
+  std::error_code ec;
+  for (const auto &entry : std::filesystem::recursive_directory_iterator(dir, ec)) {
+    if (entry.is_regular_file(ec)) {
+      total += entry.file_size(ec);
+    }
+  }
+  return total;
+}
+
+std::string MakePaddedKey(const char *prefix, uint64_t idx, size_t total_len) {
+  std::string s = std::string(prefix) + std::to_string(idx);
+  if (s.size() < total_len) s.append(total_len - s.size(), '_');
+  return s;
 }
 
 void PrintEnvBanner(std::ostream &os, const BenchCLI &cli) {
@@ -1170,5 +1196,122 @@ int main(int argc, char **argv) {
       }
     }
   }
+  if (cli.exp == "b3") {
+    std::cout << "=== EXP-B3: Capacity Scaling (k=1000,5000,10000 x 3 Paths x B=1,50, SG-TopK) ===\n";
+    const uint32_t ilen = 64;
+    const uint64_t budget = 65536;
+    const uint64_t total_ops = 10000;
+
+    for (uint32_t k : {1000U, 5000U, 10000U}) {
+      const size_t dir_bytes = ((k + 31U) / 32U) * 8ULL + 8ULL;
+      for (const char *path_name : {"hot_hit", "tail_update", "cold_promote"}) {
+        for (uint32_t bsz : {1U, 50U}) {
+          std::string tag = "b3_k" + std::to_string(k) + "_" + path_name + "_b" + std::to_string(bsz);
+          std::string run_dir = MakeRunDbDir(cli.db_dir_root, tag);
+          RocksEnvConfig ecfg{run_dir, 512, 32};
+          RealRocksSession sess(ecfg);
+          RealRocksKV kv(&sess, "b3_topk", 1);
+          Rng rng(cli.seed);
+          auto sgp = SGParams::FromExactBudget(k, budget, 0.9, 0x243F6A8885A308D3ULL);
+          SGDecayTable lut(sgp.decay);
+          auto ccp = BuildCC(k, budget);
+          auto hkp = BuildHK(k, budget);
+
+          DispatchCmd(AlgoKind::kSGTopK, TopKCommand{CommandType::kReserve, {}, {}}, kv, ccp, hkp, sgp, lut, rng, nullptr);
+
+          // Pre-fill top-k: first half high-count hot items (100000), second half tail items (100).
+          const uint32_t half = k / 2;
+          for (uint32_t i = 0; i < k; i += 100) {
+            TopKCommand pre;
+            pre.type = CommandType::kIncrBy;
+            for (uint32_t j = i; j < std::min(k, i + 100U); ++j) {
+              pre.items.push_back(MakePaddedKey("H_", j, ilen));
+              pre.increments.push_back(j < half ? 100000U : 100U);
+            }
+            DispatchCmd(AlgoKind::kSGTopK, pre, kv, ccp, hkp, sgp, lut, rng, nullptr);
+          }
+          sess.DrainCompactions();
+          kv.ResetStats();
+          auto snap0 = sess.Snapshot();
+          double cpu0 = GetCpuSec();
+          auto t0 = std::chrono::steady_clock::now();
+
+          std::vector<double> lats;
+          const uint64_t num_batches = (total_ops + bsz - 1) / bsz;
+          lats.reserve(num_batches);
+
+          uint64_t op_idx = 0;
+          for (uint64_t b = 0; b < num_batches; ++b) {
+            TopKCommand cmd;
+            cmd.type = CommandType::kIncrBy;
+            uint64_t cur_bsz = std::min<uint64_t>(bsz, total_ops - op_idx);
+            cmd.items.reserve(cur_bsz);
+            cmd.increments.reserve(cur_bsz);
+            for (uint64_t j = 0; j < cur_bsz; ++j, ++op_idx) {
+              if (std::strcmp(path_name, "hot_hit") == 0) {
+                cmd.items.push_back(MakePaddedKey("H_", op_idx % half, ilen));
+                cmd.increments.push_back(1U);
+              } else if (std::strcmp(path_name, "tail_update") == 0) {
+                cmd.items.push_back(MakePaddedKey("H_", half + (op_idx % (k - half)), ilen));
+                cmd.increments.push_back(1U);
+              } else {
+                cmd.items.push_back(MakePaddedKey("C_", op_idx, ilen));
+                cmd.increments.push_back(50000U);
+              }
+            }
+            auto c0 = std::chrono::steady_clock::now();
+            DispatchCmd(AlgoKind::kSGTopK, cmd, kv, ccp, hkp, sgp, lut, rng, nullptr);
+            auto c1 = std::chrono::steady_clock::now();
+            lats.push_back(std::chrono::duration<double, std::micro>(c1 - c0).count());
+          }
+
+          sess.DrainCompactions();
+          auto t1 = std::chrono::steady_clock::now();
+          double cpu1 = GetCpuSec();
+          auto snap1 = sess.Snapshot();
+
+          double wall_sec = std::chrono::duration<double>(t1 - t0).count();
+          double cpu_pct = wall_sec > 0.0 ? 100.0 * (cpu1 - cpu0) / wall_sec : 0.0;
+          double p50 = Percentile(lats, 0.50);
+          double p99 = Percentile(lats, 0.99);
+          double p999 = Percentile(lats, 0.999);
+          uint64_t d_wal = snap1.wal_bytes - snap0.wal_bytes;
+          double wal_mib = d_wal / 1048576.0;
+          double logical_mib = kv.stats().write_bytes / 1048576.0;
+          double batch_write_b = double(kv.stats().write_bytes) / double(num_batches);
+          double db_dir_kib = DirSizeBytes(run_dir) / 1024.0;
+          double tput_kps = (double(total_ops) / wall_sec) / 1000.0;
+          auto sp = sess.FlushAndCompact();
+          double sst_kib = sp.sst_compact_bytes / 1024.0;
+
+          std::cout << "k=" << k << " (D=" << dir_bytes << "B) " << std::left << std::setw(12) << path_name
+                    << " B=" << std::setw(2) << bsz
+                    << " | P50=" << std::fixed << std::setprecision(1) << p50
+                    << "us P99=" << p99 << "us P99.9=" << p999 << "us"
+                    << " | CPU=" << cpu_pct << "% DBDir=" << db_dir_kib << "KiB SST=" << sst_kib << "KiB"
+                    << " | BatchW=" << batch_write_b << "B WAL=" << std::setprecision(2) << wal_mib
+                    << "MiB Tput=" << tput_kps << "K/s\n";
+
+          CsvWriter::Row row;
+          row.exp = "b3"; row.suite = "b3_cap"; row.algorithm = "SG-TopK"; row.case_name = path_name;
+          row.k = std::to_string(k); row.item_bytes = std::to_string(ilen); row.batch = std::to_string(bsz);
+          row.seed = cli.seed;
+          row.logical_mib = CsvWriter::Fmt(logical_mib, 2);
+          row.wal_mib = CsvWriter::Fmt(wal_mib, 2);
+          row.sst_kib = CsvWriter::Fmt(sst_kib, 2);
+          row.p50_us = CsvWriter::Fmt(p50, 2);
+          row.p99_us = CsvWriter::Fmt(p99, 2);
+          row.p999_us = CsvWriter::Fmt(p999, 2);
+          row.cpu_pct = CsvWriter::Fmt(cpu_pct, 1);
+          row.db_dir_kib = CsvWriter::Fmt(db_dir_kib, 2);
+          row.batch_write_b = CsvWriter::Fmt(batch_write_b, 1);
+          row.throughput_kps = CsvWriter::Fmt(tput_kps, 2);
+          row.budget_bytes = std::to_string(budget);
+          csv.WriteRow(row);
+        }
+      }
+    }
+  }
+
   return 0;
 }
