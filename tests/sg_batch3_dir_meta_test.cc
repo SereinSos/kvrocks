@@ -201,6 +201,207 @@ void TestUT3_3_SGMetadataCodecRoundTripAndCorruption() {
   std::cout << "[PASS] UT-3.3 SGMetadata 44 B codec & corruption rejection\n";
 }
 
+// UT-3.4: Large-k (1,000 / 5,000 / 10,000) 'D' size and RecomputeMin() trigger characteristics.
+void TestUT3_4_LargeKDirSizeAndRecomputeMin() {
+  struct LargeKCase {
+    uint32_t k;
+    size_t expected_h_pages;
+  };
+  const LargeKCase cases[] = {
+      {1000U, 8U},
+      {5000U, 40U},
+      {10000U, 79U},
+  };
+
+  for (const auto &[k, expected_h_pages] : cases) {
+    const SGParams p = SGParams::FromExactBudget(k, /*budget_bytes=*/4096, /*decay=*/0.9, /*seed=*/42ULL);
+    SGTestHarness h("sg_ut3_4_k" + std::to_string(k), p, /*rng_seed=*/304);
+    h.Exec(TopKCommand{CommandType::kReserve, {}, {}});
+
+    // Fill all k hot slots: slot 0 ("hot_0") = 10 (unique min_slot), slots 1..k-1 = 100.
+    TopKCommand seed_cmd;
+    seed_cmd.type = CommandType::kIncrBy;
+    seed_cmd.items.reserve(k);
+    seed_cmd.increments.reserve(k);
+    for (uint32_t i = 0; i < k; ++i) {
+      seed_cmd.items.push_back("hot_" + std::to_string(i));
+      seed_cmd.increments.push_back(i == 0 ? 10U : 100U);
+    }
+    h.Exec(seed_cmd);
+
+    const uint64_t expected_dir_bytes = 12ULL + 8ULL * static_cast<uint64_t>(k);
+    const std::string h0_key = sg_detail::MakeSubKey32('H', 0U);
+    const std::string d_key(1, 'D');
+
+    SG_CHECK_EQ(h.CountSubkeysByPrefix('D'), 1U, "UT-3.4: expected exactly 1 'D' subkey");
+    SG_CHECK_EQ(h.TotalBytesByPrefix('D'), expected_dir_bytes, "UT-3.4: 'D' encoded size mismatch");
+    SG_CHECK_EQ(h.CountSubkeysByPrefix('H'), expected_h_pages,
+                "UT-3.4: 'H' page count must match literal 8 / 40 / 79");
+
+    // Non-min_slot hot hit (slot 1): 1 Put (only 512 B 'H'0), 0 MultiGets, 'D' untouched.
+    h.kv().SetRecordOps(true);
+    h.kv().ClearOpLog();
+    KVStats non_min_delta{};
+    h.MeasureCommand(TopKCommand{CommandType::kAdd, {"hot_1"}, {}}, nullptr, &non_min_delta);
+    SG_CHECK_EQ(non_min_delta.put_count, 1U, "UT-3.4: non-min_slot hit must emit exactly 1 Put");
+    SG_CHECK_EQ(non_min_delta.multiget_calls, 0U, "UT-3.4: non-min_slot hit must not call MultiGet");
+    size_t non_min_h0_puts = 0;
+    for (const auto &op : h.kv().op_log()) {
+      if (op.type == KVOpRecord::Type::kPut) {
+        SG_CHECK_EQ(op.keys.size(), 1U, "UT-3.4: Put op must carry 1 key");
+        SG_CHECK_EQ(op.keys[0], h0_key, "UT-3.4: non-min_slot hit must only write 'H'0");
+        SG_CHECK_EQ(op.value.size(), 512U, "UT-3.4: 'H'0 value length must be 512 B");
+        ++non_min_h0_puts;
+      }
+    }
+    SG_CHECK_EQ(non_min_h0_puts, 1U, "UT-3.4: expected exactly 1 'H'0 Put in op_log");
+
+    // min_slot hot hit (slot 0): triggers RecomputeMin() -> 1 MultiGet for remaining (H_pages - 1),
+    // 2 Puts ('H'0 of 512 B + full 'D' of 12 + 8*k B).
+    h.kv().ClearOpLog();
+    KVStats min_delta{};
+    double min_hit_us = 0.0;
+    {
+      ScopedTimerUs timer;
+      h.MeasureCommand(TopKCommand{CommandType::kAdd, {"hot_0"}, {}}, nullptr, &min_delta);
+      min_hit_us = timer.ElapsedUs();
+    }
+    SG_CHECK_EQ(min_delta.multiget_calls, 1U,
+                "UT-3.4: min_slot hit must trigger 1 MultiGet in RecomputeMin()");
+    SG_CHECK_EQ(min_delta.multiget_keys, expected_h_pages - 1U,
+                "UT-3.4: RecomputeMin() MultiGet must fetch ceil(k/128) - 1 remaining 'H' pages");
+    SG_CHECK_EQ(min_delta.put_count, 2U,
+                "UT-3.4: min_slot hit must emit 2 Puts (1 'H' page + full 'D')");
+
+    size_t min_h0_puts = 0;
+    size_t min_d_puts = 0;
+    for (const auto &op : h.kv().op_log()) {
+      if (op.type != KVOpRecord::Type::kPut) continue;
+      SG_CHECK_EQ(op.keys.size(), 1U, "UT-3.4: Put op must carry 1 key");
+      if (op.keys[0] == h0_key) {
+        SG_CHECK_EQ(op.value.size(), 512U, "UT-3.4: min_slot 'H'0 Put length must be 512 B");
+        ++min_h0_puts;
+      } else if (op.keys[0] == d_key) {
+        SG_CHECK_EQ(op.value.size(), expected_dir_bytes,
+                    "UT-3.4: min_slot 'D' Put length must equal 12 + 8*k");
+        ++min_d_puts;
+      } else {
+        SG_CHECK(false, "UT-3.4: unexpected Put subkey on min_slot hit");
+      }
+    }
+    SG_CHECK_EQ(min_h0_puts, 1U, "UT-3.4: min_slot hit must Put 'H'0 once");
+    SG_CHECK_EQ(min_d_puts, 1U, "UT-3.4: min_slot hit must Put 'D' once");
+
+    std::cout << "  [INFO] UT-3.4 k=" << k
+              << " dir_bytes=" << expected_dir_bytes
+              << " h_pages=" << expected_h_pages
+              << " min_hit_us=" << min_hit_us
+              << " min_hit_write_bytes=" << min_delta.write_bytes << "\n";
+  }
+
+  std::cout << "[PASS] UT-3.4 Large-k 'D' sizing & RecomputeMin characteristics\n";
+}
+
+// UT-3.5: Equal total budget (Meta + D + H + B) accounting and read-heavy trace I/O path counts.
+void TestUT3_5_TotalBudgetAccountingAndReadHeavyIO() {
+  // 1. Budget accounting check: k = 100, budget = 512 B.
+  const SGParams p = SGParams::FromExactBudget(/*k=*/100, /*budget_bytes=*/512, /*decay=*/0.9,
+                                               /*seed=*/42ULL);
+  SG_CHECK_EQ(p.num_buckets, 16U, "UT-3.5: FromExactBudget(100, 512) assigns 512 B (16 buckets) to 'B'");
+
+  const uint64_t total_logical = ComputeSGTotalLogicalBytes(p);
+  const uint64_t expected_total = 44ULL + (12ULL + 8ULL * 100ULL) + (4ULL * 100ULL) + 512ULL;
+  SG_CHECK_EQ(total_logical, 1768ULL, "UT-3.5: total logical bytes (Meta+D+H+B) must equal 1,768 B");
+  SG_CHECK_EQ(total_logical, expected_total, "UT-3.5: logical bytes formula mismatch");
+  const uint64_t dh_bytes = (12ULL + 8ULL * 100ULL) + (4ULL * 100ULL);
+  SG_CHECK(dh_bytes > 2ULL * 512ULL, "UT-3.5: 'D' + 'H' alone exceeds 2x of the 512 B 'B' budget");
+
+  // 2. Read-heavy I/O check: fill hot zone of k = 100, then run BuildReadHeavyTrace(42, 200, 1000).
+  SGTestHarness h("sg_ut3_5", p, /*rng_seed=*/305);
+  h.Exec(TopKCommand{CommandType::kReserve, {}, {}});
+  {
+    TopKCommand seed_cmd;
+    seed_cmd.type = CommandType::kIncrBy;
+    seed_cmd.items.reserve(p.k);
+    seed_cmd.increments.reserve(p.k);
+    for (uint32_t i = 0; i < p.k; ++i) {
+      seed_cmd.items.push_back("rh_item_" + std::to_string(i));
+      seed_cmd.increments.push_back(1000U + i);
+    }
+    h.Exec(seed_cmd);
+  }
+
+  const Trace rh_trace = BuildReadHeavyTrace(/*seed=*/42ULL, /*num_cmds=*/200, /*universe=*/1000U);
+  SG_CHECK_EQ(rh_trace.commands.size(), 200U, "UT-3.5: read-heavy trace length must be 200");
+  size_t add_cnt = 0, qry_cnt = 0, cnt_cnt = 0, lst_cnt = 0;
+  for (const auto &cmd : rh_trace.commands) {
+    switch (cmd.type) {
+      case CommandType::kAdd: ++add_cnt; break;
+      case CommandType::kQuery: ++qry_cnt; break;
+      case CommandType::kCount: ++cnt_cnt; break;
+      case CommandType::kList: ++lst_cnt; break;
+      default: SG_CHECK(false, "UT-3.5: unexpected command type in BuildReadHeavyTrace");
+    }
+    h.Exec(cmd);
+  }
+  SG_CHECK_EQ(add_cnt, 20U, "UT-3.5: fixed-ratio trace must contain 20 ADD (10%)");
+  SG_CHECK_EQ(qry_cnt, 80U, "UT-3.5: fixed-ratio trace must contain 80 QUERY (40%)");
+  SG_CHECK_EQ(cnt_cnt, 20U, "UT-3.5: fixed-ratio trace must contain 20 COUNT (10%)");
+  SG_CHECK_EQ(lst_cnt, 80U, "UT-3.5: fixed-ratio trace must contain 80 LIST (40%)");
+
+  // Measure 1 full TOPK.LIST: 1 'D' Get, 1 'H' Get (since k=100 => 1 H page), 1 'V' MultiGet (100 keys), 0 Puts.
+  h.kv().SetRecordOps(true);
+  h.kv().ClearOpLog();
+  CommandReply list_rep;
+  KVStats list_delta{};
+  h.MeasureCommand(TopKCommand{CommandType::kList, {}, {}}, &list_rep, &list_delta);
+  SG_CHECK_EQ(list_rep.list_results.size(), 100U, "UT-3.5: full LIST must return k=100 items");
+  SG_CHECK_EQ(list_delta.put_count, 0U, "UT-3.5: LIST must perform zero Puts");
+
+  size_t list_d_gets = 0;
+  size_t list_h_reads = 0;
+  size_t list_v_mgets = 0;
+  size_t list_v_keys = 0;
+  for (const auto &op : h.kv().op_log()) {
+    if (op.type == KVOpRecord::Type::kGet && !op.keys.empty()) {
+      if (op.keys[0][0] == 'D') ++list_d_gets;
+      if (op.keys[0][0] == 'H') ++list_h_reads;
+    } else if (op.type == KVOpRecord::Type::kMultiGet && !op.keys.empty()) {
+      if (op.keys[0][0] == 'H') ++list_h_reads;
+      if (op.keys[0][0] == 'V') {
+        ++list_v_mgets;
+        list_v_keys += op.keys.size();
+      }
+    }
+  }
+  SG_CHECK_EQ(list_d_gets, 1U, "UT-3.5: LIST must read 'D' once");
+  SG_CHECK_EQ(list_h_reads, 1U, "UT-3.5: LIST must read all 'H' pages in 1 Get/MultiGet");
+  SG_CHECK_EQ(list_v_mgets, 1U, "UT-3.5: LIST must read all 'V' records in 1 MultiGet");
+  SG_CHECK_EQ(list_v_keys, 100U, "UT-3.5: LIST 'V' MultiGet must request all k=100 keys");
+
+  // Measure 1 cold TOPK.COUNT: 1 'D' Get + 1 'B' Get, 0 Puts.
+  h.kv().ClearOpLog();
+  CommandReply cnt_rep;
+  KVStats cnt_delta{};
+  h.MeasureCommand(TopKCommand{CommandType::kCount, {"cold_probe_item_999999"}, {}}, &cnt_rep, &cnt_delta);
+  SG_CHECK_EQ(cnt_delta.put_count, 0U, "UT-3.5: cold COUNT must perform zero Puts");
+  SG_CHECK_EQ(cnt_delta.get_count, 2U, "UT-3.5: cold COUNT must perform exactly 2 Gets ('D' + 'B')");
+  SG_CHECK_EQ(cnt_delta.multiget_calls, 0U, "UT-3.5: cold COUNT must perform zero MultiGets");
+
+  size_t cnt_d_gets = 0;
+  size_t cnt_b_gets = 0;
+  for (const auto &op : h.kv().op_log()) {
+    if (op.type == KVOpRecord::Type::kGet && !op.keys.empty()) {
+      if (op.keys[0][0] == 'D') ++cnt_d_gets;
+      if (op.keys[0][0] == 'B') ++cnt_b_gets;
+    }
+  }
+  SG_CHECK_EQ(cnt_d_gets, 1U, "UT-3.5: cold COUNT must read 'D' once");
+  SG_CHECK_EQ(cnt_b_gets, 1U, "UT-3.5: cold COUNT must read 1 'B' page");
+
+  std::cout << "[PASS] UT-3.5 Total budget accounting (1768 B) & read-heavy I/O counts\n";
+}
+
 }  // namespace
 
 int main(int argc, char **argv) {
@@ -210,6 +411,8 @@ int main(int argc, char **argv) {
           {"UT-3.1", TestUT3_1_SGParamsValidation},
           {"UT-3.2", TestUT3_2_FromReserveMinBucketsAndInfoFidelity},
           {"UT-3.3", TestUT3_3_SGMetadataCodecRoundTripAndCorruption},
+          {"UT-3.4", TestUT3_4_LargeKDirSizeAndRecomputeMin},
+          {"UT-3.5", TestUT3_5_TotalBudgetAccountingAndReadHeavyIO},
       },
       "sg_batch3_dir_meta_test");
 }

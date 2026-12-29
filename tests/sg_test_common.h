@@ -92,6 +92,91 @@ inline KVStats DiffKVStats(const KVStats &after, const KVStats &before) {
 }
 
 // ============================================================================
+// 1.2 Single-Instance Test Harness (SGTestHarness)
+// ============================================================================
+
+class SGTestHarness {
+ public:
+  SGTestHarness(std::string key, SGParams params, uint64_t rng_seed)
+      : key_(std::move(key)),
+        kv_(key_, /*version=*/1),
+        params_(params),
+        decay_table_(params.decay),
+        rng_(rng_seed) {}
+
+  SGTestHarness(std::string key, SGParams params, Rng rng)
+      : key_(std::move(key)),
+        kv_(key_, /*version=*/1),
+        params_(params),
+        decay_table_(params.decay),
+        rng_(std::move(rng)) {}
+
+  void Exec(const TopKCommand &cmd, CommandReply *reply = nullptr) {
+    SGTopK<KvrocksKV> sg(&kv_, params_, &rng_, &decay_table_);
+    rocksdb::Status s = sg.ExecuteCommand(cmd, reply);
+    SG_CHECK(s.ok(), std::string("SGTopK::ExecuteCommand failed: ") + s.ToString());
+  }
+
+  void MeasureCommand(const TopKCommand &cmd, CommandReply *reply, KVStats *delta_out) {
+    const KVStats before = kv_.stats();
+    Exec(cmd, reply);
+    if (delta_out != nullptr) {
+      *delta_out = DiffKVStats(kv_.stats(), before);
+    }
+  }
+
+  size_t CountSubkeysByPrefix(char prefix) const {
+    size_t count = 0;
+    for (const auto &[sk, val] : kv_.snapshot()) {
+      (void)val;
+      if (!sk.empty() && sk[0] == prefix) {
+        ++count;
+      }
+    }
+    return count;
+  }
+
+  uint64_t TotalBytesByPrefix(char prefix) const {
+    uint64_t total = 0;
+    for (const auto &[sk, val] : kv_.snapshot()) {
+      if (!sk.empty() && sk[0] == prefix) {
+        total += val.size();
+      }
+    }
+    return total;
+  }
+
+  SGTestHarness CloneReadOnlyReplica(const SGParams &replica_params,
+                                     uint64_t replica_rng_seed = 0) const {
+    SGTestHarness replica(key_ + "_replica", replica_params, replica_rng_seed);
+    auto batch = replica.kv_.NewBatch();
+    for (const auto &[sk, val] : kv_.snapshot()) {
+      rocksdb::Status ps = replica.kv_.Put(batch, sk, val);
+      SG_CHECK(ps.ok(), "CloneReadOnlyReplica Put failed");
+    }
+    rocksdb::Status ws = replica.kv_.Write(batch);
+    SG_CHECK(ws.ok(), "CloneReadOnlyReplica Write failed");
+    replica.kv_.ResetStats();
+    replica.kv_.ClearOpLog();
+    return replica;
+  }
+
+  KvrocksKV &kv() { return kv_; }
+  const KvrocksKV &kv() const { return kv_; }
+  const SGParams &params() const { return params_; }
+  const SGDecayTable &decay_table() const { return decay_table_; }
+  Rng &rng() { return rng_; }
+  const std::string &key() const { return key_; }
+
+ private:
+  std::string key_;
+  KvrocksKV kv_;
+  SGParams params_;
+  SGDecayTable decay_table_;
+  Rng rng_;
+};
+
+// ============================================================================
 // 1.3 Cold Bucket Inspector & Collision Generator (ColdBucketInspector)
 // ============================================================================
 

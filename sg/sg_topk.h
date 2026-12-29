@@ -299,6 +299,69 @@ class SGTopK {
     return rocksdb::Status::OK();
   }
 
+  /**
+   * @brief Unified command dispatcher matching ExecuteTopK semantics.
+   */
+  rocksdb::Status ExecuteCommand(const TopKCommand &cmd, CommandReply *reply) {
+    switch (cmd.type) {
+      case CommandType::kReserve:
+        return kv_->ReserveMetadata();
+      case CommandType::kInfo:
+        return rocksdb::Status::OK();
+      case CommandType::kAdd: {
+        for (const auto &item : cmd.items) {
+          std::optional<std::string> expelled;
+          auto s = Add(item, &expelled);
+          if (!s.ok()) return s;
+          if (reply != nullptr) reply->expelled.push_back(std::move(expelled));
+        }
+        auto batch = kv_->NewBatch();
+        auto s = FlushTo(batch);
+        if (!s.ok()) return s;
+        return kv_->Write(batch);
+      }
+      case CommandType::kIncrBy: {
+        for (size_t i = 0; i < cmd.items.size(); ++i) {
+          uint32_t inc = (i < cmd.increments.size()) ? cmd.increments[i] : 1U;
+          std::optional<std::string> expelled;
+          auto s = IncrBy(cmd.items[i], inc, &expelled);
+          if (!s.ok()) return s;
+          if (reply != nullptr) reply->expelled.push_back(std::move(expelled));
+        }
+        auto batch = kv_->NewBatch();
+        auto s = FlushTo(batch);
+        if (!s.ok()) return s;
+        return kv_->Write(batch);
+      }
+      case CommandType::kQuery: {
+        for (const auto &item : cmd.items) {
+          bool in_topk = false;
+          auto s = Query(item, &in_topk);
+          if (!s.ok()) return s;
+          if (reply != nullptr) reply->query_results.push_back(in_topk);
+        }
+        return rocksdb::Status::OK();
+      }
+      case CommandType::kCount: {
+        for (const auto &item : cmd.items) {
+          uint32_t cnt = 0;
+          auto s = Count(item, &cnt);
+          if (!s.ok()) return s;
+          if (reply != nullptr) reply->count_results.push_back(cnt);
+        }
+        return rocksdb::Status::OK();
+      }
+      case CommandType::kList: {
+        std::vector<std::pair<std::string, uint32_t>> out;
+        auto s = List(&out);
+        if (!s.ok()) return s;
+        if (reply != nullptr) reply->list_results = std::move(out);
+        return rocksdb::Status::OK();
+      }
+    }
+    return rocksdb::Status::InvalidArgument("unknown TopK command");
+  }
+
  private:
   struct DirData {
     bool loaded = false;
