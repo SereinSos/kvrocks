@@ -1,5 +1,7 @@
 # TopK Storage Layout Simulator MVP (C++20)
 
+> **News**: This baseline incorporates the SG-TopK 4-segment engine with P0 bug fixes (cold-bucket `fp16` deduplication/cross-region migration and geometric jump-sampled decay for large `INCRBY`), standalone RocksDB build guards, and the SG unit test suite (`stage5_sg_test` and `UT-1.1` ~ `UT-4.4`). See [doc/sg-topk-baseline-fixes-and-tests.md](doc/sg-topk-baseline-fixes-and-tests.md) for the summary of changes, bug root causes, fixes, and test plan.
+
 A standalone C++20 simulator for evaluating Top-K data type designs in **Apache Kvrocks** under stateless-process, RocksDB-persisted constraints. It benchmarks **Cuckoo Counter (`CC`)** and **HeavyKeeper (`HK`)** across counter/heap storage layouts, bucket encodings, and cache-penetration workloads to measure logical KV cost, real RocksDB I/O and latency, and estimation accuracy.
 
 Full benchmark results and design selection are documented in [doc/topk-exploration-report.md](doc/topk-exploration-report.md). Module APIs and call relationships are documented in [doc/api-and-call-graph.md](doc/api-and-call-graph.md), and the SCOR script guide is in [scripts/README.md](scripts/README.md).
